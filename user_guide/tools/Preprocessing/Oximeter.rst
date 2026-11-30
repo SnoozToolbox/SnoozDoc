@@ -68,3 +68,6 @@ Version History
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
     - Made the plot follow the dark theme of Snooz.
 
+* v2.3.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+    - Updated the page and the channel selection dialog to the look of the tool pages: a header with the name of the app, the font sizes of the tools, the plot in a card with the signal in the link color of the theme, and the note in a callout.
+
