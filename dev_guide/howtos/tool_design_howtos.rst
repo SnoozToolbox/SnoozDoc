@@ -86,13 +86,36 @@ The building blocks
      - QPushButton, ``flat``, ``variant`` = ``link``, ``focusPolicy`` TabFocus: shows a hidden part of the page ("› Methods and references")
      - blue text
    * - Illustration
-     - A drawing of the code, in the colors of the theme (palette ``Text`` and ``Link``), painted on a QLabel without picture, in a card with a small caption (Detect Spindles with A7: ``SpindleDetectionDoc.py``). Snooz puts a picture (QLabel with a pixmap) in a white card, made for pictures on a white background
+     - A drawing of the code, in the colors of the theme, painted on a QLabel without picture, in a card with a small caption (Detect Spindles with A7: ``SpindleDetectionDoc.py``). See `Pictures`_. Snooz puts a picture (QLabel with a pixmap) in a white card, made for pictures on a white background
      - sharp, light and dark themes
    * - References
      - QVBoxLayout ``references_layout`` (margins 0, 6, 0, 0; spacing 8): a line ``references_line`` (QFrame HLine, Plain), then a QLabel ``references_label``, ``font``: 10 pt, ``wordWrap``, ``variant`` = ``help``, rich text, ``openExternalLinks`` true, one reference per line (``<br/>``). Under the text that cites them, see `Writing the texts`_
      - a line, then the references: 13 px, muted, blue links
 
 **Adding the variant property in Qt Designer:** select the widget, click **+** at the top of the Property Editor, choose **String**, name it ``variant``, then type the value. Untick *translatable*: the value is not a text for the user.
+
+Pictures
+==================================
+
+Every picture of a page (step, introduction, settings view) is drawn by the code, so it follows the theme and is sharp on every screen.
+
+- **A drawing function.** ``draw_<name>(painter, width, height, palette, font)`` paints the picture in a width x height area, in the colors of the palette:
+
+  - ``Text`` for the texts and the signals, the same color with alpha 150 for the axes and the muted texts;
+  - ``Link`` for the main curve or the highlighted part;
+  - the red ``#d62728`` (``#f87171`` on the dark theme) for a second curve.
+
+  The signals are simulated by the code with a fixed seed (``numpy.random.default_rng(seed)``), with few points so the picture is quick to draw. No recording and no data file in the package.
+- **Painted on a QLabel without picture.** A small class of the tool paints the drawing on the label when the label is painted (an event filter on its paint event), at the size of the label. Give the label its height (minimum and maximum height); its width follows the page. Examples: ``DetectArtifacts/artifact_drawing.py``, ``SlowWaveClassification/SSWCIntroStep/classification_drawing.py``.
+- **In the folder of the tool.** Everything a picture needs (its drawing file, or its SVG files and their loader) stays in the folder of the tool. Nothing goes at the root of the package except its JSON file.
+- **Pictures of real outputs, the one exception.** A picture of a real output of the tool that cannot be drawn without the data (the example pictures of **Visualize Slow Waves**) is a vector picture (SVG) in the folder of the step, shown with ``SvgPicture(label, path)`` (``SlowWaveImages/svg_picture.py``, copied into the folder of another tool):
+
+  - saved in the colors of the light theme (``#333333`` for the texts, ``#2f5a93`` for the first color, ``#d62728`` for the second), which are replaced by the colors of the theme;
+  - only paths, groups and texts, the elements that Qt SVG draws;
+  - curves simplified to keep the file small, since the first paint reads the whole file.
+- **No picture file.** No PNG, JPG or Base64 picture: it does not follow the theme and is blurry on high-resolution screens.
+
+How to add a picture to a step: see :ref:`tool_howtos`.
 
 Making a step page, step by step
 ==================================
@@ -220,6 +243,7 @@ Things not to do
 - No QTextEdit for a fixed text: use a QLabel with ``wordWrap``. A QTextEdit has its own height and scroll bar, and cuts the text.
 - No fixed minimum or maximum width on labels: let the layout size them. Keep a maximum width on short inputs (80 to 110 px for a number).
 - No settings under a long text: the settings come first, the method last.
+- No PNG, JPG or Base64 picture: draw the picture (see `Pictures`_).
 
 Redesigning an existing tool
 ==================================
@@ -247,6 +271,7 @@ Checklist
 - Page shared by several tools: no title, widget names kept, checked in every tool.
 - Page of lists: the whole page, a card per list (help in the tooltip of its title, buttons on the right), message box under the lists; a step of the tool keeps its title.
 - No style sheet, color, font family, other font size or QTextEdit for a fixed text.
+- Pictures drawn by the code in the folder of the tool (a real output: an SVG with ``SvgPicture``), no picture file.
 - Python file generated with pyside6-uic 6.8.2.
 - Checked in Snooz in the light and dark themes, at about 1300 px, 1500 px and maximized: no text cut.
 - Existing tool: same saved workspaces before and after, button groups and tooltips kept, tool version raised.
