@@ -91,7 +91,7 @@ Once the data loads, a scrolling EEG viewer will open.
 * Use the **→** and **←** keys to scroll horizontally.
 * Press **+** or **-** to adjust amplitude scaling.
 * Hold **Shift** + **→** to scroll faster.
-* For more shortcuts, press **Help** in the bottom-left corner.
+* For more shortcuts, press **Help** next to **Back**, or **?** on the plot.
 
 .. note::
 
@@ -161,3 +161,8 @@ Version History
     - Automatic export of the cleaned PSD as ``{filename}_PSD.png`` next to the input file.
     - Minor UI updates on the first step.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
+
+* v2.4.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+    - Updated the pages and the montage selection dialog to the look of the tool pages: a header with the name of the app, the font sizes of the tools, the instructions with bullets and the warnings in callouts.
+    - The plots have the look of the tool pictures on the light and dark themes (Snooz font, theme colors, bad channels and epochs in red). The PSD picture saved next to the input file has the same look, in the light theme colors.
+    - The **Help** button of the plot is replaced by a **Help** button next to **Back**, which opens the keyboard shortcuts and mouse actions in a dialog.
