@@ -7,6 +7,8 @@ How Tos - Tool
 
 To know what is the role of a tool in Snooz, see :ref:`technical_overview`.
 
+Design the pages of your tool as described in :ref:`tool_design_howtos`.
+
 .. contents::
    :local:
 
@@ -88,92 +90,74 @@ The **module_id** can be found in the same ``SleepCycleExport.json`` file under 
    A useful tip is to temporarily modify the value of an input field by adding a unique keyword to identify the instance more easily.
 
 
-How to add picture to a step
+How to add a picture to a step
 ======================================
-Sometimes you may want to display a static image (e.g., a diagram, logo, or illustration) directly in your tool's interface.
-To do this in Snooz, you can convert your image into Base64 format and then load it dynamically into a QLabel in your PyQt UI.
+A picture of a step (a diagram, or an illustration such as a simulated signal) is drawn by the code, in the colors of the theme. It is sharp on every screen and follows the light and dark themes. The rules are in the Pictures section of :ref:`tool_design_howtos`.
 
-**Step 1 — Convert your image to Base64**
+**Step 1 — Add a QLabel to your form**
 
-Use the following Python script to convert your image file(s) into a Base64-encoded .py file that can be safely included in your package.
+In Qt Designer, put an empty QLabel (no text, no pixmap) where the picture goes, in a card with a small caption. Give it a clear name (for example ``illustration_label``).
+
+**Step 2 — Write the drawing function**
+
+The function paints the picture in a width x height area, in the colors of the palette. Simulate the signals with a fixed seed, so the picture is always the same; there is no recording and no data file in the package.
 
 .. code-block:: python
 
-   import base64
-   import os
+   import numpy as np
+   from qtpy import QtCore, QtGui
 
-   # List of images to convert
-   image_files = ['image_to_convert.png']
+   def draw_example(painter, width, height, palette, font):
+       """ Draw a simulated signal in a width x height area, in the colors of the theme (palette). """
+       painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
+       time = np.linspace(0, 1, 400)
+       signal = np.sin(2 * np.pi * 4 * time) + 0.3 * np.random.default_rng(1).normal(size=time.size)
+       x = 10 + time * (width - 20)
+       y = height / 2 - signal / np.abs(signal).max() * (height / 2 - 10)
+       path = QtGui.QPainterPath(QtCore.QPointF(x[0], y[0]))
+       for x_point, y_point in zip(x[1:], y[1:]):
+           path.lineTo(x_point, y_point)
+       painter.setPen(QtGui.QPen(palette.color(QtGui.QPalette.ColorRole.Link), 1.5))
+       painter.drawPath(path)
 
-   # Variable names for each image
-   variable_names = ['IMAGE_BASE64']
+**Step 3 — Paint it on the label**
 
-   # Get script directory
-   script_dir = os.path.dirname(os.path.abspath(__file__))
+In the same file, a small class paints the drawing on the label each time the label is painted, at the size of the label:
 
-   # Create the output data file
-   output_file = os.path.join(script_dir, 'image_data_base64.py')
+.. code-block:: python
 
-   with open(output_file, 'w') as f:
-      f.write('"""\n')
-      f.write('Base64 encoded images\n')
-      f.write('"""\n\n')
+   class ExampleDrawing(QtCore.QObject):
+       """ Paints the illustration on its label, at the size of the label, when the label is painted. """
+       def __init__(self, label):
+           super().__init__(label)
+           label.installEventFilter(self)
 
-      for image_file, var_name in zip(image_files, variable_names):
-         try:
-               with open(os.path.join(script_dir, image_file), 'rb') as img_f:
-                  image_data = base64.b64encode(img_f.read()).decode()
-                  f.write(f'{var_name} = """\n')
-                  f.write(image_data)
-                  f.write('\n""".strip()\n\n')
-         except FileNotFoundError:
-               print(f"Warning: {image_file} not found in {script_dir}")
-               f.write(f'{var_name} = ""\n\n')
+       def eventFilter(self, label, event):
+           if event.type() == QtCore.QEvent.Type.Paint:
+               painter = QtGui.QPainter(label)
+               draw_example(painter, label.width(), label.height(), label.palette(), label.font())
+               painter.end()
+               return True
+           return super().eventFilter(label, event)
 
-   print(f"Created {output_file}")
+In the ``__init__`` of the step, after ``setupUi``, give the label its drawing and its height (its width follows the page):
 
-After running this script, a new file named ``image_data_base64.py`` will be created in the same folder.
-It will contain one variable (e.g., ``IMAGE_BASE64``) storing your image data.
+.. code-block:: python
 
-**Step 2 — Add a QLabel to your UI**
+   self._illustration = ExampleDrawing(self.illustration_label)
+   self.illustration_label.setMinimumHeight(120)
+   self.illustration_label.setMaximumHeight(120)
 
-In Qt Designer, place a QLabel in your form where you want the image to appear.
-Rename it clearly (for example: ``label_illustration``).
+Keep the drawing file, like every file of the picture, in the folder of the tool.
+
+The **Detect EEG Artifacts** tool draws its simulated artifacts this way (``artifact_drawing.py``), the **Classify Slow Waves** tool its histogram of transition frequencies (``classification_drawing.py``), and the **Visualize Slow Waves** tool the slow wave of its alignment settings (``alignment_drawing.py``).
+
+**A picture of real outputs**
+
+A picture of a real output of the tool that cannot be drawn without the data is a vector picture (SVG) in the folder of the step. It is saved in the colors of the light theme (``#333333`` for the texts, ``#2f5a93`` for the first color, ``#d62728`` for the second) and uses only paths, groups and texts. Show it with ``SvgPicture(label, path)`` (``SlowWaveImages/svg_picture.py``, copied into the folder of your tool), which replaces these colors by those of the theme. The **Visualize Slow Waves** tool shows its example pictures this way.
 
 .. note::
-   Make sure the label has an appropriate size policy (e.g., Fixed or Preferred) and optionally set scaledContents to True if you want the image to resize with the label.
-
-**Step 3 — Display the image in your code**
-
-In your Python class that manages the UI, import the Base64 variable and set the image on the QLabel as follows:
-
-.. code-block:: python
-
-   import base64
-   from qtpy.QtGui import QPixmap
-   from .image_data_base64 import IMAGE_BASE64
-
-   image_bytes = base64.b64decode(IMAGE_BASE64)
-   pixmap = QPixmap()
-   pixmap.loadFromData(image_bytes)
-   self.label_illustration.setPixmap(pixmap)
-
-**Example:**
-
-The **SleepBouts** tool from the CEAMS package includes an image on its introduction page.
-The file ``sleep_bouts.png`` is converted to Base64 and stored in ``art_image_data.py``.
-The file ``IntroStep.py`` then loads the image and sets it on the QLabel as follows:
-
-.. code-block:: python
-
-    def _load_embedded_image(self):
-        """Load the embedded base64 image data into label_5."""
-        from .art_image_data import SLEEP_BOUTS_IMAGE_BASE64
-        image_bytes = base64.b64decode(SLEEP_BOUTS_IMAGE_BASE64)
-        pixmap = QPixmap()
-        pixmap.loadFromData(image_bytes)
-        self.label_5.setPixmap(pixmap)
-
+   Do not use a PNG, JPG or Base64 picture: it does not follow the theme and is blurry on high-resolution screens.
 
 How to add a resource to a step
 ======================================

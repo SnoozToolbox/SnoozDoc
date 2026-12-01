@@ -195,7 +195,7 @@ All modules
    * - 29
      - :ref:`PSA Pics Generator <module_psapicsgenerator>`
      - Events Utilities
-     - 2.1.1
+     - 2.1.2
      - Used to generate figures of Power Spectral Analysis (PSA) data from PSA report files.
    * - 30
      - :ref:`REMs Details <module_remsdetails>`
@@ -255,22 +255,22 @@ All modules
    * - 41
      - :ref:`Csv Reader Master <module_csvreadermaster>`
      - Files I/O
-     - 2.1.1
+     - 2.1.2
      - Reads events from a CSV file.
    * - 42
      - :ref:`Detections Cohort Review <module_detectionscohortreview>`
      - Files I/O
-     - 2.1.1
+     - 2.1.2
      - Reads the spindle/sw output files and generates the "Detected events cohort report" file clean or transposed.
    * - 43
      - :ref:`Domino Converter <module_dominoconverter>`
      - Files I/O
-     - 2.1.1
+     - 2.1.2
      - Converts DOMINO accessory files (ASCII) in one Snooz accessory tsv file.
    * - 44
      - :ref:`EDF Annotations Reader <module_edfannotationsreader>`
      - Files I/O
-     - 2.0.1
+     - 2.0.2
      - Used to read the EDF Annotations signal and create a pandas dataframe with the events.
    * - 45
      - :ref:`Edf Xml Reader <module_edfxmlreader>`
@@ -295,17 +295,17 @@ All modules
    * - 49
      - :ref:`Json Path Editor Master <module_jsonpatheditormaster>`
      - Files I/O
-     - 2.0.1
+     - 2.0.2
      - Edits JSON files by replacing paths within the JSON structure.
    * - 50
      - :ref:`PSA Cohort Review <module_psacohortreview>`
      - Files I/O
-     - 2.6.1
+     - 2.6.2
      - Reads the PSA output file and generates the PSA file clean or transposed.
    * - 51
      - :ref:`PSGReader <module_psgreader>`
      - Files I/O
-     - 2.5.3
+     - 2.5.4
      - Reads a PSG file.
    * - 52
      - :ref:`PSGWriter <module_psgwriter>`
@@ -315,12 +315,12 @@ All modules
    * - 53
      - :ref:`Rename File List <module_renamefilelist>`
      - Files I/O
-     - 2.1.1
+     - 2.1.2
      - Renames files based on input parameters such as prefix.
    * - 54
      - :ref:`Sleep Stages Importer <module_sleepstagesimporter>`
      - Files I/O
-     - 2.1.2
+     - 2.1.3
      - Imports sleep stages from a textfile into the sleep_stages dataframe.
    * - 55
      - :ref:`TSV Validator Master <module_tsvvalidatormaster>`
@@ -340,12 +340,12 @@ All modules
    * - 58
      - :ref:`Sleep Bouts <module_sleepbouts>`
      - Hypnogram Analysis
-     - 2.1.0
+     - 2.1.1
      - Supports sleep bouts operations within a Snooz process.
    * - 59
      - :ref:`Sleep Cycles Delimiter <module_sleepcyclesdelimiter>`
      - Hypnogram Analysis
-     - 2.6.2
+     - 2.6.3
      - Compute the sleep cycles.
    * - 60
      - :ref:`Sleep Report <module_sleepreport>`
@@ -495,7 +495,7 @@ All modules
    * - 89
      - :ref:`Slow Wave Classifier <module_slowwaveclassifier>`
      - Statistics
-     - 2.2.2
+     - 2.2.3
      - Classifies slow wave events based on a gaussian mixture.
    * - 90
      - :ref:`Threshold Computation <module_thresholdcomputation>`
