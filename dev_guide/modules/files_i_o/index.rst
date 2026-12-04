@@ -52,19 +52,19 @@ Quick reference
      - 2.1.0
      - Reads events from a EDF.XML files or .XML files.
    * - :ref:`Edf Xml Writer <module_edfxmlwriter>`
-     - 2.0.0
+     - 2.0.1
      - Creates an XML file based on compumedic format.
    * - :ref:`Event Reader <module_eventreader>`
      - 3.0.1
      - Reads events from a Tsv file.
    * - :ref:`Json Path Editor Master <module_jsonpatheditormaster>`
-     - 2.0.2
+     - 2.0.3
      - Edits JSON files by replacing paths within the JSON structure.
    * - :ref:`PSA Cohort Review <module_psacohortreview>`
      - 2.6.2
      - Reads the PSA output file and generates the PSA file clean or transposed.
    * - :ref:`PSGReader <module_psgreader>`
-     - 2.5.4
+     - 2.5.5
      - Reads a PSG file.
    * - :ref:`PSGWriter <module_psgwriter>`
      - 2.3.1
@@ -76,7 +76,7 @@ Quick reference
      - 2.1.3
      - Imports sleep stages from a textfile into the sleep_stages dataframe.
    * - :ref:`TSV Validator Master <module_tsvvalidatormaster>`
-     - 2.0.1
+     - 2.0.2
      - Validates TSV files by checking their encoding and structure.
    * - :ref:`Tsv Writer <module_tsvwriter>`
      - 2.1.0

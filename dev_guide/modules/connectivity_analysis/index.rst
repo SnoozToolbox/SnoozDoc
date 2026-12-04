@@ -28,7 +28,7 @@ Quick reference
      - 2.1.1
      - Computes per-epoch, surrogate-corrected Directed Phase Lag Index (dPLI) matrices from EEG epochs.
    * - :ref:`Network Properties <module_networkproperties>`
-     - 0.0.1
+     - 0.0.2
      - Network Properties
    * - :ref:`Wpli Connectivity <module_wpliconnectivity>`
      - 2.1.1

@@ -65,7 +65,7 @@ All modules
    * - 3
      - :ref:`Network Properties <module_networkproperties>`
      - Connectivity Analysis
-     - 0.0.1
+     - 0.0.2
      - Network Properties
    * - 4
      - :ref:`Wpli Connectivity <module_wpliconnectivity>`
@@ -100,7 +100,7 @@ All modules
    * - 10
      - :ref:`REMs Detection Yasa <module_remsdetectionyasa>`
      - Detectors
-     - 4.0.1
+     - 4.0.2
      - Detects Rapid Eye Movements (REMs) in EOG sleep recordings using YASA REM detection algorithm.
    * - 11
      - :ref:`Slow Wave Detector <module_slowwavedetector>`
@@ -140,7 +140,7 @@ All modules
    * - 18
      - :ref:`Define Event Group <module_defineeventgroup>`
      - Events Utilities
-     - 2.0.0
+     - 2.0.1
      - Defines groups to events.
    * - 19
      - :ref:`Discard Events <module_discardevents>`
@@ -170,7 +170,7 @@ All modules
    * - 24
      - :ref:`Event Subdivision <module_eventsubdivision>`
      - Events Utilities
-     - 1.0.1
+     - 1.0.2
      - Event Subdivision
    * - 25
      - :ref:`Events Splitter <module_eventssplitter>`
@@ -285,7 +285,7 @@ All modules
    * - 47
      - :ref:`Edf Xml Writer <module_edfxmlwriter>`
      - Files I/O
-     - 2.0.0
+     - 2.0.1
      - Creates an XML file based on compumedic format.
    * - 48
      - :ref:`Event Reader <module_eventreader>`
@@ -295,7 +295,7 @@ All modules
    * - 49
      - :ref:`Json Path Editor Master <module_jsonpatheditormaster>`
      - Files I/O
-     - 2.0.2
+     - 2.0.3
      - Edits JSON files by replacing paths within the JSON structure.
    * - 50
      - :ref:`PSA Cohort Review <module_psacohortreview>`
@@ -305,7 +305,7 @@ All modules
    * - 51
      - :ref:`PSGReader <module_psgreader>`
      - Files I/O
-     - 2.5.4
+     - 2.5.5
      - Reads a PSG file.
    * - 52
      - :ref:`PSGWriter <module_psgwriter>`
@@ -325,7 +325,7 @@ All modules
    * - 55
      - :ref:`TSV Validator Master <module_tsvvalidatormaster>`
      - Files I/O
-     - 2.0.1
+     - 2.0.2
      - Validates TSV files by checking their encoding and structure.
    * - 56
      - :ref:`Tsv Writer <module_tsvwriter>`
@@ -365,17 +365,17 @@ All modules
    * - 63
      - :ref:`Create Dictionary <module_createdict>`
      - Parameters
-     - 2.0.1
+     - 2.0.2
      - Transforms key-value inputs into a dictionary output while preserving the original value.
    * - 64
      - :ref:`Create List of Group Name <module_createlistofgroupname>`
      - Parameters
-     - 2.0.1
+     - 2.0.2
      - Creates a list of tuples that has two values of group and name.
    * - 65
      - :ref:`Create Tuple <module_createtuple>`
      - Parameters
-     - 2.0.1
+     - 2.0.2
      - Creates a tuple from two input values.
    * - 66
      - :ref:`Dictionary <module_dictionary>`
@@ -465,7 +465,7 @@ All modules
    * - 83
      - :ref:`Trim Signal <module_trimsignal>`
      - Signal Processing
-     - 2.0.1
+     - 2.0.2
      - Trims continuous/discontinuous signal segments and their associated events to a time window defined by.
    * - 84
      - :ref:`Mutual Info <module_mutualinfo>`
@@ -485,7 +485,7 @@ All modules
    * - 87
      - :ref:`Signal Stats <module_signalstats>`
      - Statistics
-     - 2.0.1
+     - 2.0.2
      - Computes the mean and standard deviation of the input signals per epoch, per channel.
    * - 88
      - :ref:`Sleep Staging Export Results <module_sleepstagingexportresults>`

@@ -78,7 +78,28 @@ Below is an example of an empty tool to guide you through the interface.
       Before running, Snooz checks the settings of each step in order. At the first step with a setting to fix, Snooz opens the step, shows it in red with the note "Check the settings of this step", and explains what to fix in a message. Fix the setting, then press **Run** again.
 
 While the tool runs, a progress window shows the file being analysed and the number of files (e.g., "Analysing file 2 of 10"), the module that is running, the elapsed time and, after the first file, an estimate of the time left.
-Snooz is busy until the process is completed. At the end, Snooz tells you that the process completed successfully, or lists the files that could not be processed, with the module that stopped each one and the reason.
+Snooz is busy until the process is completed. At the end, a window gives the result of the run.
+
+* The files done, and each file that could not be processed, with the module that stopped it, why, and what to do.
+* The log file of the run, saved in the Snooz log folder. **Show the log** opens the log of the run, and **Open the log folder** shows its folder (see :ref:`run_log`).
+
+.. _run_log:
+
+Read the Log of a Run
+=======================================
+
+The log of a run tells, for each file, the messages and warnings of the modules. When a file stopped, it tells the module that stopped it, why, and what to do.
+
+* The log of every run is saved as a text file in the Snooz log folder, ``Documents/Snooz/logs`` in the documents of the user. The file is named after the tool, the date and the time (e.g., ``Detect REM events with YASA_2026-12-04_143205_log.txt``).
+* To use another folder, go to **File** -> **Settings**, **General Settings**, and click **Choose...** next to **Log folder**. **Default** goes back to ``Documents/Snooz/logs``. If the chosen folder cannot be written at the time of a run (a drive that is not connected), the log is saved in the default folder.
+* The menu **Help** -> **Log Folder** shows the log folder, and **Help** -> **Logs** shows the log of the last run. The log window can stay open while you set the tool again.
+
+In the log window:
+
+* **Problems only** shows only the files with a warning, an error or a stop.
+* **Technical details** adds the modules of each file with their time, and the Python error of a stop.
+* **Copy** and **Save as...** copy or save the whole log, with the technical details.
+* **Report this problem** copies the log and opens the feedback form. Paste the log into the form, so we can see what happened.
 
 
 Load a Workspace for a Specific Tool

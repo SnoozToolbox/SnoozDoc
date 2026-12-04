@@ -5,9 +5,9 @@ Event Subdivision
 
 **Module name:** ``EventSubdivision``
 
-**Package:** CEAMSModules 7.5.0
+**Package:** CEAMSModules 7.6.0
 
-**Version:** 1.0.1
+**Version:** 1.0.2
 
 Overview
 --------

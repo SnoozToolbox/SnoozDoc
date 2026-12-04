@@ -45,7 +45,7 @@ Quick reference
      - 2.0.1
      - Saving connectivity results  to disk.
    * - :ref:`Define Event Group <module_defineeventgroup>`
-     - 2.0.0
+     - 2.0.1
      - Defines groups to events.
    * - :ref:`Discard Events <module_discardevents>`
      - 2.1.1
@@ -63,7 +63,7 @@ Quick reference
      - 2.1.0
      - Creates a pandas Dataframe of events.
    * - :ref:`Event Subdivision <module_eventsubdivision>`
-     - 1.0.1
+     - 1.0.2
      - Event Subdivision
    * - :ref:`Events Splitter <module_eventssplitter>`
      - 2.0.0

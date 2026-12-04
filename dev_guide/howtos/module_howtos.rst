@@ -386,8 +386,10 @@ Parameter Definition :
 
 .. note::
 
-   Exceptions are logged automatically by Snooz. You can view the logs by double-clicking on a module and checking the **Logs** tab, 
-   or by accessing the full logs of the run from the Snooz menu: **Help -> Logs**.
+   Exceptions are logged automatically by Snooz. The **message** of the exception is shown to the user as the reason why the file stopped, in the window at the end of the run and in the log. Write it for the user, and say what to do when you know it.
+   A message written with ``self._log_manager.log`` that starts with "WARNING" or "ERROR" is shown as a warning or an error in the log.
+   You can view the logs by double-clicking on a module and checking the **Logs** tab,
+   or by accessing the log of the last run from the Snooz menu: **Help -> Logs**. The log of each run is also saved as a text file in the Snooz log folder, ``Documents/Snooz/logs`` by default (**Help -> Log Folder**; another folder can be chosen in **File -> Settings**).
 
 How to run a process over multiple files
 ====================================================================
