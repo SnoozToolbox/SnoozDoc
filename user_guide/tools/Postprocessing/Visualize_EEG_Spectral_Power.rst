@@ -131,6 +131,7 @@ Version History
 	- Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 	- Improved plotting range, stage selection, font choices, and PDF export safety
 
-* v2.2.1 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.2.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
 	- Redesigned the pages and the step descriptions of the tool.
 	- Corrected the Output Files page: the pictures are named with the report file name (not the PSG recording).
+	- The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

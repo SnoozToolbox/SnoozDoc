@@ -144,7 +144,8 @@ Version History
     - Fixed cleanup of the temporal link model in the UI.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.9.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.9.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including the Sleep Cycles page shared with other tools.
     - Corrected the introduction: the report filenames start with the prefix (not a suffix), and the list of the predefined events reports.
     - Clarified the definition of the temporal links in the introduction and in the Temporal Links step.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

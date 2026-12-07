@@ -337,6 +337,7 @@ Version History
     - Fixed parts of the introduction text that kept their own font and a white background.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.11.1 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.11.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including those shared with other tools (Sleep Cycles, Input Files, Non valid sections), with a new illustration of a desaturation. The reference is in APA style, with a DOI link.
     - Corrected the Output Files page: the events written in the accessory file also include the artefacts detected (art_SpO2).
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

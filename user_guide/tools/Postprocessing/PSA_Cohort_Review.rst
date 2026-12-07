@@ -100,6 +100,7 @@ Version History
    - Adapted to the per-annotation reports of the Power Spectral Analysis tool, which now have the same distributions as the per-stage reports (total, per clock hour, per sleep cycle); the "Distribution per annotation" option was removed.
    - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.6.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.6.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
    - Redesigned the pages and the step descriptions of the tool.
    - Corrected the example of the variable names of the transposed report (``total_act``), the name of step 3 (Output File), and the output files, which are replaced (not appended).
+   - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

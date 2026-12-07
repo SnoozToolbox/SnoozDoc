@@ -100,6 +100,8 @@ Version History
     - Fixed parts of the introduction text that kept their own font and a white background.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.3.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.3.4 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool.
     - Corrected the introduction: the annotations removed before the import are those with the same group and name, on every channel.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - The “Tool documentation” button opens this page: it was hidden, the link to the page was missing.

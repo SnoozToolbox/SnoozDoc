@@ -160,6 +160,7 @@ Version History
     - Support for writing sleep stages into Stellate format has been added.
     - Support for writing sleep stages into NATUS format has been added.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
-* v2.6.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.6.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including the Input Files page shared with other tools. The reference is in APA style, with a DOI link.
     - Fixed the messages of the Export Scoring step, which named the step '3 - Export Results'.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

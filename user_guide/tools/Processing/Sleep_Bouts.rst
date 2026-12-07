@@ -63,5 +63,6 @@ Version History
     - Excluded filename path from the output report.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.3.1 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.3.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including Input Files, shared with other tools, with a new illustration of the sleep bouts.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

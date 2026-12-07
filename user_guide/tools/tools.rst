@@ -23,7 +23,9 @@ Tools and apps can also be opened from the Snooz Home page:
 A new user
 -----------
 
-If you are new to Snooz, we recommend beginning with the Preprocessing category.
+If you are new to Snooz, start with :ref:`first_analysis`: it shows the files Snooz needs and runs a first tool on the example data.
+
+Then begin with the Preprocessing category.
 This category includes importers, converters, extractors, inspectors, and the artifact detection tool.
 The main goal at this stage is to prepare a cohort that is fully compatible with Snooz. See :ref:`accepted_format` for more details.
 
@@ -54,7 +56,7 @@ Below is an example of an empty tool to guide you through the interface.
    
    .. note::
 
-      * Home : The Snooz Home page, to search a tool, browse the analysis workflow, reopen a recent workspace or process, and find help (**Example data**, **Give feedback**, **Check for updates**).
+      * Home : The Snooz Home page, to search a tool, start with **New to Snooz? Start here** (**Your first analysis**, **Download example data**), browse the analysis workflow, reopen a recent workspace or process, and find help (**Example data**, **Give feedback**, **Check for updates**).
       * Tool : The step-by-step interface for the current tool.
       * Process : The pipeline with the interconnected modules.
       * App : The app currently open. This button is shown only while an app is open; the **X** button next to it closes the app.
@@ -83,6 +85,12 @@ Snooz is busy until the process is completed. At the end, a window gives the res
 * The files done, and each file that could not be processed, with the module that stopped it, why, and what to do.
 * The log file of the run, saved in the Snooz log folder. **Show the log** opens the log of the run, and **Open the log folder** shows its folder (see :ref:`run_log`).
 
+**6.** The buttons at the bottom left of the tool give help.
+
+   * **Feedback** opens the feedback form, to report a problem or suggest an improvement.
+   * **Tool documentation** opens the documentation of the tool: how to run it, its settings and its results.
+   * **New to Snooz?** opens :ref:`first_analysis`, the same for all the tools.
+
 .. _run_log:
 
 Read the Log of a Run
@@ -90,15 +98,23 @@ Read the Log of a Run
 
 The log of a run tells, for each file, the messages and warnings of the modules. When a file stopped, it tells the module that stopped it, why, and what to do.
 
+* It starts with the result of the run, with its number of files. The run is **Successful** when every file is done, and **Not successful** when a file stopped or the run stopped before the end. In the log window, the result is green or red.
+* It ends with a **Summary**, written even when the run stopped. It gives the total time of the run, and one line per file with its number, its result (done or stopped), its time, its name, and the module that stopped it or its number of warnings.
+
+Where to find the log:
+
 * The log of every run is saved as a text file in the Snooz log folder, ``Documents/Snooz/logs`` in the documents of the user. The file is named after the tool, the date and the time (e.g., ``Detect REM events with YASA_2026-12-04_143205_log.txt``).
 * To use another folder, go to **File** -> **Settings**, **General Settings**, and click **Choose...** next to **Log folder**. **Default** goes back to ``Documents/Snooz/logs``. If the chosen folder cannot be written at the time of a run (a drive that is not connected), the log is saved in the default folder.
 * The menu **Help** -> **Log Folder** shows the log folder, and **Help** -> **Logs** shows the log of the last run. The log window can stay open while you set the tool again.
 
-In the log window:
+In the log window, **Show** and **Technical details** are at the left, and the search box at the right. They find the files of a large cohort.
 
-* **Problems only** shows only the files with a warning, an error or a stop.
-* **Technical details** adds the modules of each file with their time, and the Python error of a stop.
+* **Show** keeps only the files of one result. The choices are all the files, the problems (the files stopped and the files with warnings), the stopped files, the files with warnings, and the done files. The number of files shown is written next to it. After a run where a file stopped, **Show the log** in the window at the end of the run shows the problems first.
+* **Technical details** adds the modules of each file with their time and the Python error of a stop. At the end of the log, it adds the tool, the versions of Snooz and of its packages, and the start and end times of the run.
+* The search box finds words in the log, such as a file name (``learn-nsrr02``), a module (``Event Subdivision``) or words of a message (``no sleep stage``). The case does not matter. Each match is marked, and the number of matches is written inside the box, at its right (e.g., *3 of 14*).
+* **Enter** goes to the next match and **Shift+Enter** to the one before, like the arrows inside the box. **Ctrl+F** goes to the search box, and **Esc** or the cross inside the box clears it.
 * **Copy** and **Save as...** copy or save the whole log, with the technical details.
+* **Save the file list...** saves one row per file in a .tsv file: its result, its number of warnings, its time, and the module that stopped it with why and what to do. Open it in a spreadsheet application to sort and filter the files.
 * **Report this problem** copies the log and opens the feedback form. Paste the log into the form, so we can see what happened.
 
 

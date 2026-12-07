@@ -38,7 +38,8 @@ Version History
 * v2.1.1 : Distributed with CEAMS package version 7.5.0 — Snooz Toolbox 1.1.0
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.1.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.1.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including the settings view of the EDF Annotations Reader module.
     - Corrected the introduction: the annotations removed before the import are those with the same group and name, on every channel.
     - Fixed the Input Files Step: cancelling the file dialog emptied the list, and Clear all left empty rows.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

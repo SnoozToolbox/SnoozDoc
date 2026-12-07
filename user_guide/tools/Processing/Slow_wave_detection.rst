@@ -167,7 +167,8 @@ Version History
     - Added the per-event characteristics dictionary file for the slow-wave characteristics report.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.11.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.11.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including those shared with other tools (Sleep Cycles, Input Files, Non valid events), with new illustrations of a slow wave and of its phase. The references are in APA style, with a DOI link.
     - Corrected the name of step 3 (Detection Criteria).
     - Corrected the Detection Criteria and Output Files pages: the two frequencies are the cutoffs of the band-pass filter (not a criterion on the wave frequency), the characteristics are saved in the folder "slow_wave_characteristics", and the characteristics file has no positive peak amplitude.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

@@ -93,7 +93,8 @@ Version History
     - Removed absolute PSG paths from the output report
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.7.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.7.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including those shared with other tools (Input Files, Cycle Definition).
     - Corrected the Output Files page: the hypnogram images are saved in the folder of the cohort report, and the log file is written only when there are warnings.
     - Replaced the hypnogram image of the introduction with a drawing in the colors of the theme (same recording and cycles).
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

@@ -135,6 +135,7 @@ Version History
 * v2.5.0 : Distributed with CEAMS package version 7.5.0 — Snooz Toolbox 1.1.0
    - Fixed axis-limit bounds and accept both decimal (, and .) separators
 
-* v2.5.1 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.5.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
    - Redesigned the pages and the step descriptions of the tool. The example pictures are vector pictures of outputs of the tool, in the colors of the theme, and the slow wave of the Slow Wave Alignment settings is drawn by the code.
    - Corrected the Output Files and Colors pages: the subject pictures do not depend on the display option.
+   - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

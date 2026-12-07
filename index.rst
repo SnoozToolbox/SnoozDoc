@@ -12,6 +12,8 @@ User's Guide
 Want to install and use Snooz? Follow this guide!
 
 * To get started with Snooz: :doc:`user_guide/getting_started`
+* New to Snooz? Run your first analysis, from your files to the results: :doc:`user_guide/first_analysis`
+* When something does not work: :doc:`user_guide/troubleshooting`
 * To manage Snooz packages: :doc:`user_guide/manage_package`
 * For details on required data formats: :doc:`user_guide/accepted_format`
 * For information about a specific tool or app: :doc:`user_guide/tools/tools`
@@ -25,11 +27,13 @@ Want to install and use Snooz? Follow this guide!
    :caption: User's Guide
 
    user_guide/getting_started
+   user_guide/first_analysis
    user_guide/manage_package
    user_guide/accepted_format
    user_guide/tools/tools
    user_guide/EDFbrowser_compatibility
    user_guide/ComputeCanada_Instruction_user
+   user_guide/troubleshooting
    user_guide/videos
    
 Developer's Guide
