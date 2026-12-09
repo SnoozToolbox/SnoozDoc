@@ -247,3 +247,4 @@ Version History
     - The Montages and Channels tables of the Input Files step show the name of the file; its tooltip shows the whole path.
     - The references follow one format: APA style, with a DOI link.
     - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - “Select all” and “Reset all files” in the “Events to exclude” and “Annotations Selection” steps are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.

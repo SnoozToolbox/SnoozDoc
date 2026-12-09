@@ -37,7 +37,7 @@ Select the annotations to save in the ouput .tsv file for each PSG recordings.
 
 .. note::
 
-    You can select multiple files from the PSG Files list to display the annotations for more than one file at a time.
+    You can select multiple files from the PSG Files list to display the annotations for more than one file at a time. With no file selected, the annotations of all the files are shown.
 
 **3 - Output Files**
 
@@ -71,3 +71,4 @@ Version History
 * v2.4.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool.
     - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - “Select all” and “Reset all files” in the “Select Annotations” and “Select Stages” steps are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.

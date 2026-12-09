@@ -341,3 +341,4 @@ Version History
     - Redesigned the pages and the step descriptions of the tool. The pictures of real EEG are replaced by illustrations of simulated artifacts, drawn by the tool.
     - Corrected the tooltips of the flatline threshold (in µV²), of the muscle artifact thresholds (in times the baseline median) and of the group and name of the artifact events common to all the detectors.
     - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - “Select all” and “Reset all files” in the “Non valid events” step are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.

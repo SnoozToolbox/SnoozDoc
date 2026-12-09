@@ -141,3 +141,5 @@ Version History
    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
    - Adding many files in the Input Files step is faster. The montage and channel tables are refreshed once, after the last file, instead of after each file. With many files, ticking a montage, clicking a file and opening a saved workspace are faster too.
    - “Remove” in the Input Files step is available only when a file is selected in the list.
+   - “Select all” and “Reset all files” in the “SW Annotation” step are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.
+   - In the “SW Annotation” step, the list of events follows the files selected with Ctrl+A or the arrow keys, so “Select all” ticks the events of all the selected files.

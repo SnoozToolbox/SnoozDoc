@@ -207,3 +207,4 @@ Version History
     - Corrected the name of step 2 (Events Exclusion).
     - Corrected the references of the introduction (numbering, year, volume and pages of Duclos et al., pages of Rubinov and Sporns) and the number of channels needed for the head connectivity plot (at least 4) and for the network properties (at least 32).
     - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - “Select all” and “Reset all files” in the “Events Exclusion” and “Annotation Selection” steps are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.

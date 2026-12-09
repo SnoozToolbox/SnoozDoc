@@ -341,3 +341,4 @@ Version History
     - Redesigned the pages and the step descriptions of the tool, including those shared with other tools (Sleep Cycles, Input Files, Non valid sections), with a new illustration of a desaturation. The reference is in APA style, with a DOI link.
     - Corrected the Output Files page: the events written in the accessory file also include the artefacts detected (art_SpO2).
     - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - “Select all” and “Reset all files” in the “Non valid sections” step are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.
