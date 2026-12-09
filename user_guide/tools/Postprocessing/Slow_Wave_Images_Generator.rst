@@ -139,5 +139,5 @@ Version History
    - Redesigned the pages and the step descriptions of the tool. The example pictures are vector pictures of outputs of the tool, in the colors of the theme, and the slow wave of the Slow Wave Alignment settings is drawn by the code.
    - Corrected the Output Files and Colors pages: the subject pictures do not depend on the display option.
    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
-   - Adding many files in the Input Files step is faster. The montage and channel tables are refreshed once, after the last file, instead of after each file.
+   - Adding many files in the Input Files step is faster. The montage and channel tables are refreshed once, after the last file, instead of after each file. With many files, ticking a montage, clicking a file and opening a saved workspace are faster too.
    - “Remove” in the Input Files step is available only when a file is selected in the list.
