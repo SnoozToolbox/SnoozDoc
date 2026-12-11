@@ -4,7 +4,7 @@
 Import Annotations from Text 
 ==============================
 
-Tool to import annotations from a text file (.csv, .tsv, .txt) into the accessory .tsv file used by Snooz.
+Tool to import annotations from a text file (.csv, .tsv, .txt) into the Snooz .tsv annotation file.
 
 Steps
 -----------------
@@ -14,7 +14,7 @@ Steps
 PSG files are mandatory, and the only supported format is .edf. The annotation file to be imported must be saved in the same location as the PSG file.
 
 .. warning::
-    The annotation file must **not** have the same filename as the PSG file, otherwise Snooz will attempt to load it as a Snooz accessory file.
+    The annotation file must **not** have the same filename as the PSG file, otherwise Snooz will attempt to load it as a Snooz .tsv annotation file.
     To prevent processing errors, please specify a **prefix** and/or **suffix** for the annotation file.
     
 Select the PSG files for which you want to import additional annotations. You can select multiple files at once.
@@ -75,10 +75,10 @@ File encoding :
 
 **Output**
 
-Annotations will be appended to the Snooz accessory .tsv file for each corresponding PSG file (named after the PSG file).
+Annotations will be appended to the Snooz .tsv annotation file for each corresponding PSG file (named after the PSG file).
 Any previously saved annotations in the file with the same group and name as the new annotations, on every channel, will be deleted before appending the new data.
 	
-The columns of the Snooz accessory file are as follows:
+The columns of the Snooz .tsv annotation file are as follows:
    1. group : The category of the annotation (annotations with different names can be grouped into the same category), e.g. spindle
    2. name: The text label of the annotation, e.g., spindle_a7
    3. start_sec: The onset of the annotation in seconds, e.g., 300

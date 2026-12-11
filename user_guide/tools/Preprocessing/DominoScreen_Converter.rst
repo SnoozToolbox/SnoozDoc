@@ -4,7 +4,7 @@
 Convert Annotations from DOMINOScreen
 ==============================================
 
-To convert the DOMINO ASCII accessory files (export ANALYSIS DATA - WITHOUT SLEEP PROFILE) to one Snooz accessory .tsv file per recording folder, named after the EDF file of the folder. The sleep profile gives the sleep stages (group stage).
+To convert the DOMINO ASCII annotation files (export ANALYSIS DATA - WITHOUT SLEEP PROFILE) to one Snooz .tsv annotation file per recording folder, named after the EDF file of the folder. The sleep profile gives the sleep stages (group stage).
 
 .. warning::
 
@@ -42,7 +42,7 @@ Supported Formats
         00:54:16,219-00:55:26,219; 70;Obstructive Apnea
         01:36:57,630-01:37:16,870; 19;Flow Limitation
 
-**Examples of supported accessory files**
+**Examples of supported annotation files**
 
 * Cardiac Events
 * Classification Arousals
@@ -168,7 +168,7 @@ The recorded or computed values are skipped. Their files have a value at each ti
         23:57:02,000; 12
         23:57:03,000; 14
 
-**Examples of unsupported accessory files**
+**Examples of unsupported annotation files**
 
 * Systolic PTT
 * Act
@@ -198,7 +198,7 @@ The recorded or computed values are skipped. Their files have a value at each ti
 
 .. note::
 
-    Look at the "Input Folders" step of the "Convert Annotations from DOMINOScreen" tool to know how to organize the files in order to convert them to the Snooz accessory .tsv file.
+    Look at the "Input Folders" step of the "Convert Annotations from DOMINOScreen" tool to know how to organize the files in order to convert them to the Snooz .tsv annotation file.
 
 
 Version History

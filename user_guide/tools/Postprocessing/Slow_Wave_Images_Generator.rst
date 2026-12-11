@@ -16,7 +16,7 @@ This tool allows to generate images of slow wave (SW) signal curves.
 
 .. warning::
 
-   Make sure the SW have been already detected and the annotations have been saved in the accessory file.
+   Make sure the SW have been already detected and the annotations have been saved in the annotation file.
 
 This generator uses the files produced by the tools :ref:`Slow_wave_detection` or :ref:`Slow_wave_classifier` if you are interested in the SW category. 
 The SW characteristics are used as references to properly align the superimposed signals of SW, therefore, this tool requires the Slow Wave characteristics files. 
@@ -36,7 +36,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   

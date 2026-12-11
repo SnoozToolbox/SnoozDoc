@@ -12,7 +12,7 @@ Domino Converter
 Overview
 --------
 
-To convert DOMINO accessory files (ASCII) in one Snooz accessory tsv file.
+To convert DOMINO annotation files (ASCII) in one Snooz .tsv annotation file.
 
 Inputs
 ------

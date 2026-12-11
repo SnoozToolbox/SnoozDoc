@@ -9,7 +9,7 @@ This tool allows you to delete or edit annotations in batches. Useful for making
 .. warning::
 
     At runtime the annotations in the original files will be overwritten if you ask any change via this tool.
-    Make a copy of your annotations files (.tsv, .STS or .ent).
+    Make a copy of your annotation files (.tsv, .STS or .ent).
 
 Steps
 -----------------
@@ -20,7 +20,7 @@ PSG files including header and events are needed. Start by opening your PSG file
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with the .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   

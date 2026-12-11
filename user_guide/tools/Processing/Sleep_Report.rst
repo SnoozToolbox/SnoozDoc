@@ -39,7 +39,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -53,7 +53,7 @@ For more details on accepted formats, see :ref:`accepted_format`.
 
 **2 - Events Report**
 
-The annotations included in your accessory files are listed in order to allow you to select groups of events or directly names of events. 
+The annotations included in your annotation files are listed in order to allow you to select groups of events or directly names of events. 
 
 .. note::
 

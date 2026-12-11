@@ -11,9 +11,9 @@ How to read the PSG file?
 
 Developpers can read PSG file via ``PSGReader`` module from the CEAMSModules package.
 The ``PSGReader`` module currently supports three PSG file formats, although only CEAMS users have access to the **NATUS** and **Stellate** formats.
-Using the ``PSGReader`` module allows developers to interact with different PSG formats (e.g., .edf, .sig or .eeg) and accessory files (e.g., .tsv, .sts, or .ent) 
+Using the ``PSGReader`` module allows developers to interact with different PSG formats (e.g., .edf, .sig or .eeg) and annotation files (e.g., .tsv, .sts, or .ent) 
 with a unified set of methods, providing an abstraction layer for easier integration through the ``PSGReaderManager``.
-To be read correctly by tools in the CEAMSTools package, the accessory file must have the same name as the PSG file and be located in the same folder as the PSG file.
+To be read correctly by tools in the CEAMSTools package, the annotation file must have the same name as the PSG file and be located in the same folder as the PSG file.
 
 PSG Reader Manager
 --------------------------
@@ -42,7 +42,7 @@ Snooz architecture repository: ``snooz-toolbox``
 
     Developers who wish to add support for additional PSG file formats can add their classes to the appropriate resources folder.
 
-How to read the Snooz accessory .tsv file?
+How to read the Snooz .tsv annotation file?
 ============================================
 
 The recommanded strategy is to use the methods in the ``PSGReaderManager`` class; you can explore the ``PSGReader`` and ``PSGWriter`` modules from the ``CEAMSModules`` package.
@@ -103,11 +103,11 @@ pandas.read_csv input parameters:
 Channel transformation
 --------------------------
 
-Be aware that the Snooz accessory file allows annotations to be channel-specific. 
+Be aware that the Snooz .tsv annotation file allows annotations to be channel-specific. 
 The channels column is defined as a list of channels, and this list can also be empty, indicating that the annotation is not channel-specific.
 However, annotations are regenerated in the ``PSGReaderManager`` to ensure that there is a maximum of one channel per annotation, and the format becomes a string instead of a list.
 This means that an annotation defined on two channels will be generated as two separate annotations, each corresponding to one channel within Snooz.  
-The modules in the CEAMSModules package expect a string for channels in the annnotations, except for the modules responsible for accessing the accessory files, such as ``PSGReader``, ``PSGWriter``, ``EventReader``, ``CVSReaderMaster`` and ``TsvWriter``.
+The modules in the CEAMSModules package expect a string for channels in the annnotations, except for the modules responsible for accessing the annotation files, such as ``PSGReader``, ``PSGWriter``, ``EventReader``, ``CVSReaderMaster`` and ``TsvWriter``.
 For the modules ``PSGReader`` and ``PSGWriter``, the transformation is managed by the ``PSGReaderManager`` class.
 For the modules ``EventReader``, ``CVSReaderMaster`` and ``TsvWriter``, the transformation is handled via the file ``manage_events.py``, included in the ``EventReader`` folder.
 

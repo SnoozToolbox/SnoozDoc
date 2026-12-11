@@ -38,7 +38,7 @@ PSG files including header and events are needed.
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -87,8 +87,8 @@ Mini-epochs classification parameters:
 
 Output
 ------
-The REMs detected events and the phasic and tonic mini-epochs are added in the annotations files (.tsv, .sts or .ent) depending of the format used.
-If the annotations file already includes events with the same group and name as the events to be added, the existing entries will be removed before adding the new ones.
+The REMs detected events and the phasic and tonic mini-epochs are added in the annotation files (.tsv, .sts or .ent) depending of the format used.
+If the annotation file already includes events with the same group and name as the events to be added, the existing entries will be removed before adding the new ones.
 
 Each event is defined by : 
    1. group : The group where the events are added (i.e. REM).

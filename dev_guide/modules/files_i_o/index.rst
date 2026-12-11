@@ -41,7 +41,7 @@ Quick reference
      - Reads the spindle/sw output files and generates the "Detected events cohort report" file clean or transposed.
    * - :ref:`Domino Converter <module_dominoconverter>`
      - 2.1.2
-     - Converts DOMINO accessory files (ASCII) in one Snooz accessory tsv file.
+     - Converts DOMINO annotation files (ASCII) in one Snooz .tsv annotation file.
    * - :ref:`EDF Annotations Reader <module_edfannotationsreader>`
      - 2.0.2
      - Used to read the EDF Annotations signal and create a pandas dataframe with the events.

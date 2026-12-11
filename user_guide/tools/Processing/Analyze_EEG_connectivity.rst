@@ -30,7 +30,7 @@ Steps
 
    Start by opening your PSG files (.edf, .eeg or .sts).
 
-   * The .tsv file is also needed for the EDF format.
+   * The Snooz .tsv annotation file is also needed for the EDF format.
    * The .sig file is also needed for Stellate format.
    * The whole NATUS subject folder is also needed for the .eeg format.
 

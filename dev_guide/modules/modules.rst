@@ -266,7 +266,7 @@ All modules
      - :ref:`Domino Converter <module_dominoconverter>`
      - Files I/O
      - 2.1.2
-     - Converts DOMINO accessory files (ASCII) in one Snooz accessory tsv file.
+     - Converts DOMINO annotation files (ASCII) in one Snooz .tsv annotation file.
    * - 44
      - :ref:`EDF Annotations Reader <module_edfannotationsreader>`
      - Files I/O

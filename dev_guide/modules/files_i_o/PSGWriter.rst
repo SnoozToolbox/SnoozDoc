@@ -12,11 +12,11 @@ PSGWriter
 Overview
 --------
 
-Write a PSG file. The PSG signals are always in a file separated from the annotations file containning the events. 
+Write a PSG file. The PSG signals are always in a file separated from the annotation file containning the events. 
 
 .. note:: The setting (bool flag) "overwrite_signals" allows to overwrite the signal and "overwrite_events" allows to overwrite the events.
 
-.. note:: If input_filename and output_filename are the same, the PSG file will be overwritten when overwrite_signals is True and the annotations file will be overwritten when overwrite_events is True.
+.. note:: If input_filename and output_filename are the same, the PSG file will be overwritten when overwrite_signals is True and the annotation file will be overwritten when overwrite_events is True.
 
 Inputs
 ------

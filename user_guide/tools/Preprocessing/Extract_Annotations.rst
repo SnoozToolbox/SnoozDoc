@@ -19,7 +19,7 @@ PSG files including header and events are needed. Start by opening your PSG file
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with the .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -46,9 +46,9 @@ The output file is named as the input file with the suffix defined by the user.
 
 .. warning::
 
-    The time elapsed is only for debug purpose and is not included in the Snooz accessory format.
-    Snooz does not support the time elapsed as part of its accessory file.  
-    If you want to use the generated file as accessory file in Snooz, make sure to uncheck the option to add the "Time Elapsed".
+    The time elapsed is only for debug purpose and is not included in the Snooz annotation file format.
+    Snooz does not support the time elapsed as part of its annotation file.  
+    If you want to use the generated file as annotation file in Snooz, make sure to uncheck the option to add the "Time Elapsed".
 
 
 Version History

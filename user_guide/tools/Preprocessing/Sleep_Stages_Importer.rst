@@ -4,13 +4,13 @@
 Import Sleep Stage Text Vector
 ===============================
 
-Tool to import sleep stages from a text file (.csv, .tsv, .txt) into the accessory .tsv file for Snooz.
+Tool to import sleep stages from a text file (.csv, .tsv, .txt) into the Snooz .tsv annotation file.
 
 .. warning::
 
     **File format**  
 
-    PSG files are mandatory, and the only supported format is .edf. The sleep stages file must cover the entire recording, filling gaps with 'Unscored' stages.  One sleep stage per row. The file can include extraneous columns.  When the file is shorter than the recording, the last epochs keep their stage in the accessory file ("Unscored" when it had none). A file longer than the recording is not imported.
+    PSG files are mandatory, and the only supported format is .edf. The sleep stages file must cover the entire recording, filling gaps with 'Unscored' stages.  One sleep stage per row. The file can include extraneous columns.  When the file is shorter than the recording, the last epochs keep their stage in the annotation file ("Unscored" when it had none). A file longer than the recording is not imported.
 
 Steps
 -----------------
@@ -47,7 +47,7 @@ Version History
 
 * v2.3.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including the settings view of the Sleep Stages Importer module. The list of sleep stages files shows the file names (the whole path in a tooltip).
-    - Corrected the introduction: when the file is shorter than the recording, the last epochs keep their stage in the accessory file.
+    - Corrected the introduction: when the file is shorter than the recording, the last epochs keep their stage in the annotation file.
     - Fixed the Input Stages Files step: cancelling the file dialog emptied the list, and Clear all left empty rows.
     - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
     - The “Input Files” step checks the annotation file of each EDF file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. The sleep stages are not checked, since the tool imports them. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error. See :ref:`annotation_check`.

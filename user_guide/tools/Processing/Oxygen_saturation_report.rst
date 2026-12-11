@@ -31,7 +31,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -95,7 +95,7 @@ The user specifies the file location to save the Cohort Oxygen Saturation Report
 
 **Optional outputs**
 
-The detected desaturation and recovery events and the detected artifacts (group SpO2, names desat_SpO2, recovery_SpO2 and art_SpO2) can be saved in the accessory file associated with the recording, for review.
+The detected desaturation and recovery events and the detected artifacts (group SpO2, names desat_SpO2, recovery_SpO2 and art_SpO2) can be saved in the annotation file associated with the recording, for review.
 
 The user can select an output directory to save the following outputs for each recording :
 
@@ -339,7 +339,7 @@ Version History
 
 * v2.11.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including those shared with other tools (Sleep Cycles, Input Files, Non valid sections), with a new illustration of a desaturation. The reference is in APA style, with a DOI link.
-    - Corrected the Output Files page: the events written in the accessory file also include the artefacts detected (art_SpO2).
+    - Corrected the Output Files page: the events written in the annotation file also include the artefacts detected (art_SpO2).
     - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
     - “Select all” and “Reset all files” in the “Non valid sections” step are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.
     - The “Input Files” step checks the annotations of each file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error, instead of the question about missing annotation files and the table of sleep stage warnings. See :ref:`annotation_check`.

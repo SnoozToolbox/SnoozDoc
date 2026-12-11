@@ -13,7 +13,7 @@ The detection criteria are editable, but below are the default ones, along with 
    :alt: Alternative text    
    :align: center
 
-The slow wave events detected are added into the accessory file (.tsv, .STS or .ent).
+The slow wave events detected are added into the annotation file (.tsv, .STS or .ent).
 
 The event information is :
 
@@ -96,7 +96,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -114,7 +114,7 @@ For more details on accepted formats, see :ref:`accepted_format`.
 
    .. warning::
       
-      Artefacts must be previously detected and saved in the accessory file.
+      Artefacts must be previously detected and saved in the annotation file.
 
 **3 - Detection Criteria**
 

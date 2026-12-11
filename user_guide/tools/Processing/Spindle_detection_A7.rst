@@ -11,7 +11,7 @@ This tool allows for the detection of spindles in specific sleep stages using th
 The algorithm computes the absolute power (mean square) in the sigma band, the relative sigma power based on the power spectral density (PSD), and the covariance and correlation between the sigma-filtered and unfiltered EEG signals over sliding windows (0.3 s length with a 0.1 s step). 
 It then detects a spindle if the 4 features extracted from EEG exceed their respective threshold (1.25 μV2, 1.6 x STD, 1.3 x STD and 69%).
 
-The spindle events detected are added into the accessory file (.tsv, .STS or .ent).
+The spindle events detected are added into the annotation file (.tsv, .STS or .ent).
 
 The event information is :
 
@@ -85,7 +85,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -103,7 +103,7 @@ Select events to disable the spindle detection.
 
 .. warning::
    
-   Artefacts must be previously detected and saved in the accessory file.
+   Artefacts must be previously detected and saved in the annotation file.
 
 **3 - Detection Settings**
 

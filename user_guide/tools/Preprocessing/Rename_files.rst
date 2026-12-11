@@ -4,18 +4,18 @@
 Rename files
 ===================
 
-Rename a list of files based on user-defined renaming rules.  A common use case is renaming accessory files to ensure they match the corresponding PSG recording.
+Rename a list of files based on user-defined renaming rules.  A common use case is renaming annotation files to ensure they match the corresponding PSG recording.
 
 .. note::
 
-    In many tools included in Snooz, users add the PSG files, and Snooz automatically searches for an accessory file within the same folder that shares the same filename.
+    In many tools included in Snooz, users add the PSG files, and Snooz automatically searches for an annotation file within the same folder that shares the same filename.
 
 Steps
 -----------------
 
 **1 - Input Files**
 
-Choose the files to rename. Any kind of file can be renamed, for example accessory files (.tsv) or text files (.txt). Choosing files again replaces the list.
+Choose the files to rename. Any kind of file can be renamed, for example Snooz .tsv annotation files or text files (.txt). Choosing files again replaces the list.
 
 Define the renaming rules. Snooz applies them to the name of each file, without its extension, in this order, then puts the extension back:
 

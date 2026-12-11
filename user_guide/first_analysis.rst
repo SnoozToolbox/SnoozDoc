@@ -36,7 +36,7 @@ Most tools need the **sleep stages** in the annotation file: they analyse the si
 
 The words of Snooz:
 
-* **Annotation file**: some older pages of this documentation call it the *accessory file*.
+* **Annotation file**: the file of the annotations of a PSG file, its events and its sleep stages. Its format is described in :ref:`annotation_file_format`.
 * **Event group** and **event name**: each annotation has a group (``stage``, ``arousal``...) and a name (``2``, ``arousal_spont``...). The tools select the events by group or by name.
 * **Montage** and **channels**: the channels of a PSG file, as the montage of the file shows them. A tool asks for the channels it analyses (an EEG channel, the two EOG channels...).
 * **Cohort**: the recordings analysed together in one run. The cohort reports have one row per recording.

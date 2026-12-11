@@ -12,7 +12,7 @@ This tool detects sleep spindles in specific sleep stages using SUMO (Slim U-Net
 SUMO leverages deep convolutional networks to process minimally preprocessed EEG signals, achieving a higher level of agreement with expert consensus.
 By automating the spindle identification process with superior precision, SUMO facilitates large-scale spindle studies while reducing the impact of intra- and inter-rater variability observed in manual scoring.
 
-The spindle events detected are added into the accessory file (.tsv, .STS or .ent).
+The spindle events detected are added into the annotation file (.tsv, .STS or .ent).
 
 The event information is :
 
@@ -86,7 +86,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -104,7 +104,7 @@ Select events to disable the spindle detection.
 
 .. note::
 
-   If artefacts have not already been identified and saved in the accessory file, it is recommended to use the :ref:`Artifact_Detection` tool in the *Preprocessing* module before running SUMO for better detection accuracy.  
+   If artefacts have not already been identified and saved in the annotation file, it is recommended to use the :ref:`Artifact_Detection` tool in the *Preprocessing* module before running SUMO for better detection accuracy.  
 
 **3 - Detection Settings**
 

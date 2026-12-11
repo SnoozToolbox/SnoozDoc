@@ -14,7 +14,7 @@ The analysis can be performed on chosen annotations (see :ref:`PSA_per_event_inf
 
 .. warning::
 
-    The artifacts must be previously detected and saved in the accessory file in order to remove the artifacts from the analysis. 
+    The artifacts must be previously detected and saved in the annotation file in order to remove the artifacts from the analysis. 
 
 Steps
 -----------------
@@ -29,7 +29,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -42,7 +42,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 For more details on accepted formats, see :ref:`accepted_format`.
 
 **2 - Events to exclude**
-    Select events to exclude from the analysis (i.e. artefacts previously detected and saved in the accessory file).
+    Select events to exclude from the analysis (i.e. artefacts previously detected and saved in the annotation file).
 
 **3 - Filtering**
     The user must define the bandwidth of the bandpass filter and can optionally add a power-line notch filter.
@@ -222,7 +222,7 @@ Version History
     - Periodic/Aperiodic power spectral analysis is now available in addition to the standard spectral analysis.
     - The output report exports two separate reports for periodic and aperiodic power spectral analysis if the user selects to analyse them.
     - Add error handling workflow for PSG loading from workspaces and display failed files in the UI.
-    - Add error handling workflow for duplicated sleep stages in the annotations file.
+    - Add error handling workflow for duplicated sleep stages in the annotation file.
 
 * v4.6.2 : Distributed with CEAMS package version 7.5.0 — Snooz Toolbox 1.1.0
     - Fixed the widget enabling/disabling issue in Step 5: Annotation Selection.

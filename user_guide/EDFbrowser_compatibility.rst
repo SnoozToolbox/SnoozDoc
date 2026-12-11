@@ -6,7 +6,7 @@ EDFbrowser compatibility
 
 We recommend to use `EDFbrowser <https://www.teuniz.net/edfbrowser/>`_ a free, open-source, multiplatform, universal viewer, annotator and toolbox intended for, but not limited to, time-series storage files like EEG, EMG, ECG, BioImpedance, etc.
 
-EDFbrowser can open .edf file and import annotations from .tsv file via the menu **Tool -> Import Annotations -> ASCII/CSV**.
+EDFbrowser can open .edf file and import annotations from the Snooz .tsv annotation file via the menu **Tool -> Import Annotations -> ASCII/CSV**.
 To import the Snooz annotations, set the options as shown in the image below, and press **Import**:  
 
 .. image:: ./EDFbrowser_import_annotations.png

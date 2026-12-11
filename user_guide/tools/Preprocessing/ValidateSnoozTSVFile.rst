@@ -1,13 +1,13 @@
 .. _ValidateSnoozTSVFile:
 
 ===============================
-Validate Snooz TSV File
+Validate Snooz Annotation File
 ===============================
 
 Description
 -----------
 
-The ``ValidateSnoozTSVFile`` tool is part of the CEAMS Toolbox and is used to validate the content and structure of TSV files. 
+The ``ValidateSnoozTSVFile`` tool is part of the CEAMS Toolbox and is used to validate the content and structure of Snooz .tsv annotation files. 
 It checks the UTF-8 encoding of input files, verifies the column headers, inspects individual rows for correct data types and missing values,
 and validates sleep stage annotations. Logs of all validation results are generated for review.
 
@@ -31,7 +31,7 @@ Inputs
 ------
 
 **files** : ``List[str]``  
-    A list of TSV files to be validated.
+    A list of the annotation files (.tsv) to validate.
 
 **log_path** : ``str``  
     Path to the directory where validation log files will be saved.
@@ -48,7 +48,7 @@ Outputs
 Expected Column Format
 ----------------------
 
-Each TSV file is expected to have the following five columns, in order:
+Each annotation file is expected to have the following five columns, in order:
 
 - ``group`` (str) — category of the annotation (e.g., ``stage``)
 - ``name`` (str or int) — label or identifier of the annotation
