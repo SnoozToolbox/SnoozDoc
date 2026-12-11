@@ -50,7 +50,7 @@ PSG files including header and events are needed.
 
 For more details on accepted formats, see :ref:`accepted_format`.
 
-.. note:: Annotation files are not required for the functionality of this tool. However, if provided, they must include sleep staging. The REMs report is only generated with the sleep stages (Scored, in Detector Step). Without them (Unscored), the tool performs REMs detection solely based on the algorithm's detection criteria, on the whole recording.
+.. note:: Annotation files are not required for the functionality of this tool. However, if provided, they must include sleep staging. The REMs report is only generated with the sleep stages (Scored, in Detector Step). Without them (Unscored), the tool performs REMs detection solely based on the algorithm's detection criteria, on the whole recording. The marks of the files in this step follow the choice, and the sleep stages are checked only for a scored detection (see :ref:`annotation_check`).
 
 .. note:: If you do not have annotation files, we highly recommend using the "Score Sleep Stages with YASA" tool first to generate an annotation file, and then running this tool for more reliable REMs detection.
 
@@ -146,3 +146,4 @@ Version History
    - Redesigned the pages and the step descriptions of the tool, including those shared with other tools (Sleep Cycles, Input Files), with a new illustration of the REM events. The references are in APA style, with a DOI link.
    - Corrected the descriptions of the outlier removal (Algorithm's Details) and of the location of the REM characteristics folder, saved next to the cohort report (Output File).
    - Removed the Parameters Description step: the detection criteria are described in the tooltips of Detector Step.
+   - The “Input Files” step checks the annotations of each file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. The sleep stages are checked only for a scored detection (“Scored” in the step of the detector). At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error, instead of the two warnings about missing annotation files. See :ref:`annotation_check`.

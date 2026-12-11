@@ -50,3 +50,4 @@ Version History
     - Corrected the introduction: when the file is shorter than the recording, the last epochs keep their stage in the accessory file.
     - Fixed the Input Stages Files step: cancelling the file dialog emptied the list, and Clear all left empty rows.
     - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - The “Input Files” step checks the annotation file of each EDF file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. The sleep stages are not checked, since the tool imports them. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error. See :ref:`annotation_check`.

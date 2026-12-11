@@ -78,11 +78,12 @@ Below is an example of an empty tool to guide you through the interface.
    .. warning::  
       
       Before running, Snooz checks the settings of each step in order. At the first step with a setting to fix, Snooz opens the step, shows it in red with the note "Check the settings of this step", and explains what to fix in a message. Fix the setting, then press **Run** again.
+      Once the settings of all the steps are valid, Snooz reads the annotation files of Step ``1 - Input Files`` again. When files have a problem that may stop them with an error, a window lists them before the run (see :ref:`annotation_check`).
 
 While the tool runs, a progress window shows the file being analysed and the number of files (e.g., "Analysing file 2 of 10"), the module that is running, the elapsed time and, after the first file, an estimate of the time left.
 Snooz is busy until the process is completed. At the end, a window gives the result of the run.
 
-* The files done, and each file that could not be processed, with the module that stopped it, why, and what to do.
+* The files done, and each file that could not be processed, with the module that stopped it, why, and what to do. When the annotation file is the likely cause, **What to do** ends with a link to :ref:`accepted_format`.
 * The log file of the run, saved in the Snooz log folder. **Show the log** opens the log of the run, and **Open the log folder** shows its folder (see :ref:`run_log`).
 
 **6.** The buttons at the bottom left of the tool give help.
@@ -116,6 +117,37 @@ In the log window, **Show** and **Technical details** are at the left, and the s
 * **Copy** and **Save as...** copy or save the whole log, with the technical details.
 * **Save the file list...** saves one row per file in a .tsv file: its result, its number of warnings, its time, and the module that stopped it with why and what to do. Open it in a spreadsheet application to sort and filter the files.
 * **Report this problem** copies the log and opens the feedback form. Paste the log into the form, so we can see what happened.
+
+.. _annotation_check:
+
+Check the Annotation Files in the Input Files Step
+==================================================
+
+When PSG files are added in Step ``1 - Input Files``, Snooz checks the annotations of each file. For an EDF file, it reads its Snooz .tsv annotation file with the checks of :doc:`Validate Snooz Annotation File <Preprocessing/ValidateSnoozTSVFile>`. For a Stellate or NATUS recording, it checks the sleep stages read from the recording.
+
+.. image:: ./Annotation_check_files.png
+   :width: 350
+   :alt: The list of PSG files with a mark next to each file, and the Annotation check callout under the list
+
+* A mark next to each file gives its status. A green mark means that the annotations look valid, an amber mark a note (nothing to fix), and a red mark a problem to fix.
+* Point at a file to read what was found and, for each problem or note, what to do.
+* The **Annotation check** callout under the list counts the files of each mark. It is amber when a file has a problem.
+* **Annotation validation report** lists the problems and notes of all the files in a table, with what to do. It reads the annotation files again, so the changes made in them since the files were added are included. **Download as TSV** saves the table for a spreadsheet application.
+
+The problems are, for example, an EDF file without its annotation file, an annotation file that is not in the Snooz format (with the line to correct), no sleep stages, or sleep stages in a group other than ``stage``, such as ``Stage``. The notes are, for example, stage 4 (converted to N3 during the run) and sleep stages written twice (the duplicates are removed during the run).
+The format of the annotation file and the names of the sleep stages are described in :ref:`accepted_format`. In the tables of **Annotation validation report** and of the window at **Run**, the **What to do** of these problems ends with a link to the section to read.
+
+The tools that make the sleep stages or do not use them, such as **Score Sleep Stages with YASA**, do not check the sleep stages. In **Detect REM events with YASA**, the sleep stages are checked only for a scored detection (**Scored** in the step of the detector).
+
+When **Run** is pressed and the settings of all the steps are valid, Snooz reads the annotation files again, so the changes made since the files were added are included. When files have a problem that may stop them with an error during the run, a window lists them with what to do.
+
+.. image:: ./Annotation_check_run.png
+   :width: 700
+   :alt: The window at Run with the problem of a file and what to do
+
+* Click **Cancel** to fix them first, or **Continue anyway** to run with them.
+* When no file has a problem, no window is shown and the run starts. The notes do not stop the run, and they stay in the list and in the report.
+* The tools that need the sleep stages of every recording, such as the spindle detectors, do not run when a file has no sleep stages. The message names the file.
 
 
 Load a Workspace for a Specific Tool

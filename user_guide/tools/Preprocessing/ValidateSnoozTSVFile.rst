@@ -56,7 +56,8 @@ Each TSV file is expected to have the following five columns, in order:
 - ``duration_sec`` (float or int) — annotation duration in seconds
 - ``channels`` (str) — channels to which the annotation applies
 
-A sixth column, ``time elapsed (HH:MM:SS)``, is accepted after them.
+A sixth column, ``time elapsed (HH:MM:SS)``, is accepted after them, also written ``time elapsed(HH:MM:SS)`` in the files of earlier versions of Snooz.
+A UTF-8 file that starts with a byte order mark (BOM) is accepted.
 
 
 Validation Logic
@@ -78,7 +79,9 @@ Errors and Logs
 ---------------
 
 If issues are detected during validation, they are logged in the corresponding ``_validation_log.txt`` file in the `log_path` directory.
-Each error includes the row number and a description of the problem.
+Each problem gives the line in the file, as a text editor or a spreadsheet numbers it (line 1 is the header), and a description of the problem.
+The expected format is described in :ref:`annotation_file_format`, and the names of the sleep stages in :ref:`sleep_staging_format`.
+The same checks run in Step ``1 - Input Files`` of the tools (see :ref:`annotation_check`).
 
 
 Version History
@@ -95,3 +98,6 @@ Version History
 * v2.0.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool. The introduction lists all the checks of the validation.
     - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - The messages give the line in the file instead of the row of the table, and the check goes on after a line without a group.
+    - A UTF-8 byte order mark and the header ``time elapsed(HH:MM:SS)`` of earlier files are accepted.
+    - New messages for an empty file, a double quote that is never closed, and sleep stages in a group such as ``Stage``. The files with problems are checked about 10 times faster.

@@ -77,6 +77,16 @@ Outputs
        | first_name : first name of the subject recorded
        | last_name : last name of the subject recorded
 
+Annotation check in a tool
+--------------------------
+
+In Step ``1 - Input Files`` of a tool, the settings view of PSGReader checks the annotations of each file when it is added, and again at **Run** (see :ref:`annotation_check`). The Snooz .tsv annotation file of an EDF file is checked as **Validate Snooz Annotation File** checks it.
+
+* The module option ``sleep_stages_needed`` tells whether the tool needs the sleep stages of the files. Its default is ``"1"``. Set it to ``"0"`` in the ``module_options`` of the PSGReader node, in the JSON file of a tool that makes the sleep stages or does not use them. A file without sleep stages is then not a problem.
+* A step can change it while the tool is open with ``set_sleep_stages_needed(needed)`` of the settings view, as **Detect REM events with YASA** does for a scored or unscored detection.
+* A tool that cannot run a file without sleep stages sets ``valid_stage_mandatory = True`` in its "Input Files" step (``CEAMSTools.PowerSpectralAnalysis.InputFilesStep.InputFilesStep``). **Run** then stops at a file without sleep stages.
+* The window of the files with a problem is shown by ``on_confirm_run`` of the settings view. **Run** calls ``on_confirm_run`` of each settings view once the settings of all the steps are valid (``on_validate_settings``), so no other message follows the answer. A step can use it for its own last question. It returns ``False`` to cancel the run.
+
 Usage in a process
 ------------------
 

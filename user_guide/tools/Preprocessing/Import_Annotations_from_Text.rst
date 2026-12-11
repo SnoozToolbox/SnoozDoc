@@ -105,3 +105,4 @@ Version History
     - Corrected the introduction: the annotations removed before the import are those with the same group and name, on every channel.
     - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
     - The “Tool documentation” button opens this page: it was hidden, the link to the page was missing.
+    - The “Input Files” step checks the annotation file of each EDF file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. The sleep stages are not checked, since the tool does not need them. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error. See :ref:`annotation_check`.

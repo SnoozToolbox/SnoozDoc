@@ -149,3 +149,4 @@ Version History
     - Corrected the introduction: the report filenames start with the prefix (not a suffix), and the list of the predefined events reports.
     - Clarified the definition of the temporal links in the introduction and in the Temporal Links step.
     - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - The “Input Files” step checks the annotations of each file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error, instead of the question about missing annotation files and the table of sleep stage warnings. See :ref:`annotation_check`.

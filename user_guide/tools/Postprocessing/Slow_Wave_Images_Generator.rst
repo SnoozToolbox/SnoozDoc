@@ -143,3 +143,4 @@ Version History
    - “Remove” in the Input Files step is available only when a file is selected in the list.
    - “Select all” and “Reset all files” in the “SW Annotation” step are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.
    - In the “SW Annotation” step, the list of events follows the files selected with Ctrl+A or the arrow keys, so “Select all” ticks the events of all the selected files.
+   - The “Input Files” step checks the annotation file of each EDF file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. This file holds the slow waves. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error, instead of the table of sleep stage warnings. See :ref:`annotation_check`.

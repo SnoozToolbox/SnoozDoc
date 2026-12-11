@@ -25,10 +25,11 @@ The window at the end of the run lists each file that could not be processed, wi
 No sleep stages, or no annotation file
 =======================================
 
-Messages such as *"No event named '5' was found for learn-nsrr02.edf. The annotation file of this recording is missing, or it does not have these events."*, or a warning that a recording has no annotation file before the run.
+Messages such as *"No event named '5' was found for learn-nsrr02.edf. The annotation file of this recording is missing, or it does not have these events."*, or a red mark next to the recording in Step ``1 - Input Files``.
 
-* The annotation file must have the **same name** as the PSG file and be in the **same folder**. For an EDF file, it is a Snooz .tsv annotation file (``learn-nsrr01.edf`` and ``learn-nsrr01.tsv``).
-* The sleep stages are the events of the group ``stage``, named ``0``, ``1``, ``2``, ``3``, ``5`` or ``9``. Check the file with **Validate Snooz Annotation File** (Preprocessing).
+* In Step ``1 - Input Files``, point at the recording to read what was found and what to do, or click **Annotation validation report** for all the files. See :ref:`annotation_check`.
+* The annotation file must have the **same name** as the PSG file and be in the **same folder**. For an EDF file, it is a Snooz .tsv annotation file (``learn-nsrr01.edf`` and ``learn-nsrr01.tsv``). Its format is described in :ref:`annotation_file_format`.
+* The sleep stages are the events of the group ``stage``, named ``0``, ``1``, ``2``, ``3``, ``5`` or ``9``. Check the file with **Validate Snooz Annotation File** (Preprocessing). See :ref:`sleep_staging_format`.
 * Sleep stages saved in another format are imported first. See the table of :ref:`first_analysis`, section 2.
 * Without any sleep stages, **Score Sleep Stages with YASA** scores them automatically.
 
@@ -39,7 +40,7 @@ Snooz could not open a file
 The message *"Snooz could not open learn-nsrr01.edf"* when you add files to a tool.
 
 * Check that the file is an accepted PSG file: EDF, Stellate (.sig and .sts) or NATUS (CÉAMS users). See :ref:`accepted_format`.
-* For an EDF file, its annotation file (.tsv) must have the same name, in the same folder, and be in the Snooz format. **Validate Snooz Annotation File** checks it.
+* For an EDF file, its annotation file (.tsv) must have the same name, in the same folder, and be in the Snooz format (see :ref:`annotation_file_format`). **Validate Snooz Annotation File** checks it.
 * An EDF+ file with its annotations inside: import them first with **Import Annotations from EDF+**.
 
 
@@ -83,7 +84,7 @@ An error that the module did not expect
 
 The message *"An error that the module did not expect (KeyError: ...)"*.
 
-* Check the annotation file of the recording with **Validate Snooz Annotation File**: an annotation file that is not in the Snooz format often causes these errors.
+* Check the annotation file of the recording with **Validate Snooz Annotation File**: an annotation file that is not in the Snooz format often causes these errors. The format is described in :ref:`annotation_file_format`.
 * If it is valid, use **Report this problem** in the log window (**Help** -> **Logs**). It copies the log and opens the feedback form: paste the log into the form.
 
 
@@ -110,7 +111,7 @@ After **Run**, Snooz opens the step whose settings must be fixed, shows it in re
 The sleep stages have other names
 ==================================
 
-Sleep stages named W, N1, N2, N3, R, or S1 to S4, are renamed as in Snooz with **Edit Annotations** (Preprocessing): 0, 1, 2, 3, 5. S4 is not supported: rename it 3 (N3).
+Sleep stages named W, N1, N2, N3, R, or S1 to S4, are renamed as in Snooz with **Edit Annotations** (Preprocessing): 0, 1, 2, 3, 5. S4 is not supported: rename it 3 (N3). See :ref:`sleep_staging_format`.
 
 
 A workspace does not open

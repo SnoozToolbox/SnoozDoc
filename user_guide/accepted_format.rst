@@ -22,6 +22,8 @@ Additional PSG formats
 .. note::
     CÉAMS - Centre d'études avancées en médecine du sommeil (`ceams-carsm <https://ceams-carsm.ca/en/>`_)
 
+.. _annotation_file_format:
+
 Annotations file format
 ==========================================================
 
@@ -62,6 +64,8 @@ Many converters have been implemented in Snooz in order to create the Snooz acce
 I recommend exploring the preprocessing category to see if your annotation files can be converted into Snooz accessory files.
 The Snooz accessory file can be imported in the open-source universal viewer `EDFbrowser <https://www.teuniz.net/edfbrowser/>`_.
 For more details, see :ref:`EDFbrowser_compatibility`.
+
+.. _sleep_staging_format:
 
 Sleep staging
 ==========================================================

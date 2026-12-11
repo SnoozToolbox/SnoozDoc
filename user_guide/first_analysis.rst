@@ -76,6 +76,7 @@ Then:
 
 * When the sleep stages have other names (W, N1, R, S4...), rename them as in Snooz with :doc:`Edit Annotations <tools/Preprocessing/Annotations_Editor>` (S4 becomes 3, N3).
 * Check your annotation files with :doc:`Validate Snooz Annotation File <tools/Preprocessing/ValidateSnoozTSVFile>`. It tells, for each file, whether its format is valid and whether it has sleep stages.
+* When you add the files to a tool, Step ``1 - Input Files`` checks them too. A red mark next to a file shows a problem, and pointing at the file tells what to do. See :ref:`annotation_check`.
 
 Annotation files that are already Snooz .tsv annotation files, and Stellate recordings (a .sig file with its .sts file), need no conversion: check them with **Validate Snooz Annotation File**.
 
