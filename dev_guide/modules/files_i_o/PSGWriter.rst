@@ -7,7 +7,7 @@ PSGWriter
 
 **Package:** CEAMSModules 7.5.0
 
-**Version:** 2.3.1
+**Version:** 2.3.2
 
 Overview
 --------

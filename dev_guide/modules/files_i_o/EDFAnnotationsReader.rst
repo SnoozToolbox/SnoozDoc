@@ -7,7 +7,7 @@ EDF Annotations Reader
 
 **Package:** CEAMSModules 7.6.0
 
-**Version:** 2.0.3
+**Version:** 2.0.4
 
 Overview
 --------

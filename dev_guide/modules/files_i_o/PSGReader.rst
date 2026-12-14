@@ -7,7 +7,7 @@ PSGReader
 
 **Package:** CEAMSModules 7.6.0
 
-**Version:** 2.5.5
+**Version:** 2.5.6
 
 Overview
 --------
