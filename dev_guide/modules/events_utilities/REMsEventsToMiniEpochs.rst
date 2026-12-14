@@ -5,7 +5,7 @@ REMs to mini-epochs
 
 **Module name:** ``REMsEventsToMiniEpochs``
 
-**Package:** CEAMSModules 7.5.0
+**Package:** CEAMSModules 7.6.0
 
 **Version:** 0.0.1
 

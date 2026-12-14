@@ -5,9 +5,9 @@ Alias Signals
 
 **Module name:** ``AliasSignals``
 
-**Package:** CEAMSModules 7.5.0
+**Package:** CEAMSModules 7.6.0
 
-**Version:** 2.1.0
+**Version:** 2.3.0
 
 Overview
 --------

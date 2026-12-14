@@ -5,7 +5,7 @@ PSA on Events
 
 **Module name:** ``PSAOnEvents``
 
-**Package:** CEAMSModules 7.5.0
+**Package:** CEAMSModules 7.6.0
 
 **Version:** 3.4.0
 

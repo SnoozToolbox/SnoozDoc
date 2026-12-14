@@ -5,7 +5,7 @@ Spindle Detector Sumo
 
 **Module name:** ``SpindleDetectorSumo``
 
-**Package:** CEAMSModules 7.5.0
+**Package:** CEAMSModules 7.6.0
 
 **Version:** 3.1.1
 

@@ -67,7 +67,7 @@ Quick reference
      - 2.2.0
      - Creates a list of dictionaries with the channels from specific epochs during a recording.
    * - :ref:`Reset Signal Artefact <module_resetsignalartefact>`
-     - 2.1.0
+     - 2.3.0
      - Resets the signal that occurs during an artefact.
    * - :ref:`Score Sleep Stages YASA <module_yasasleepstaging>`
      - 2.2.1

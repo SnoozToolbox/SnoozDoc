@@ -4,6 +4,7 @@ Events Utilities
 .. toctree::
    :maxdepth: 1
 
+   ArtifactDetails
    ConnectivityDetails
    DefineEventGroup
    DiscardEvents
@@ -41,6 +42,9 @@ Quick reference
    * - Module
      - Version
      - Description
+   * - :ref:`Artifact Details <module_artifactdetails>`
+     - 0.0.0
+     - Computes artifact characteristics on the filtered EEG and exports a cohort report.
    * - :ref:`Connectivity Details <module_connectivitydetails>`
      - 2.0.1
      - Saving connectivity results  to disk.

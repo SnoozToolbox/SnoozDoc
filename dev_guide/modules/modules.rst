@@ -133,371 +133,376 @@ All modules
      - 2.0.0
      - Generates temporal links listed in the input temporal_links.
    * - 17
+     - :ref:`Artifact Details <module_artifactdetails>`
+     - Events Utilities
+     - 0.0.0
+     - Computes artifact characteristics on the filtered EEG and exports a cohort report.
+   * - 18
      - :ref:`Connectivity Details <module_connectivitydetails>`
      - Events Utilities
      - 2.0.1
      - Saving connectivity results  to disk.
-   * - 18
+   * - 19
      - :ref:`Define Event Group <module_defineeventgroup>`
      - Events Utilities
      - 2.0.1
      - Defines groups to events.
-   * - 19
+   * - 20
      - :ref:`Discard Events <module_discardevents>`
      - Events Utilities
      - 2.1.1
      - Discards too long, too short or events that occur during artefacts.
-   * - 20
+   * - 21
      - :ref:`Drop/Rename Events <module_droprenameevents>`
      - Events Utilities
      - 2.1.0
      - Drops events and/or rename events group and/or name.
-   * - 21
+   * - 22
      - :ref:`Event Combine <module_eventcombine>`
      - Events Utilities
      - 2.2.0
      - Combines two lists of events, with or without selection.
-   * - 22
+   * - 23
      - :ref:`Event Compare <module_eventcompare>`
      - Events Utilities
      - 2.0.1
      - Compares two sets of events .
-   * - 23
+   * - 24
      - :ref:`Event Creator <module_eventcreator>`
      - Events Utilities
      - 2.1.0
      - Creates a pandas Dataframe of events.
-   * - 24
+   * - 25
      - :ref:`Event Subdivision <module_eventsubdivision>`
      - Events Utilities
      - 1.0.2
      - Event Subdivision
-   * - 25
+   * - 26
      - :ref:`Events Splitter <module_eventssplitter>`
      - Events Utilities
      - 2.0.0
      - Used to split too long events.
-   * - 26
+   * - 27
      - :ref:`Extend Events <module_extendevents>`
      - Events Utilities
      - 2.0.1
      - Extend or shrink events by a percentage of their duration, applied to each side.
-   * - 27
+   * - 28
      - :ref:`Filter Events <module_filterevents>`
      - Events Utilities
      - 2.0.0
      - Selects  events from specific sleep stages.
-   * - 28
+   * - 29
      - :ref:`Performance By Event <module_performancebyevent>`
      - Events Utilities
      - 2.0.1
      - Compares two sets of events .
-   * - 29
+   * - 30
      - :ref:`PSA Pics Generator <module_psapicsgenerator>`
      - Events Utilities
      - 2.1.2
      - Used to generate figures of Power Spectral Analysis (PSA) data from PSA report files.
-   * - 30
+   * - 31
      - :ref:`REMs Details <module_remsdetails>`
      - Events Utilities
      - 2.3.1
      - Averages REMs events characteristics such as duration, amplitude and density per stage and sleep cycle.
-   * - 31
+   * - 32
      - :ref:`REMs to mini-epochs <module_remseventstominiepochs>`
      - Events Utilities
      - 0.0.1
      - REMs to mini-epochs
-   * - 32
+   * - 33
      - :ref:`Replace Event In Signals <module_replaceeventinsignals>`
      - Events Utilities
      - 2.2.0
      - Inserts samples from event dataframe inside a signals.
-   * - 33
+   * - 34
      - :ref:`Scoring Completeness <module_scoringcompleteness>`
      - Events Utilities
      - 2.0.0
      - Evaluates if the scoring (events) is unique, complete and specific to the sleep staging.
-   * - 34
+   * - 35
      - :ref:`Signals From Events <module_signalsfromevents>`
      - Events Utilities
      - 4.1.0
      - Manages a list of SignalModel from specific events during a recording.
-   * - 35
+   * - 36
      - :ref:`Sleep Stage Events <module_sleepstageevents>`
      - Events Utilities
      - 2.1.0
      - Creates a list of event from specific sleep stages during a recording.
-   * - 36
+   * - 37
      - :ref:`Sleep Stage Rename <module_sleepstagerename>`
      - Events Utilities
      - 2.0.1
      - Renames sleep stage annotation.
-   * - 37
+   * - 38
      - :ref:`Slow Wave Pics Generator <module_slowwavepicsgenerator>`
      - Events Utilities
      - 3.1.1
      - Used to generate pictures of slow wave events.
-   * - 38
+   * - 39
      - :ref:`Slow Waves Details <module_slowwavesdetails>`
      - Events Utilities
      - 2.6.0
      - Averages slow wave events characteristics such as duration, amplitude, frequency and so on per stage and sleep cycle.
-   * - 39
+   * - 40
      - :ref:`Spindles Details <module_spindlesdetails>`
      - Events Utilities
      - 2.5.0
      - Computes spindles events characteristics such as duration, amplitude, frequency and so on.
-   * - 40
+   * - 41
      - :ref:`Windows To Samples <module_windowstosamples>`
      - Events Utilities
      - 2.0.0
      - Converts information based on windows (i.e. RMS energy) into a time series.
-   * - 41
+   * - 42
      - :ref:`Csv Reader Master <module_csvreadermaster>`
      - Files I/O
      - 2.1.2
      - Reads events from a CSV file.
-   * - 42
+   * - 43
      - :ref:`Detections Cohort Review <module_detectionscohortreview>`
      - Files I/O
      - 2.1.2
      - Reads the spindle/sw output files and generates the "Detected events cohort report" file clean or transposed.
-   * - 43
+   * - 44
      - :ref:`Domino Converter <module_dominoconverter>`
      - Files I/O
      - 2.1.2
      - Converts DOMINO annotation files (ASCII) in one Snooz .tsv annotation file.
-   * - 44
+   * - 45
      - :ref:`EDF Annotations Reader <module_edfannotationsreader>`
      - Files I/O
-     - 2.0.2
+     - 2.0.4
      - Used to read the EDF Annotations signal and create a pandas dataframe with the events.
-   * - 45
+   * - 46
      - :ref:`Edf Xml Reader <module_edfxmlreader>`
      - Files I/O
      - 2.1.0
      - Reads events from a EDF.XML file.
-   * - 46
+   * - 47
      - :ref:`Edf Xml Reader Master <module_edfxmlreadermaster>`
      - Files I/O
      - 2.1.0
      - Reads events from a EDF.XML files or .XML files.
-   * - 47
+   * - 48
      - :ref:`Edf Xml Writer <module_edfxmlwriter>`
      - Files I/O
      - 2.0.1
      - Creates an XML file based on compumedic format.
-   * - 48
+   * - 49
      - :ref:`Event Reader <module_eventreader>`
      - Files I/O
      - 3.0.1
      - Reads events from a Tsv file.
-   * - 49
+   * - 50
      - :ref:`Json Path Editor Master <module_jsonpatheditormaster>`
      - Files I/O
      - 2.0.3
      - Edits JSON files by replacing paths within the JSON structure.
-   * - 50
+   * - 51
      - :ref:`PSA Cohort Review <module_psacohortreview>`
      - Files I/O
      - 2.6.2
      - Reads the PSA output file and generates the PSA file clean or transposed.
-   * - 51
+   * - 52
      - :ref:`PSGReader <module_psgreader>`
      - Files I/O
-     - 2.5.5
+     - 2.5.6
      - Reads a PSG file.
-   * - 52
+   * - 53
      - :ref:`PSGWriter <module_psgwriter>`
      - Files I/O
-     - 2.3.1
+     - 2.3.2
      - Writes a PSG file.
-   * - 53
+   * - 54
      - :ref:`Rename File List <module_renamefilelist>`
      - Files I/O
      - 2.1.2
      - Renames files based on input parameters such as prefix.
-   * - 54
+   * - 55
      - :ref:`Sleep Stages Importer <module_sleepstagesimporter>`
      - Files I/O
      - 2.1.3
      - Imports sleep stages from a textfile into the sleep_stages dataframe.
-   * - 55
+   * - 56
      - :ref:`TSV Validator Master <module_tsvvalidatormaster>`
      - Files I/O
      - 2.0.2
      - Validates TSV files by checking their encoding and structure.
-   * - 56
+   * - 57
      - :ref:`Tsv Writer <module_tsvwriter>`
      - Files I/O
      - 2.1.0
      - Saves events to a CSV file.
-   * - 57
+   * - 58
      - :ref:`Hypnogram <module_hypnogram>`
      - Hypnogram Analysis
      - 2.1.0
      - Displays in the results view an hypnogram and its sleep cycles.
-   * - 58
+   * - 59
      - :ref:`Sleep Bouts <module_sleepbouts>`
      - Hypnogram Analysis
      - 2.1.1
      - Supports sleep bouts operations within a Snooz process.
-   * - 59
+   * - 60
      - :ref:`Sleep Cycles Delimiter <module_sleepcyclesdelimiter>`
      - Hypnogram Analysis
      - 2.6.3
      - Compute the sleep cycles.
-   * - 60
+   * - 61
      - :ref:`Sleep Report <module_sleepreport>`
      - Hypnogram Analysis
      - 2.2.0
      - Generates a sleep report in CSV file.
-   * - 61
+   * - 62
      - :ref:`Alias Signals <module_aliassignals>`
      - Parameters
-     - 2.1.0
+     - 2.3.0
      - Extract only the signals with a specific Alias.
-   * - 62
+   * - 63
      - :ref:`Constant <module_constant>`
      - Parameters
      - 2.1.0
      - Passes a value to the next node.
-   * - 63
+   * - 64
      - :ref:`Create Dictionary <module_createdict>`
      - Parameters
      - 2.0.2
      - Transforms key-value inputs into a dictionary output while preserving the original value.
-   * - 64
+   * - 65
      - :ref:`Create List of Group Name <module_createlistofgroupname>`
      - Parameters
      - 2.0.2
      - Creates a list of tuples that has two values of group and name.
-   * - 65
+   * - 66
      - :ref:`Create Tuple <module_createtuple>`
      - Parameters
      - 2.0.2
      - Creates a tuple from two input values.
-   * - 66
+   * - 67
      - :ref:`Dictionary <module_dictionary>`
      - Parameters
      - 2.0.0
      - Returns a value based on a key received in input.
-   * - 67
+   * - 68
      - :ref:`String Manip <module_stringmanip>`
      - Parameters
      - 2.0.0
      - Allows string manipulaiton.
-   * - 68
+   * - 69
      - :ref:`Epoch Signal <module_epochsignal>`
      - Signal Processing
      - 2.0.1
      - Segments EEG signals into overlapping or non-overlapping epochs of fixed duration.
-   * - 69
+   * - 70
      - :ref:`Filter Signal <module_filtersignal>`
      - Signal Processing
      - 2.2.0
      - Applies a FIR/IIR filter to EEG signals.
-   * - 70
+   * - 71
      - :ref:`Ica Components <module_icacomponents>`
      - Signal Processing
      - 2.1.1
      - Find components of a signal with idependant component analysis.
-   * - 71
+   * - 72
      - :ref:`Ica Restore <module_icarestore>`
      - Signal Processing
      - 2.1.0
      - Reconstructs signal from ICA components.
-   * - 72
+   * - 73
      - :ref:`Invert Signals <module_invertsignals>`
      - Signal Processing
      - 2.1.0
      - Inverts signals.
-   * - 73
+   * - 74
      - :ref:`IRASA YASA <module_irasayasa>`
      - Signal Processing
      - 0.0.2
      - Spectral power decomposition using IRASA algorithm.
-   * - 74
+   * - 75
      - :ref:`Moving RMS <module_movingrms>`
      - Signal Processing
      - 2.0.0
      - Computes RMS value on a moving window.
-   * - 75
+   * - 76
      - :ref:`PSA Compilation FOOOF <module_psacompilationfooof>`
      - Signal Processing
      - 0.2.1
      - Analyses and reports the PSD output designed specifically for FOOOF analysis.
-   * - 76
+   * - 77
      - :ref:`Remove Channel Artefact <module_removechannelartefact>`
      - Signal Processing
      - 2.0.1
      - Removes full-channel artefacts from signals and events.
-   * - 77
+   * - 78
      - :ref:`Resample <module_resample>`
      - Signal Processing
      - 2.1.0
      - Resamples a signal.
-   * - 78
+   * - 79
      - :ref:`Rescale Signal <module_rescalesignal>`
      - Signal Processing
      - 2.2.0
      - Creates a list of dictionaries with the channels from specific epochs during a recording.
-   * - 79
+   * - 80
      - :ref:`Reset Signal Artefact <module_resetsignalartefact>`
      - Signal Processing
-     - 2.1.0
+     - 2.3.0
      - Resets the signal that occurs during an artefact.
-   * - 80
+   * - 81
      - :ref:`Score Sleep Stages YASA <module_yasasleepstaging>`
      - Signal Processing
      - 2.2.1
      - Automatic sleep stage classification using YASA's machine learning model.
-   * - 81
+   * - 82
      - :ref:`Stft <module_stft>`
      - Signal Processing
      - 2.3.0
      - Computes the STFT on the signal split into sliding windows.
-   * - 82
+   * - 83
      - :ref:`Subtract Signals <module_subtractsignals>`
      - Signal Processing
      - 2.1.0
      - Subtracts signals from a specific channel from the signals of a list of channels.
-   * - 83
+   * - 84
      - :ref:`Trim Signal <module_trimsignal>`
      - Signal Processing
      - 2.0.2
      - Trims continuous/discontinuous signal segments and their associated events to a time window defined by.
-   * - 84
+   * - 85
      - :ref:`Mutual Info <module_mutualinfo>`
      - Statistics
      - 2.1.0
      - Finds the mutual information between two lists of signals.
-   * - 85
+   * - 86
      - :ref:`PSA Compilation <module_psacompilation>`
      - Statistics
      - 2.3.0
      - Analyses and reports the PSD output.
-   * - 86
+   * - 87
      - :ref:`PSA on Events <module_psaonevents>`
      - Statistics
      - 3.4.0
      - Compiles the PSA run on selected events.
-   * - 87
+   * - 88
      - :ref:`Signal Stats <module_signalstats>`
      - Statistics
      - 2.0.2
      - Computes the mean and standard deviation of the input signals per epoch, per channel.
-   * - 88
+   * - 89
      - :ref:`Sleep Staging Export Results <module_sleepstagingexportresults>`
      - Statistics
      - 2.0.1
      - Processes and visualizes sleep staging results.
-   * - 89
+   * - 90
      - :ref:`Slow Wave Classifier <module_slowwaveclassifier>`
      - Statistics
      - 2.2.3
      - Classifies slow wave events based on a gaussian mixture.
-   * - 90
+   * - 91
      - :ref:`Threshold Computation <module_thresholdcomputation>`
      - Statistics
      - 2.1.1

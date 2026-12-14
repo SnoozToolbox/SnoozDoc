@@ -25,7 +25,7 @@ Quick reference
      - Version
      - Description
    * - :ref:`Alias Signals <module_aliassignals>`
-     - 2.1.0
+     - 2.3.0
      - Extract only the signals with a specific Alias.
    * - :ref:`Constant <module_constant>`
      - 2.1.0

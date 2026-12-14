@@ -43,7 +43,7 @@ Quick reference
      - 2.1.2
      - Converts DOMINO annotation files (ASCII) in one Snooz .tsv annotation file.
    * - :ref:`EDF Annotations Reader <module_edfannotationsreader>`
-     - 2.0.2
+     - 2.0.4
      - Used to read the EDF Annotations signal and create a pandas dataframe with the events.
    * - :ref:`Edf Xml Reader <module_edfxmlreader>`
      - 2.1.0
@@ -64,10 +64,10 @@ Quick reference
      - 2.6.2
      - Reads the PSA output file and generates the PSA file clean or transposed.
    * - :ref:`PSGReader <module_psgreader>`
-     - 2.5.5
+     - 2.5.6
      - Reads a PSG file.
    * - :ref:`PSGWriter <module_psgwriter>`
-     - 2.3.1
+     - 2.3.2
      - Writes a PSG file.
    * - :ref:`Rename File List <module_renamefilelist>`
      - 2.1.2
