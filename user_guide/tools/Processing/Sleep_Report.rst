@@ -39,7 +39,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -53,7 +53,7 @@ For more details on accepted formats, see :ref:`accepted_format`.
 
 **2 - Events Report**
 
-The annotations included in your accessory files are listed in order to allow you to select groups of events or directly names of events. 
+The annotations included in your annotation files are listed in order to allow you to select groups of events or directly names of events. 
 
 .. note::
 
@@ -144,7 +144,9 @@ Version History
     - Fixed cleanup of the temporal link model in the UI.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.9.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.9.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including the Sleep Cycles page shared with other tools.
     - Corrected the introduction: the report filenames start with the prefix (not a suffix), and the list of the predefined events reports.
     - Clarified the definition of the temporal links in the introduction and in the Temporal Links step.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - The “Input Files” step checks the annotations of each file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error, instead of the question about missing annotation files and the table of sleep stage warnings. See :ref:`annotation_check`.

@@ -22,10 +22,14 @@ Additional PSG formats
 .. note::
     CÉAMS - Centre d'études avancées en médecine du sommeil (`ceams-carsm <https://ceams-carsm.ca/en/>`_)
 
-Annotations file format
+.. _annotation_file_format:
+
+Annotation file format
 ==========================================================
 
-The columns of the annotations file are as follows:
+Older versions of Snooz and of this documentation call it the *accessory file*.
+
+The columns of the annotation file are as follows:
 
 1. **group** : The category of the annotation (annotations with different names can be grouped into the same category), e.g. artifact
 2. **name**: The text label of the annotation, e.g., art_snooz
@@ -48,9 +52,9 @@ The columns of the annotations file are as follows:
    :width: 700
    :alt: Alternative text    
 
-To have an example of the Snooz annotations file see `Snooz_accessory_file.tsv <https://f004.backblazeb2.com/file/snooz-release/doc/Snooz_accessory_file.tsv>`_
+To have an example of the Snooz annotation file see `Snooz_accessory_file.tsv <https://f004.backblazeb2.com/file/snooz-release/doc/Snooz_accessory_file.tsv>`_
 
-The Snooz accessory .tsv file is human-readable and can be opened in any text editor or spreadsheet application (such as Excel). 
+The Snooz .tsv annotation file is human-readable and can be opened in any text editor or spreadsheet application (such as Excel). 
 Items are separated by tabs, and decimal points are marked with a dot. 
 The encoding format is UTF-8.
 
@@ -58,10 +62,12 @@ The encoding format is UTF-8.
 - **Decimal separator** : .
 - **Encoder format** : UTF-8
 
-Many converters have been implemented in Snooz in order to create the Snooz accessory file for your cohort.
-I recommend exploring the preprocessing category to see if your annotation files can be converted into Snooz accessory files.
-The Snooz accessory file can be imported in the open-source universal viewer `EDFbrowser <https://www.teuniz.net/edfbrowser/>`_.
+Many converters have been implemented in Snooz in order to create the Snooz .tsv annotation file for your cohort.
+I recommend exploring the preprocessing category to see if your annotation files can be converted into Snooz .tsv annotation files.
+The Snooz .tsv annotation file can be imported in the open-source universal viewer `EDFbrowser <https://www.teuniz.net/edfbrowser/>`_.
 For more details, see :ref:`EDFbrowser_compatibility`.
+
+.. _sleep_staging_format:
 
 Sleep staging
 ==========================================================
@@ -99,4 +105,4 @@ Sleep staging is included in the annotation file. Snooz expects sleep staging an
    **S4 stages are not supported in Snooz**—please rename them as N3 for minimal compatibility.
 
 .. note::
-   To download a sample accessory file containing only sleep stages : `snooz_sleep_stages.tsv <https://f004.backblazeb2.com/file/snooz-release/doc/snooz_sleep_stages.tsv>`_
+   To download a sample annotation file containing only sleep stages : `snooz_sleep_stages.tsv <https://f004.backblazeb2.com/file/snooz-release/doc/snooz_sleep_stages.tsv>`_

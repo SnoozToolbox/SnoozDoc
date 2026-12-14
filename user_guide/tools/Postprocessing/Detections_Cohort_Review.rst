@@ -70,6 +70,7 @@ Version History
 * v2.2.1 : Distributed with CEAMS package version 7.5.0 — Snooz Toolbox 1.1.0
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.2.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.2.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including the Input Files page (settings view of the Detections Cohort Review module).
     - Corrected the introduction (the output files are overwritten, not appended), the tooltips of the reports to export and the step number in the warnings of the Output File step.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

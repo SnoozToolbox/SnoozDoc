@@ -121,7 +121,8 @@ Version History
     - Adding a fixed random_state parameter to the classifier to ensure reproducibility of the results.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.4.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.4.4 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, with the picture of the classification drawn by the code and the reference of the transition frequency (APA style, with a DOI link).
     - Corrected the name of step 2 (Classification Criteria).
     - Corrected the Input Files and Output Files pages: the characteristics are in the folder "slow_wave_characteristics", and the segments of the night are made of the epochs of the sleep stages file (not the time from lights off to lights on).
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

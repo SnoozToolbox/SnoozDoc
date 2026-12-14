@@ -50,7 +50,7 @@ The YASA sleep staging algorithm is an open-source tool trained on over 30,000 h
 
 Output Files
 ------------
-In both modes, the detected sleep stages are stored in a Snooz accessory file (If the accessory file was provided, the detected sleep stages will be stored in the same accessory file).
+In both modes, the detected sleep stages are stored in a Snooz .tsv annotation file (If the annotation file was provided, the detected sleep stages will be stored in the same annotation file).
 
 When running in "Compare with Expert Scoring" mode, three more outputs are saved in the destination folder:
    - The expert annotated and predicted hypnogram along with the confusion matrix, accuracy, average confidence, and Kappa score are exported as a PDF file named as the PSG file.
@@ -69,15 +69,15 @@ Steps
    The YASA sleep scoring tool supports various input file formats, including EDF, NATUS, and Stellate.
   
   **Compare with Expert Scoring Mode:**
-   - If validating the automatic scoring, provide the following accessory files in the same folder as the PSG file:
-      - For EDF format: A .tsv file is required.
+   - If validating the automatic scoring, provide the following annotation files in the same folder as the PSG file:
+      - For EDF format: the Snooz .tsv annotation file is required.
       - For Stellate format: A .sig file is required.
       - (*CEAMS users only*) For NATUS format: The entire subject folder is required.
 
    For more details on accepted formats, see :ref:`accepted_format`.
    
   **Automatic Scoring Mode:**
-   - No accessory files are needed.
+   - No annotation files are needed.
 
 - Use the settings from PSGreader to select the montage and channels for sleep scoring.
 - You can run the tool in batch mode to score multiple files simultaneously.
@@ -87,14 +87,14 @@ Steps
 
 **2. Export Scoring**
    - Choose between Automatic Scoring or Compare with Expert Scoring mode.
-   - Define a new group name for the predicted scoring in the accessory file.
+   - Define a new group name for the predicted scoring in the annotation file.
 
   .. warning::
      Changing the group name "stage" to a different value may prevent Snooz from correctly identifying sleep stages in other tools.
 
-- For Automatic Scoring, no accessory files are required.
-- For Compare with Expert Scoring, provide the necessary accessory files and specify the destination to save the results.
-- To validate sleep stage scoring, expert annotations must be added to the accessory file (such as the TSV file associated with the EDF format) before running this tool. 
+- For Automatic Scoring, no annotation files are required.
+- For Compare with Expert Scoring, provide the necessary annotation files and specify the destination to save the results.
+- To validate sleep stage scoring, expert annotations must be added to the annotation file (for an EDF file, its Snooz .tsv file) before running this tool. 
 - Sleep stage annotations for gold standard are defined with group="stage", and the name values correspond to: 0 (W), 1 (N1), 2 (N2), 3 (N3), 5 (R), and 9 (Unscored).
 
 
@@ -160,6 +160,8 @@ Version History
     - Support for writing sleep stages into Stellate format has been added.
     - Support for writing sleep stages into NATUS format has been added.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
-* v2.6.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.6.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including the Input Files page shared with other tools. The reference is in APA style, with a DOI link.
     - Fixed the messages of the Export Scoring step, which named the step '3 - Export Results'.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - The “Input Files” step checks the annotation file of each EDF file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. The sleep stages are not checked, since the tool scores them. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error, instead of the question about missing annotation files. See :ref:`annotation_check`.

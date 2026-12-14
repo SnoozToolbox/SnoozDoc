@@ -54,7 +54,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -106,5 +106,8 @@ Version History
     - Improved validation dialogs using TableDialog.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.5.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.5.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including those shared with other tools (PSG Input Files, Expert annotation, Detector annotation).
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - “Select all” and “Reset all files” in the “Expert annotation” and “Detector annotation” steps are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.
+    - The “Input Files” step checks the annotations of each file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error. See :ref:`annotation_check`.

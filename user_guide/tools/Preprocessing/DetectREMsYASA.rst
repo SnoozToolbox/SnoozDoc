@@ -38,7 +38,7 @@ PSG files including header and events are needed.
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -50,7 +50,7 @@ PSG files including header and events are needed.
 
 For more details on accepted formats, see :ref:`accepted_format`.
 
-.. note:: Annotation files are not required for the functionality of this tool. However, if provided, they must include sleep staging. The REMs report is only generated with the sleep stages (Scored, in Detector Step). Without them (Unscored), the tool performs REMs detection solely based on the algorithm's detection criteria, on the whole recording.
+.. note:: Annotation files are not required for the functionality of this tool. However, if provided, they must include sleep staging. The REMs report is only generated with the sleep stages (Scored, in Detector Step). Without them (Unscored), the tool performs REMs detection solely based on the algorithm's detection criteria, on the whole recording. The marks of the files in this step follow the choice, and the sleep stages are checked only for a scored detection (see :ref:`annotation_check`).
 
 .. note:: If you do not have annotation files, we highly recommend using the "Score Sleep Stages with YASA" tool first to generate an annotation file, and then running this tool for more reliable REMs detection.
 
@@ -87,8 +87,8 @@ Mini-epochs classification parameters:
 
 Output
 ------
-The REMs detected events and the phasic and tonic mini-epochs are added in the annotations files (.tsv, .sts or .ent) depending of the format used.
-If the annotations file already includes events with the same group and name as the events to be added, the existing entries will be removed before adding the new ones.
+The REMs detected events and the phasic and tonic mini-epochs are added in the annotation files (.tsv, .sts or .ent) depending of the format used.
+If the annotation file already includes events with the same group and name as the events to be added, the existing entries will be removed before adding the new ones.
 
 Each event is defined by : 
    1. group : The group where the events are added (i.e. REM).
@@ -146,3 +146,4 @@ Version History
    - Redesigned the pages and the step descriptions of the tool, including those shared with other tools (Sleep Cycles, Input Files), with a new illustration of the REM events. The references are in APA style, with a DOI link.
    - Corrected the descriptions of the outlier removal (Algorithm's Details) and of the location of the REM characteristics folder, saved next to the cohort report (Output File).
    - Removed the Parameters Description step: the detection criteria are described in the tooltips of Detector Step.
+   - The “Input Files” step checks the annotations of each file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. The sleep stages are checked only for a scored detection (“Scored” in the step of the detector). At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error, instead of the two warnings about missing annotation files. See :ref:`annotation_check`.

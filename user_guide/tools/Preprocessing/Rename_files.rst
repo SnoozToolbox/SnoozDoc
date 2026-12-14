@@ -4,18 +4,18 @@
 Rename files
 ===================
 
-Rename a list of files based on user-defined renaming rules.  A common use case is renaming accessory files to ensure they match the corresponding PSG recording.
+Rename a list of files based on user-defined renaming rules.  A common use case is renaming annotation files to ensure they match the corresponding PSG recording.
 
 .. note::
 
-    In many tools included in Snooz, users add the PSG files, and Snooz automatically searches for an accessory file within the same folder that shares the same filename.
+    In many tools included in Snooz, users add the PSG files, and Snooz automatically searches for an annotation file within the same folder that shares the same filename.
 
 Steps
 -----------------
 
 **1 - Input Files**
 
-Choose the files to rename. Any kind of file can be renamed, for example accessory files (.tsv) or text files (.txt). Choosing files again replaces the list.
+Choose the files to rename. Any kind of file can be renamed, for example Snooz .tsv annotation files or text files (.txt). Choosing files again replaces the list.
 
 Define the renaming rules. Snooz applies them to the name of each file, without its extension, in this order, then puts the extension back:
 
@@ -51,6 +51,7 @@ Version History
 * v2.1.1 : Distributed with CEAMS package version 7.5.0 — Snooz Toolbox 1.1.0
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.1.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.1.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step description of the tool.
     - Corrected the description of "Keep the original file": when unchecked, the file is renamed, not overwritten.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.

@@ -327,14 +327,15 @@ The ``NodeInputException`` class definition is :
 
    from commons.NodeException import NodeException
    class NodeInputException(NodeException):
-      def __init__(self, node_identifier, param_name, message):
-         super().__init__(node_identifier, param_name, message)   
+      def __init__(self, node_identifier, param_name, message, hint=None):
+         super().__init__(node_identifier, param_name, message, hint)
 
 Parameter Definition :
 
 - **node_identifier**: Indicates which instance of a module is responsible for generating the exception, this is useful when you have multiple instances of the same module inside a process.
 - **param_name**: The label of the input parameter.
 - **message**: The string to be displayed in the log for the user.
+- **hint** (optional): What the user can do, shown as "What to do" (see :ref:`module_error_hint`).
 
 
 NodeRuntimeException
@@ -362,10 +363,11 @@ Here's an example of how to handle a runtime error in a ``compute()`` function:
    try : 
          dataframe.to_csv(path_or_buf=filename, sep='\t', \
             index=False, index_label='False', mode='a', header=write_header, encoding="utf_8")
-   except :
-         error_message = f"Snooz can not write in the file {filename}."+\
-            f" Check if the drive is accessible and ensure the file is not already open."
-         raise NodeRuntimeException(self.identifier, "SpindlesDetails", error_message)     
+   except PermissionError :
+         raise NodeRuntimeException(self.identifier, "SpindlesDetails",
+            f"Snooz can not write in the file {filename}.",
+            hint="Close the file if it is open in another program (Excel), check that the folder "
+                 "can be written, then run the tool again.")
 
 
 The ``NodeRuntimeException`` class definition is :
@@ -374,8 +376,8 @@ The ``NodeRuntimeException`` class definition is :
 
    from commons.NodeException import NodeException
    class NodeRuntimeException(NodeException):
-      def __init__(self, node_identifier, param_name, message):
-         super().__init__(node_identifier, param_name, message)
+      def __init__(self, node_identifier, param_name, message, hint=None):
+         super().__init__(node_identifier, param_name, message, hint)
          self.message = message
 
 Parameter Definition :
@@ -383,11 +385,35 @@ Parameter Definition :
 - **node_identifier**: Indicates which instance of a module is responsible for generating the exception, this is useful when you have multiple instances of the same module inside a process.
 - **param_name**: The label of the input parameter.
 - **message**: The string to be displayed in the log for the user.
+- **hint** (optional): What the user can do, shown as "What to do" (see :ref:`module_error_hint`).
+
+.. _module_error_hint:
+
+What to do (hint)
+---------------------
+The **hint** of an exception is the "What to do" of the error, written by the author of the module next to its message. Snooz shows it after the message in the window at the end of the run, in the log and in the file list of the run.
+
+- Give a hint to each error that a user can meet, where its cause is known.
+- When you edit a module, give the hints of its errors in the same change, and raise the version of the module as usual. Every module gets its hints over time.
+- The hint says what the user does (the step, the tool or the file to check, the program to close) in one or two short sentences. It does not repeat the message. Names from the interface are in quotation marks, as on the pages.
+- No hint when the cause is not known, and none for the checks a user cannot meet (an input of the wrong type, a setting the page already checks). Snooz then gives a general hint when the message matches a common problem (a file open in another program, a missing file), or none.
+- The argument **hint** exists in the versions of Snooz after 1.1.0. With an older Snooz, a module that uses it stops with a Python error. A package that uses it needs one of these versions.
+
+.. code-block:: python
+
+   raise NodeRuntimeException(self.identifier, "files",
+      f"PSGReader file not found:{filename}",
+      hint="Check that the file was not moved, renamed or deleted after it was added to the tool, "
+           "and that its drive is connected.")
+
+The same rule is in ``ui_design_guideline.md`` of the CEAMS package and of the package template, read by anyone who edits a module and by their AI agent.
 
 .. note::
 
-   Exceptions are logged automatically by Snooz. You can view the logs by double-clicking on a module and checking the **Logs** tab, 
-   or by accessing the full logs of the run from the Snooz menu: **Help -> Logs**.
+   Exceptions are logged automatically by Snooz. The **message** of the exception is shown to the user as the reason why the file stopped, in the window at the end of the run and in the log. Write it for the user. What to do goes in the **hint**.
+   A message written with ``self._log_manager.log`` that starts with "WARNING" or "ERROR" is shown as a warning or an error in the log.
+   You can view the logs by double-clicking on a module and checking the **Logs** tab,
+   or by accessing the log of the last run from the Snooz menu: **Help -> Logs**. The log of each run is also saved as a text file in the Snooz log folder, ``Documents/Snooz/logs`` by default (**Help -> Log Folder**; another folder can be chosen in **File -> Settings**).
 
 How to run a process over multiple files
 ====================================================================

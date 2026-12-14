@@ -13,7 +13,7 @@ The detection criteria are editable, but below are the default ones, along with 
    :alt: Alternative text    
    :align: center
 
-The slow wave events detected are added into the accessory file (.tsv, .STS or .ent).
+The slow wave events detected are added into the annotation file (.tsv, .STS or .ent).
 
 The event information is :
 
@@ -96,7 +96,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -114,7 +114,7 @@ For more details on accepted formats, see :ref:`accepted_format`.
 
    .. warning::
       
-      Artefacts must be previously detected and saved in the accessory file.
+      Artefacts must be previously detected and saved in the annotation file.
 
 **3 - Detection Criteria**
 
@@ -167,7 +167,10 @@ Version History
     - Added the per-event characteristics dictionary file for the slow-wave characteristics report.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.11.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.11.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including those shared with other tools (Sleep Cycles, Input Files, Non valid events), with new illustrations of a slow wave and of its phase. The references are in APA style, with a DOI link.
     - Corrected the name of step 3 (Detection Criteria).
     - Corrected the Detection Criteria and Output Files pages: the two frequencies are the cutoffs of the band-pass filter (not a criterion on the wave frequency), the characteristics are saved in the folder "slow_wave_characteristics", and the characteristics file has no positive peak amplitude.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - “Select all” and “Reset all files” in the “Non valid events” step are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.
+    - The “Input Files” step checks the annotations of each file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error, instead of the question about missing annotation files and the table of sleep stage warnings. See :ref:`annotation_check`.

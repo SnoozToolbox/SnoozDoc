@@ -6,7 +6,7 @@ Inspect Oximeter channel
 
 This viewer allows you to mark invalid sections on the oximeter channel in order 
 to generate a valid :ref:`Oxygen_saturation_report_csv` via the tool :ref:`Oxygen_saturation_report`. 
-The invalid sections marked are saved as annotations in the accessory file.
+The invalid sections marked are saved as annotations in the annotation file.
 
 **Open a PSG file**
 
@@ -36,12 +36,12 @@ To define an invalid section, left-click the mouse and drag to select the period
 
 Two push buttons allow you to delete invalid sections.  
 
-* Remove new selections : remove all new selections, the ones just created via the Oximeter viewer, and keep the ones saved in the accessory file.
-* Remove all selections : remove all selections, including the ones already saved in the accessory file.
+* Remove new selections : remove all new selections, the ones just created via the Oximeter viewer, and keep the ones saved in the annotation file.
+* Remove all selections : remove all selections, including the ones already saved in the annotation file.
 
 **Save the selections**
 
-To save the selections as annotations in the accessory file, press the "Save File" button in the left panel of the viewer.  
+To save the selections as annotations in the annotation file, press the "Save File" button in the left panel of the viewer.  
 A dialog window will inform the user when the file is saved.
 
 The invalid section annotations are defined as :

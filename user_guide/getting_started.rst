@@ -149,6 +149,13 @@ On Linux platforms
 
    - For the `.zip` installation: ``~/.local/opt/Snooz/Snooz``
 
+The first time Snooz starts, a welcome window shows what a first analysis needs, with **Read the guide** and **Download example data**. Uncheck **Do not show this window again at startup** to see it at the next start too (**Reset to default** in the General Settings shows it again).
+
+Your first analysis
+=================================
+
+Once Snooz is installed, follow :ref:`first_analysis`. It shows the files Snooz needs and runs a first tool on the example data, from the files to the results. **New to Snooz?** at the bottom of each tool, **Your first analysis** on the Home page and **Help** -> **Your First Analysis** open it.
+
 Choose the light or dark theme
 =================================
 

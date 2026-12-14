@@ -79,5 +79,5 @@ Quick reference
      - 2.1.0
      - Subtracts signals from a specific channel from the signals of a list of channels.
    * - :ref:`Trim Signal <module_trimsignal>`
-     - 2.0.1
+     - 2.0.2
      - Trims continuous/discontinuous signal segments and their associated events to a time window defined by.

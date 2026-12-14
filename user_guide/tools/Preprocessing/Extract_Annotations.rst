@@ -19,7 +19,7 @@ PSG files including header and events are needed. Start by opening your PSG file
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with the .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -37,7 +37,7 @@ Select the annotations to save in the ouput .tsv file for each PSG recordings.
 
 .. note::
 
-    You can select multiple files from the PSG Files list to display the annotations for more than one file at a time.
+    You can select multiple files from the PSG Files list to display the annotations for more than one file at a time. With no file selected, the annotations of all the files are shown.
 
 **3 - Output Files**
 
@@ -46,9 +46,9 @@ The output file is named as the input file with the suffix defined by the user.
 
 .. warning::
 
-    The time elapsed is only for debug purpose and is not included in the Snooz accessory format.
-    Snooz does not support the time elapsed as part of its accessory file.  
-    If you want to use the generated file as accessory file in Snooz, make sure to uncheck the option to add the "Time Elapsed".
+    The time elapsed is only for debug purpose and is not included in the Snooz annotation file format.
+    Snooz does not support the time elapsed as part of its annotation file.  
+    If you want to use the generated file as annotation file in Snooz, make sure to uncheck the option to add the "Time Elapsed".
 
 
 Version History
@@ -68,5 +68,8 @@ Version History
     - Includes a fix in the TSV Writer module to support an empty list of annotations.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.4.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.4.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - “Select all” and “Reset all files” in the “Select Annotations” and “Select Stages” steps are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.
+    - The “Input Files” step checks the annotation file of each EDF file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. The sleep stages are not checked, since the tool does not need them. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error. See :ref:`annotation_check`.

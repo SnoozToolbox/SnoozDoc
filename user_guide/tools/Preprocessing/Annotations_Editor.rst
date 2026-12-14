@@ -9,7 +9,7 @@ This tool allows you to delete or edit annotations in batches. Useful for making
 .. warning::
 
     At runtime the annotations in the original files will be overwritten if you ask any change via this tool.
-    Make a copy of your annotations files (.tsv, .STS or .ent).
+    Make a copy of your annotation files (.tsv, .STS or .ent).
 
 Steps
 -----------------
@@ -20,7 +20,7 @@ PSG files including header and events are needed. Start by opening your PSG file
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with the .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -60,5 +60,7 @@ Version History
     - Fix to preserve original group and name labels in the views and avoid duplicates when multiple labels are renamed to the same value.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.4.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.4.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - The “Input Files” step checks the annotation file of each EDF file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. The sleep stages are not checked, since the tool does not need them. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error. See :ref:`annotation_check`.

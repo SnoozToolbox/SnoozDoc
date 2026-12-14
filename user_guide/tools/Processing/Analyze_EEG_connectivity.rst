@@ -30,7 +30,7 @@ Steps
 
    Start by opening your PSG files (.edf, .eeg or .sts).
 
-   * The .tsv file is also needed for the EDF format.
+   * The Snooz .tsv annotation file is also needed for the EDF format.
    * The .sig file is also needed for Stellate format.
    * The whole NATUS subject folder is also needed for the .eeg format.
 
@@ -202,7 +202,10 @@ Version History
     - Added TSV exports for network properties and participation coefficients.
     - Fixed restoration of EEG connectivity settings from saved workspaces.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
-* v2.7.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.7.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including those shared with other tools (Input Files, Events Exclusion, Annotation Selection). The references are in APA style, with a DOI link.
     - Corrected the name of step 2 (Events Exclusion).
     - Corrected the references of the introduction (numbering, year, volume and pages of Duclos et al., pages of Rubinov and Sporns) and the number of channels needed for the head connectivity plot (at least 4) and for the network properties (at least 32).
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - “Select all” and “Reset all files” in the “Events Exclusion” and “Annotation Selection” steps are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.
+    - The “Input Files” step checks the annotations of each file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error, instead of the question about missing annotation files and the table of sleep stage warnings. See :ref:`annotation_check`.

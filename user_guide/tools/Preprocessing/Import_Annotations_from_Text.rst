@@ -4,7 +4,7 @@
 Import Annotations from Text 
 ==============================
 
-Tool to import annotations from a text file (.csv, .tsv, .txt) into the accessory .tsv file used by Snooz.
+Tool to import annotations from a text file (.csv, .tsv, .txt) into the Snooz .tsv annotation file.
 
 Steps
 -----------------
@@ -14,7 +14,7 @@ Steps
 PSG files are mandatory, and the only supported format is .edf. The annotation file to be imported must be saved in the same location as the PSG file.
 
 .. warning::
-    The annotation file must **not** have the same filename as the PSG file, otherwise Snooz will attempt to load it as a Snooz accessory file.
+    The annotation file must **not** have the same filename as the PSG file, otherwise Snooz will attempt to load it as a Snooz .tsv annotation file.
     To prevent processing errors, please specify a **prefix** and/or **suffix** for the annotation file.
     
 Select the PSG files for which you want to import additional annotations. You can select multiple files at once.
@@ -75,10 +75,10 @@ File encoding :
 
 **Output**
 
-Annotations will be appended to the Snooz accessory .tsv file for each corresponding PSG file (named after the PSG file).
+Annotations will be appended to the Snooz .tsv annotation file for each corresponding PSG file (named after the PSG file).
 Any previously saved annotations in the file with the same group and name as the new annotations, on every channel, will be deleted before appending the new data.
 	
-The columns of the Snooz accessory file are as follows:
+The columns of the Snooz .tsv annotation file are as follows:
    1. group : The category of the annotation (annotations with different names can be grouped into the same category), e.g. spindle
    2. name: The text label of the annotation, e.g., spindle_a7
    3. start_sec: The onset of the annotation in seconds, e.g., 300
@@ -100,6 +100,9 @@ Version History
     - Fixed parts of the introduction text that kept their own font and a white background.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v2.3.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.3.4 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool.
     - Corrected the introduction: the annotations removed before the import are those with the same group and name, on every channel.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - The “Tool documentation” button opens this page: it was hidden, the link to the page was missing.
+    - The “Input Files” step checks the annotation file of each EDF file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. The sleep stages are not checked, since the tool does not need them. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error. See :ref:`annotation_check`.

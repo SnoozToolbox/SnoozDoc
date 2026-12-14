@@ -14,7 +14,7 @@ The analysis can be performed on chosen annotations (see :ref:`PSA_per_event_inf
 
 .. warning::
 
-    The artifacts must be previously detected and saved in the accessory file in order to remove the artifacts from the analysis. 
+    The artifacts must be previously detected and saved in the annotation file in order to remove the artifacts from the analysis. 
 
 Steps
 -----------------
@@ -29,7 +29,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -42,7 +42,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 For more details on accepted formats, see :ref:`accepted_format`.
 
 **2 - Events to exclude**
-    Select events to exclude from the analysis (i.e. artefacts previously detected and saved in the accessory file).
+    Select events to exclude from the analysis (i.e. artefacts previously detected and saved in the annotation file).
 
 **3 - Filtering**
     The user must define the bandwidth of the bandpass filter and can optionally add a power-line notch filter.
@@ -222,7 +222,7 @@ Version History
     - Periodic/Aperiodic power spectral analysis is now available in addition to the standard spectral analysis.
     - The output report exports two separate reports for periodic and aperiodic power spectral analysis if the user selects to analyse them.
     - Add error handling workflow for PSG loading from workspaces and display failed files in the UI.
-    - Add error handling workflow for duplicated sleep stages in the annotations file.
+    - Add error handling workflow for duplicated sleep stages in the annotation file.
 
 * v4.6.2 : Distributed with CEAMS package version 7.5.0 — Snooz Toolbox 1.1.0
     - Fixed the widget enabling/disabling issue in Step 5: Annotation Selection.
@@ -241,8 +241,11 @@ Version History
     - Fixed labels that were cut in the Spectral Settings and Output Files steps.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v4.6.3 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v4.6.4 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool: the settings come first, in cards, with a short help; the limits and the things to do first are in callouts, and how the methods work at the end of the pages. The introduction lists the steps and the accepted files, with the methods and references on demand.
     - Redesigned the pages shared with other tools: Sleep Cycles, Input Files, Events to exclude and Annotations Selection. The helps of the event lists are in tooltips.
     - The Montages and Channels tables of the Input Files step show the name of the file; its tooltip shows the whole path.
     - The references follow one format: APA style, with a DOI link.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - “Select all” and “Reset all files” in the “Events to exclude” and “Annotations Selection” steps are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.
+    - The “Input Files” step checks the annotations of each file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error, instead of the question about missing annotation files and the table of sleep stage warnings. See :ref:`annotation_check`.

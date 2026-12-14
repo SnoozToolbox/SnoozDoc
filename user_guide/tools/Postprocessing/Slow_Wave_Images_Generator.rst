@@ -16,7 +16,7 @@ This tool allows to generate images of slow wave (SW) signal curves.
 
 .. warning::
 
-   Make sure the SW have been already detected and the annotations have been saved in the accessory file.
+   Make sure the SW have been already detected and the annotations have been saved in the annotation file.
 
 This generator uses the files produced by the tools :ref:`Slow_wave_detection` or :ref:`Slow_wave_classifier` if you are interested in the SW category. 
 The SW characteristics are used as references to properly align the superimposed signals of SW, therefore, this tool requires the Slow Wave characteristics files. 
@@ -36,7 +36,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -135,6 +135,12 @@ Version History
 * v2.5.0 : Distributed with CEAMS package version 7.5.0 — Snooz Toolbox 1.1.0
    - Fixed axis-limit bounds and accept both decimal (, and .) separators
 
-* v2.5.1 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v2.5.2 : Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
    - Redesigned the pages and the step descriptions of the tool. The example pictures are vector pictures of outputs of the tool, in the colors of the theme, and the slow wave of the Slow Wave Alignment settings is drawn by the code.
    - Corrected the Output Files and Colors pages: the subject pictures do not depend on the display option.
+   - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+   - Adding many files in the Input Files step is faster. The montage and channel tables are refreshed once, after the last file, instead of after each file. With many files, ticking a montage, clicking a file and opening a saved workspace are faster too.
+   - “Remove” in the Input Files step is available only when a file is selected in the list.
+   - “Select all” and “Reset all files” in the “SW Annotation” step are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.
+   - In the “SW Annotation” step, the list of events follows the files selected with Ctrl+A or the arrow keys, so “Select all” ticks the events of all the selected files.
+   - The “Input Files” step checks the annotation file of each EDF file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. This file holds the slow waves. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error, instead of the table of sleep stage warnings. See :ref:`annotation_check`.

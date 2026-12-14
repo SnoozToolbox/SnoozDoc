@@ -663,7 +663,7 @@ You have a lot of flexibility in creating tools. I suggest exploring the :ref:`h
 
 Explore the Display Annotations App
 ==========================================
-The Display Annotations App is a demo app used to display the annotations listed in the Snooz .tsv accessory file linked to a PSG file.
+The Display Annotations App is a demo app used to display the annotations listed in the Snooz .tsv annotation file linked to a PSG file.
 
 To launch the Display Annotations App :
 

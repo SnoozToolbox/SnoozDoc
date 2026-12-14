@@ -11,7 +11,7 @@ This tool allows for the detection of spindles in specific sleep stages using th
 The algorithm computes the absolute power (mean square) in the sigma band, the relative sigma power based on the power spectral density (PSD), and the covariance and correlation between the sigma-filtered and unfiltered EEG signals over sliding windows (0.3 s length with a 0.1 s step). 
 It then detects a spindle if the 4 features extracted from EEG exceed their respective threshold (1.25 μV2, 1.6 x STD, 1.3 x STD and 69%).
 
-The spindle events detected are added into the accessory file (.tsv, .STS or .ent).
+The spindle events detected are added into the annotation file (.tsv, .STS or .ent).
 
 The event information is :
 
@@ -85,7 +85,7 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 - **European Data Format (EDF)** : 
   
-  The corresponding .tsv file is required with .edf. Both files must be saved in the same directory and share the exact same filename.
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
 
 - **Stellate format (up to version 6.2)** : 
   
@@ -103,7 +103,7 @@ Select events to disable the spindle detection.
 
 .. warning::
    
-   Artefacts must be previously detected and saved in the accessory file.
+   Artefacts must be previously detected and saved in the annotation file.
 
 **3 - Detection Settings**
 
@@ -182,6 +182,9 @@ Version History
     - Cleaned up the introduction picture.
     - Updated the forms to the new look of Snooz Toolbox 1.1.0 (Inter font, light and dark themes).
 
-* v3.9.3: Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
+* v3.9.4: Distributed with CEAMS package version 7.6.0 — Snooz Toolbox 1.2.0
     - Redesigned the pages and the step descriptions of the tool, including those shared with other tools (Sleep Cycles, Input Files, Non valid events), with a new illustration of a spindle. The references are in APA style, with a DOI link.
     - Fixed the Detection Settings page, which referred to the Martin settings instead of the A7 settings.
+    - The button “Read more!” at the bottom of the page is now named “Tool documentation”, and the texts of the tool use this name.
+    - “Select all” and “Reset all files” in the “Non valid events” step are faster with many files. With no file selected, the search and “Select all” act on the events of all the files, and the search ignores the case.
+    - The “Input Files” step checks the annotations of each file, with a mark next to the file, a callout under the list and the button “Annotation validation report”. At “Run”, once the other settings are valid, the annotation files are read again and a window lists the files with a problem that may stop them with an error, instead of the question about missing annotation files and the table of sleep stage warnings. See :ref:`annotation_check`.

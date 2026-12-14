@@ -34,7 +34,7 @@ Quick reference
      - 3.4.0
      - Compiles the PSA run on selected events.
    * - :ref:`Signal Stats <module_signalstats>`
-     - 2.0.1
+     - 2.0.2
      - Computes the mean and standard deviation of the input signals per epoch, per channel.
    * - :ref:`Sleep Staging Export Results <module_sleepstagingexportresults>`
      - 2.0.1
