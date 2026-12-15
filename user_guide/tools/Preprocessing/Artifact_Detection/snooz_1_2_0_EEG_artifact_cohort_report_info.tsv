@@ -1,0 +1,507 @@
+column	description
+filename	Recording filename without path and extension.
+id1	First subject identifier.
+id2	Second subject identifier.
+selected_channels	Complete list of selected EEG channels for this recording.
+cyc_def_option	cyc def option
+cyc_def_include_soremp	cyc def include soremp
+cyc_def_include_last_incomplete	cyc def include last incomplete
+cyc_def_rem_min	cyc def rem min
+cyc_def_first_nrem_min	cyc def first nrem min
+cyc_def_mid_last_nrem_min	cyc def mid last nrem min
+cyc_def_last_nrem_valid_min	cyc def last nrem valid min
+cyc_def_first_rem_min	cyc def first rem min
+cyc_def_mid_rem_min	cyc def mid rem min
+cyc_def_last_rem_min	cyc def last rem min
+cyc_def_move_end_rem	cyc def move end rem
+cyc_def_sleep_stages	cyc def sleep stages
+cyc_def_include_all_incomplete	cyc def include all incomplete
+flatline_activation	Flatline detector activation state.
+flatline_event_group	Flatline event group.
+flatline_event_name	Flatline event name.
+flatline_threshold_val	Flatline power threshold in uV squared.
+high_freq_burst_activation	High frequency burst detector activation state.
+high_freq_burst_event_group	High frequency burst event group.
+high_freq_burst_event_name	High frequency burst event name.
+high_freq_burst_thresholdA	High frequency burst fixed threshold: multiple of the standard deviation of log10 power.
+high_freq_burst_thresholdB	High frequency burst adaptive threshold: multiple of the baseline median power.
+high_freq_burst_thresholdC	High frequency burst ratio of 25-64 Hz power to 8-64 Hz power.
+persistent_noise_activation	Persistent noise detector activation state.
+persistent_noise_event_group	Persistent noise event group.
+persistent_noise_event_name	Persistent noise event name.
+persistent_noise_thresholdA	Persistent noise fixed threshold: multiple of the standard deviation of log10 power.
+persistent_noise_thresholdB	Persistent noise ratio of 25-64 Hz power to 1-64 Hz power.
+power_line_activation	Power line contamination detector activation state.
+power_line_event_group	Power line contamination event group.
+power_line_event_name	Power line contamination event name.
+power_line_thresholdA	Power line fixed threshold: multiple of the standard deviation of log10 power.
+power_line_thresholdB	Power line power ratio threshold.
+power_line_frequency	Power line frequency in Hz, as last applied in detector settings (50 or 60).
+baseline_variation_activation	Baseline variation detector activation state.
+baseline_variation_event_group	Baseline variation event group.
+baseline_variation_event_name	Baseline variation event name.
+baseline_variation_threshold_val	Baseline variation fixed threshold: multiple of the standard deviation of log10 power.
+muscle_activation	Muscle artifact detector activation state.
+muscle_event_group	Muscle artifact event group.
+muscle_event_name_eeg	Event name for muscle artifacts detected using EEG alone.
+muscle_event_name_eeg_emg	Event name for muscle artifacts detected using EEG and EMG.
+muscle_thresholdA	Muscle artifact high EEG threshold: multiple of the baseline median power.
+muscle_thresholdB	Muscle artifact EMG threshold: multiple of the baseline median power.
+muscle_thresholdC	Muscle artifact low EEG threshold: multiple of the baseline median power.
+artifact_output_new_event_group	Common output event group; empty when detector-specific labels are used.
+artifact_output_new_event_name	Common output event name; empty when detector-specific labels are used.
+bandpass_activation_state	bandpass activation state
+bandpass_type	bandpass type
+bandpass_cutoff	bandpass cutoff
+notch_activation_state	notch activation state
+notch_type	notch type
+notch_cutoff	notch cutoff
+selection_stages	selection stages
+selection_in_cycle	selection in cycle
+selection_exclude_nremp	selection exclude nremp
+selection_exclude_remp	selection exclude remp
+channel_exclusion_enabled	Whether automatic channel exclusion was enabled.
+channel_exclusion_threshold_percent	Artifact percentage threshold for exclusion (default 10%). Values at or above the threshold qualify.
+channel_exclusion_stages	Sleep stages tested separately for exclusion. Any selected stage can trigger exclusion.
+channel_exclusion_cycles	Sleep cycles tested individually in addition to each selected stage total over the entire analyzed recording. Empty means stage totals only.
+chan_label	The label of the channel.
+chan_fs	The sampling rate (Hz) of the channel.
+sleep_cycle_count	Total number of sleep cycles, including cycles beyond the configured reporting limit.
+total_analyzed_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+total_artifact_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, all selected stages: Detected artifact time in seconds within the analyzed time.
+total_artifact_percent	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+total_W_analyzed_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+total_W_artifact_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, wake: Detected artifact time in seconds within the analyzed time.
+total_W_artifact_percent	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+total_N1_analyzed_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+total_N1_artifact_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N1: Detected artifact time in seconds within the analyzed time.
+total_N1_artifact_percent	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+total_N2_analyzed_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+total_N2_artifact_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N2: Detected artifact time in seconds within the analyzed time.
+total_N2_artifact_percent	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+total_N3_analyzed_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+total_N3_artifact_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N3: Detected artifact time in seconds within the analyzed time.
+total_N3_artifact_percent	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+total_N2N3_analyzed_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+total_N2N3_artifact_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N2 and N3: Detected artifact time in seconds within the analyzed time.
+total_N2N3_artifact_percent	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+total_NREM_analyzed_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+total_NREM_artifact_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+total_NREM_artifact_percent	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+total_R_analyzed_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+total_R_artifact_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, REM: Detected artifact time in seconds within the analyzed time.
+total_R_artifact_percent	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+total_Unscored_analyzed_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+total_Unscored_artifact_sec	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, unscored: Detected artifact time in seconds within the analyzed time.
+total_Unscored_artifact_percent	Entire analyzed recording, including time beyond the configured cycle and clock-hour limits, unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc1_analyzed_sec	Sleep cycle 1, all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc1_artifact_sec	Sleep cycle 1, all selected stages: Detected artifact time in seconds within the analyzed time.
+cyc1_artifact_percent	Sleep cycle 1, all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc1_W_analyzed_sec	Sleep cycle 1, wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc1_W_artifact_sec	Sleep cycle 1, wake: Detected artifact time in seconds within the analyzed time.
+cyc1_W_artifact_percent	Sleep cycle 1, wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc1_N1_analyzed_sec	Sleep cycle 1, N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc1_N1_artifact_sec	Sleep cycle 1, N1: Detected artifact time in seconds within the analyzed time.
+cyc1_N1_artifact_percent	Sleep cycle 1, N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc1_N2_analyzed_sec	Sleep cycle 1, N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc1_N2_artifact_sec	Sleep cycle 1, N2: Detected artifact time in seconds within the analyzed time.
+cyc1_N2_artifact_percent	Sleep cycle 1, N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc1_N3_analyzed_sec	Sleep cycle 1, N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc1_N3_artifact_sec	Sleep cycle 1, N3: Detected artifact time in seconds within the analyzed time.
+cyc1_N3_artifact_percent	Sleep cycle 1, N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc1_N2N3_analyzed_sec	Sleep cycle 1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc1_N2N3_artifact_sec	Sleep cycle 1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+cyc1_N2N3_artifact_percent	Sleep cycle 1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc1_NREM_analyzed_sec	Sleep cycle 1, N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc1_NREM_artifact_sec	Sleep cycle 1, N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+cyc1_NREM_artifact_percent	Sleep cycle 1, N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc1_R_analyzed_sec	Sleep cycle 1, REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc1_R_artifact_sec	Sleep cycle 1, REM: Detected artifact time in seconds within the analyzed time.
+cyc1_R_artifact_percent	Sleep cycle 1, REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc1_Unscored_analyzed_sec	Sleep cycle 1, unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc1_Unscored_artifact_sec	Sleep cycle 1, unscored: Detected artifact time in seconds within the analyzed time.
+cyc1_Unscored_artifact_percent	Sleep cycle 1, unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc2_analyzed_sec	Sleep cycle 2, all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc2_artifact_sec	Sleep cycle 2, all selected stages: Detected artifact time in seconds within the analyzed time.
+cyc2_artifact_percent	Sleep cycle 2, all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc2_W_analyzed_sec	Sleep cycle 2, wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc2_W_artifact_sec	Sleep cycle 2, wake: Detected artifact time in seconds within the analyzed time.
+cyc2_W_artifact_percent	Sleep cycle 2, wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc2_N1_analyzed_sec	Sleep cycle 2, N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc2_N1_artifact_sec	Sleep cycle 2, N1: Detected artifact time in seconds within the analyzed time.
+cyc2_N1_artifact_percent	Sleep cycle 2, N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc2_N2_analyzed_sec	Sleep cycle 2, N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc2_N2_artifact_sec	Sleep cycle 2, N2: Detected artifact time in seconds within the analyzed time.
+cyc2_N2_artifact_percent	Sleep cycle 2, N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc2_N3_analyzed_sec	Sleep cycle 2, N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc2_N3_artifact_sec	Sleep cycle 2, N3: Detected artifact time in seconds within the analyzed time.
+cyc2_N3_artifact_percent	Sleep cycle 2, N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc2_N2N3_analyzed_sec	Sleep cycle 2, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc2_N2N3_artifact_sec	Sleep cycle 2, N2 and N3: Detected artifact time in seconds within the analyzed time.
+cyc2_N2N3_artifact_percent	Sleep cycle 2, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc2_NREM_analyzed_sec	Sleep cycle 2, N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc2_NREM_artifact_sec	Sleep cycle 2, N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+cyc2_NREM_artifact_percent	Sleep cycle 2, N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc2_R_analyzed_sec	Sleep cycle 2, REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc2_R_artifact_sec	Sleep cycle 2, REM: Detected artifact time in seconds within the analyzed time.
+cyc2_R_artifact_percent	Sleep cycle 2, REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc2_Unscored_analyzed_sec	Sleep cycle 2, unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc2_Unscored_artifact_sec	Sleep cycle 2, unscored: Detected artifact time in seconds within the analyzed time.
+cyc2_Unscored_artifact_percent	Sleep cycle 2, unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc3_analyzed_sec	Sleep cycle 3, all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc3_artifact_sec	Sleep cycle 3, all selected stages: Detected artifact time in seconds within the analyzed time.
+cyc3_artifact_percent	Sleep cycle 3, all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc3_W_analyzed_sec	Sleep cycle 3, wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc3_W_artifact_sec	Sleep cycle 3, wake: Detected artifact time in seconds within the analyzed time.
+cyc3_W_artifact_percent	Sleep cycle 3, wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc3_N1_analyzed_sec	Sleep cycle 3, N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc3_N1_artifact_sec	Sleep cycle 3, N1: Detected artifact time in seconds within the analyzed time.
+cyc3_N1_artifact_percent	Sleep cycle 3, N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc3_N2_analyzed_sec	Sleep cycle 3, N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc3_N2_artifact_sec	Sleep cycle 3, N2: Detected artifact time in seconds within the analyzed time.
+cyc3_N2_artifact_percent	Sleep cycle 3, N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc3_N3_analyzed_sec	Sleep cycle 3, N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc3_N3_artifact_sec	Sleep cycle 3, N3: Detected artifact time in seconds within the analyzed time.
+cyc3_N3_artifact_percent	Sleep cycle 3, N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc3_N2N3_analyzed_sec	Sleep cycle 3, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc3_N2N3_artifact_sec	Sleep cycle 3, N2 and N3: Detected artifact time in seconds within the analyzed time.
+cyc3_N2N3_artifact_percent	Sleep cycle 3, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc3_NREM_analyzed_sec	Sleep cycle 3, N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc3_NREM_artifact_sec	Sleep cycle 3, N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+cyc3_NREM_artifact_percent	Sleep cycle 3, N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc3_R_analyzed_sec	Sleep cycle 3, REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc3_R_artifact_sec	Sleep cycle 3, REM: Detected artifact time in seconds within the analyzed time.
+cyc3_R_artifact_percent	Sleep cycle 3, REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc3_Unscored_analyzed_sec	Sleep cycle 3, unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc3_Unscored_artifact_sec	Sleep cycle 3, unscored: Detected artifact time in seconds within the analyzed time.
+cyc3_Unscored_artifact_percent	Sleep cycle 3, unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc4_analyzed_sec	Sleep cycle 4, all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc4_artifact_sec	Sleep cycle 4, all selected stages: Detected artifact time in seconds within the analyzed time.
+cyc4_artifact_percent	Sleep cycle 4, all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc4_W_analyzed_sec	Sleep cycle 4, wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc4_W_artifact_sec	Sleep cycle 4, wake: Detected artifact time in seconds within the analyzed time.
+cyc4_W_artifact_percent	Sleep cycle 4, wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc4_N1_analyzed_sec	Sleep cycle 4, N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc4_N1_artifact_sec	Sleep cycle 4, N1: Detected artifact time in seconds within the analyzed time.
+cyc4_N1_artifact_percent	Sleep cycle 4, N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc4_N2_analyzed_sec	Sleep cycle 4, N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc4_N2_artifact_sec	Sleep cycle 4, N2: Detected artifact time in seconds within the analyzed time.
+cyc4_N2_artifact_percent	Sleep cycle 4, N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc4_N3_analyzed_sec	Sleep cycle 4, N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc4_N3_artifact_sec	Sleep cycle 4, N3: Detected artifact time in seconds within the analyzed time.
+cyc4_N3_artifact_percent	Sleep cycle 4, N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc4_N2N3_analyzed_sec	Sleep cycle 4, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc4_N2N3_artifact_sec	Sleep cycle 4, N2 and N3: Detected artifact time in seconds within the analyzed time.
+cyc4_N2N3_artifact_percent	Sleep cycle 4, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc4_NREM_analyzed_sec	Sleep cycle 4, N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc4_NREM_artifact_sec	Sleep cycle 4, N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+cyc4_NREM_artifact_percent	Sleep cycle 4, N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc4_R_analyzed_sec	Sleep cycle 4, REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc4_R_artifact_sec	Sleep cycle 4, REM: Detected artifact time in seconds within the analyzed time.
+cyc4_R_artifact_percent	Sleep cycle 4, REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc4_Unscored_analyzed_sec	Sleep cycle 4, unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc4_Unscored_artifact_sec	Sleep cycle 4, unscored: Detected artifact time in seconds within the analyzed time.
+cyc4_Unscored_artifact_percent	Sleep cycle 4, unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc5_analyzed_sec	Sleep cycle 5, all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc5_artifact_sec	Sleep cycle 5, all selected stages: Detected artifact time in seconds within the analyzed time.
+cyc5_artifact_percent	Sleep cycle 5, all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc5_W_analyzed_sec	Sleep cycle 5, wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc5_W_artifact_sec	Sleep cycle 5, wake: Detected artifact time in seconds within the analyzed time.
+cyc5_W_artifact_percent	Sleep cycle 5, wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc5_N1_analyzed_sec	Sleep cycle 5, N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc5_N1_artifact_sec	Sleep cycle 5, N1: Detected artifact time in seconds within the analyzed time.
+cyc5_N1_artifact_percent	Sleep cycle 5, N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc5_N2_analyzed_sec	Sleep cycle 5, N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc5_N2_artifact_sec	Sleep cycle 5, N2: Detected artifact time in seconds within the analyzed time.
+cyc5_N2_artifact_percent	Sleep cycle 5, N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc5_N3_analyzed_sec	Sleep cycle 5, N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc5_N3_artifact_sec	Sleep cycle 5, N3: Detected artifact time in seconds within the analyzed time.
+cyc5_N3_artifact_percent	Sleep cycle 5, N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc5_N2N3_analyzed_sec	Sleep cycle 5, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc5_N2N3_artifact_sec	Sleep cycle 5, N2 and N3: Detected artifact time in seconds within the analyzed time.
+cyc5_N2N3_artifact_percent	Sleep cycle 5, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc5_NREM_analyzed_sec	Sleep cycle 5, N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc5_NREM_artifact_sec	Sleep cycle 5, N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+cyc5_NREM_artifact_percent	Sleep cycle 5, N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc5_R_analyzed_sec	Sleep cycle 5, REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc5_R_artifact_sec	Sleep cycle 5, REM: Detected artifact time in seconds within the analyzed time.
+cyc5_R_artifact_percent	Sleep cycle 5, REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc5_Unscored_analyzed_sec	Sleep cycle 5, unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc5_Unscored_artifact_sec	Sleep cycle 5, unscored: Detected artifact time in seconds within the analyzed time.
+cyc5_Unscored_artifact_percent	Sleep cycle 5, unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc6_analyzed_sec	Sleep cycle 6, all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc6_artifact_sec	Sleep cycle 6, all selected stages: Detected artifact time in seconds within the analyzed time.
+cyc6_artifact_percent	Sleep cycle 6, all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc6_W_analyzed_sec	Sleep cycle 6, wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc6_W_artifact_sec	Sleep cycle 6, wake: Detected artifact time in seconds within the analyzed time.
+cyc6_W_artifact_percent	Sleep cycle 6, wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc6_N1_analyzed_sec	Sleep cycle 6, N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc6_N1_artifact_sec	Sleep cycle 6, N1: Detected artifact time in seconds within the analyzed time.
+cyc6_N1_artifact_percent	Sleep cycle 6, N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc6_N2_analyzed_sec	Sleep cycle 6, N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc6_N2_artifact_sec	Sleep cycle 6, N2: Detected artifact time in seconds within the analyzed time.
+cyc6_N2_artifact_percent	Sleep cycle 6, N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc6_N3_analyzed_sec	Sleep cycle 6, N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc6_N3_artifact_sec	Sleep cycle 6, N3: Detected artifact time in seconds within the analyzed time.
+cyc6_N3_artifact_percent	Sleep cycle 6, N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc6_N2N3_analyzed_sec	Sleep cycle 6, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc6_N2N3_artifact_sec	Sleep cycle 6, N2 and N3: Detected artifact time in seconds within the analyzed time.
+cyc6_N2N3_artifact_percent	Sleep cycle 6, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc6_NREM_analyzed_sec	Sleep cycle 6, N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc6_NREM_artifact_sec	Sleep cycle 6, N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+cyc6_NREM_artifact_percent	Sleep cycle 6, N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc6_R_analyzed_sec	Sleep cycle 6, REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc6_R_artifact_sec	Sleep cycle 6, REM: Detected artifact time in seconds within the analyzed time.
+cyc6_R_artifact_percent	Sleep cycle 6, REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+cyc6_Unscored_analyzed_sec	Sleep cycle 6, unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+cyc6_Unscored_artifact_sec	Sleep cycle 6, unscored: Detected artifact time in seconds within the analyzed time.
+cyc6_Unscored_artifact_percent	Sleep cycle 6, unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h1_analyzed_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h1_artifact_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Detected artifact time in seconds within the analyzed time.
+clock_h1_artifact_percent	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h1_W_analyzed_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h1_W_artifact_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Detected artifact time in seconds within the analyzed time.
+clock_h1_W_artifact_percent	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h1_N1_analyzed_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h1_N1_artifact_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Detected artifact time in seconds within the analyzed time.
+clock_h1_N1_artifact_percent	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h1_N2_analyzed_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h1_N2_artifact_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Detected artifact time in seconds within the analyzed time.
+clock_h1_N2_artifact_percent	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h1_N3_analyzed_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h1_N3_artifact_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Detected artifact time in seconds within the analyzed time.
+clock_h1_N3_artifact_percent	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h1_N2N3_analyzed_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h1_N2N3_artifact_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h1_N2N3_artifact_percent	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h1_NREM_analyzed_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h1_NREM_artifact_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h1_NREM_artifact_percent	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h1_R_analyzed_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h1_R_artifact_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Detected artifact time in seconds within the analyzed time.
+clock_h1_R_artifact_percent	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h1_Unscored_analyzed_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h1_Unscored_artifact_sec	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Detected artifact time in seconds within the analyzed time.
+clock_h1_Unscored_artifact_percent	Clock hour 1 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h2_analyzed_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h2_artifact_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Detected artifact time in seconds within the analyzed time.
+clock_h2_artifact_percent	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h2_W_analyzed_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h2_W_artifact_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Detected artifact time in seconds within the analyzed time.
+clock_h2_W_artifact_percent	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h2_N1_analyzed_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h2_N1_artifact_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Detected artifact time in seconds within the analyzed time.
+clock_h2_N1_artifact_percent	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h2_N2_analyzed_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h2_N2_artifact_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Detected artifact time in seconds within the analyzed time.
+clock_h2_N2_artifact_percent	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h2_N3_analyzed_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h2_N3_artifact_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Detected artifact time in seconds within the analyzed time.
+clock_h2_N3_artifact_percent	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h2_N2N3_analyzed_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h2_N2N3_artifact_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h2_N2N3_artifact_percent	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h2_NREM_analyzed_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h2_NREM_artifact_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h2_NREM_artifact_percent	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h2_R_analyzed_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h2_R_artifact_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Detected artifact time in seconds within the analyzed time.
+clock_h2_R_artifact_percent	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h2_Unscored_analyzed_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h2_Unscored_artifact_sec	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Detected artifact time in seconds within the analyzed time.
+clock_h2_Unscored_artifact_percent	Clock hour 2 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h3_analyzed_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h3_artifact_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Detected artifact time in seconds within the analyzed time.
+clock_h3_artifact_percent	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h3_W_analyzed_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h3_W_artifact_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Detected artifact time in seconds within the analyzed time.
+clock_h3_W_artifact_percent	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h3_N1_analyzed_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h3_N1_artifact_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Detected artifact time in seconds within the analyzed time.
+clock_h3_N1_artifact_percent	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h3_N2_analyzed_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h3_N2_artifact_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Detected artifact time in seconds within the analyzed time.
+clock_h3_N2_artifact_percent	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h3_N3_analyzed_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h3_N3_artifact_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Detected artifact time in seconds within the analyzed time.
+clock_h3_N3_artifact_percent	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h3_N2N3_analyzed_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h3_N2N3_artifact_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h3_N2N3_artifact_percent	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h3_NREM_analyzed_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h3_NREM_artifact_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h3_NREM_artifact_percent	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h3_R_analyzed_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h3_R_artifact_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Detected artifact time in seconds within the analyzed time.
+clock_h3_R_artifact_percent	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h3_Unscored_analyzed_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h3_Unscored_artifact_sec	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Detected artifact time in seconds within the analyzed time.
+clock_h3_Unscored_artifact_percent	Clock hour 3 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h4_analyzed_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h4_artifact_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Detected artifact time in seconds within the analyzed time.
+clock_h4_artifact_percent	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h4_W_analyzed_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h4_W_artifact_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Detected artifact time in seconds within the analyzed time.
+clock_h4_W_artifact_percent	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h4_N1_analyzed_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h4_N1_artifact_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Detected artifact time in seconds within the analyzed time.
+clock_h4_N1_artifact_percent	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h4_N2_analyzed_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h4_N2_artifact_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Detected artifact time in seconds within the analyzed time.
+clock_h4_N2_artifact_percent	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h4_N3_analyzed_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h4_N3_artifact_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Detected artifact time in seconds within the analyzed time.
+clock_h4_N3_artifact_percent	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h4_N2N3_analyzed_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h4_N2N3_artifact_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h4_N2N3_artifact_percent	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h4_NREM_analyzed_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h4_NREM_artifact_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h4_NREM_artifact_percent	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h4_R_analyzed_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h4_R_artifact_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Detected artifact time in seconds within the analyzed time.
+clock_h4_R_artifact_percent	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h4_Unscored_analyzed_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h4_Unscored_artifact_sec	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Detected artifact time in seconds within the analyzed time.
+clock_h4_Unscored_artifact_percent	Clock hour 4 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h5_analyzed_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h5_artifact_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Detected artifact time in seconds within the analyzed time.
+clock_h5_artifact_percent	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h5_W_analyzed_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h5_W_artifact_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Detected artifact time in seconds within the analyzed time.
+clock_h5_W_artifact_percent	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h5_N1_analyzed_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h5_N1_artifact_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Detected artifact time in seconds within the analyzed time.
+clock_h5_N1_artifact_percent	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h5_N2_analyzed_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h5_N2_artifact_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Detected artifact time in seconds within the analyzed time.
+clock_h5_N2_artifact_percent	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h5_N3_analyzed_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h5_N3_artifact_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Detected artifact time in seconds within the analyzed time.
+clock_h5_N3_artifact_percent	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h5_N2N3_analyzed_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h5_N2N3_artifact_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h5_N2N3_artifact_percent	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h5_NREM_analyzed_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h5_NREM_artifact_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h5_NREM_artifact_percent	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h5_R_analyzed_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h5_R_artifact_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Detected artifact time in seconds within the analyzed time.
+clock_h5_R_artifact_percent	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h5_Unscored_analyzed_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h5_Unscored_artifact_sec	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Detected artifact time in seconds within the analyzed time.
+clock_h5_Unscored_artifact_percent	Clock hour 5 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h6_analyzed_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h6_artifact_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Detected artifact time in seconds within the analyzed time.
+clock_h6_artifact_percent	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h6_W_analyzed_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h6_W_artifact_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Detected artifact time in seconds within the analyzed time.
+clock_h6_W_artifact_percent	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h6_N1_analyzed_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h6_N1_artifact_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Detected artifact time in seconds within the analyzed time.
+clock_h6_N1_artifact_percent	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h6_N2_analyzed_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h6_N2_artifact_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Detected artifact time in seconds within the analyzed time.
+clock_h6_N2_artifact_percent	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h6_N3_analyzed_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h6_N3_artifact_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Detected artifact time in seconds within the analyzed time.
+clock_h6_N3_artifact_percent	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h6_N2N3_analyzed_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h6_N2N3_artifact_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h6_N2N3_artifact_percent	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h6_NREM_analyzed_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h6_NREM_artifact_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h6_NREM_artifact_percent	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h6_R_analyzed_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h6_R_artifact_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Detected artifact time in seconds within the analyzed time.
+clock_h6_R_artifact_percent	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h6_Unscored_analyzed_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h6_Unscored_artifact_sec	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Detected artifact time in seconds within the analyzed time.
+clock_h6_Unscored_artifact_percent	Clock hour 6 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h7_analyzed_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h7_artifact_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Detected artifact time in seconds within the analyzed time.
+clock_h7_artifact_percent	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h7_W_analyzed_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h7_W_artifact_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Detected artifact time in seconds within the analyzed time.
+clock_h7_W_artifact_percent	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h7_N1_analyzed_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h7_N1_artifact_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Detected artifact time in seconds within the analyzed time.
+clock_h7_N1_artifact_percent	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h7_N2_analyzed_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h7_N2_artifact_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Detected artifact time in seconds within the analyzed time.
+clock_h7_N2_artifact_percent	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h7_N3_analyzed_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h7_N3_artifact_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Detected artifact time in seconds within the analyzed time.
+clock_h7_N3_artifact_percent	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h7_N2N3_analyzed_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h7_N2N3_artifact_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h7_N2N3_artifact_percent	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h7_NREM_analyzed_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h7_NREM_artifact_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h7_NREM_artifact_percent	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h7_R_analyzed_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h7_R_artifact_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Detected artifact time in seconds within the analyzed time.
+clock_h7_R_artifact_percent	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h7_Unscored_analyzed_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h7_Unscored_artifact_sec	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Detected artifact time in seconds within the analyzed time.
+clock_h7_Unscored_artifact_percent	Clock hour 7 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h8_analyzed_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h8_artifact_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Detected artifact time in seconds within the analyzed time.
+clock_h8_artifact_percent	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h8_W_analyzed_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h8_W_artifact_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Detected artifact time in seconds within the analyzed time.
+clock_h8_W_artifact_percent	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h8_N1_analyzed_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h8_N1_artifact_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Detected artifact time in seconds within the analyzed time.
+clock_h8_N1_artifact_percent	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h8_N2_analyzed_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h8_N2_artifact_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Detected artifact time in seconds within the analyzed time.
+clock_h8_N2_artifact_percent	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h8_N3_analyzed_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h8_N3_artifact_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Detected artifact time in seconds within the analyzed time.
+clock_h8_N3_artifact_percent	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h8_N2N3_analyzed_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h8_N2N3_artifact_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h8_N2N3_artifact_percent	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h8_NREM_analyzed_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h8_NREM_artifact_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h8_NREM_artifact_percent	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h8_R_analyzed_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h8_R_artifact_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Detected artifact time in seconds within the analyzed time.
+clock_h8_R_artifact_percent	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h8_Unscored_analyzed_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h8_Unscored_artifact_sec	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Detected artifact time in seconds within the analyzed time.
+clock_h8_Unscored_artifact_percent	Clock hour 8 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h9_analyzed_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h9_artifact_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Detected artifact time in seconds within the analyzed time.
+clock_h9_artifact_percent	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), all selected stages: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h9_W_analyzed_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h9_W_artifact_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Detected artifact time in seconds within the analyzed time.
+clock_h9_W_artifact_percent	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), wake: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h9_N1_analyzed_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h9_N1_artifact_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Detected artifact time in seconds within the analyzed time.
+clock_h9_N1_artifact_percent	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h9_N2_analyzed_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h9_N2_artifact_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Detected artifact time in seconds within the analyzed time.
+clock_h9_N2_artifact_percent	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h9_N3_analyzed_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h9_N3_artifact_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Detected artifact time in seconds within the analyzed time.
+clock_h9_N3_artifact_percent	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h9_N2N3_analyzed_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h9_N2N3_artifact_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h9_N2N3_artifact_percent	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h9_NREM_analyzed_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h9_NREM_artifact_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Detected artifact time in seconds within the analyzed time.
+clock_h9_NREM_artifact_percent	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), N1, N2 and N3: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h9_R_analyzed_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h9_R_artifact_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Detected artifact time in seconds within the analyzed time.
+clock_h9_R_artifact_percent	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), REM: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+clock_h9_Unscored_analyzed_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Analyzed time in seconds within selected detection periods and signal coverage, excluding previously selected invalid events.
+clock_h9_Unscored_artifact_sec	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Detected artifact time in seconds within the analyzed time.
+clock_h9_Unscored_artifact_percent	Clock hour 9 from the first scored stage in cycle 1 (or the first scored stage if cycle 1 contains none), unscored: Percentage of analyzed time covered by detected artifacts; empty when analyzed time is zero.
+mean_duration_sec	Arithmetic mean event duration in seconds. Empty when no events.
+mean_amp_pkpk_uV	Arithmetic mean event peak-to-peak amplitude in uV. Empty when no events.
+mean_amp_rms_uV	Arithmetic mean event RMS amplitude in uV. Empty when no events.
+sum_rms_dur_uVsec	Sum of event RMS amplitude times duration in uV s. Zero when no events.
+channel_excluded	True if any selected stage reaches the threshold overall or in any selected cycle, False otherwise. Blank when disabled or no selected period is analyzable. True replaces individual detections with a full-channel annotation and omits them from the detailed report. Cohort statistics are computed before this filtering.
+channel_previously_excluded	True if the channel already had an art_snooz_channel marker before this run.

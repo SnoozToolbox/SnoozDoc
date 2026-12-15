@@ -4,6 +4,7 @@ Events Analysis
 .. toctree::
    :maxdepth: 1
 
+   ArtifactDetails
    EventSleepReport
    EventTemporalLink
 
@@ -19,6 +20,9 @@ Quick reference
    * - Module
      - Version
      - Description
+   * - :ref:`Artifact Details <module_artifactdetails_events_analysis>`
+     - 0.0.0
+     - Computes artifact characteristics from filtered EEG and exports reports.
    * - :ref:`Event Sleep Report <module_eventsleepreport>`
      - 2.3.0
      - Generates event sleep report.
