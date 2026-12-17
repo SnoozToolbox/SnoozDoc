@@ -7,7 +7,7 @@ Spectral Detector
 
 **Package:** CEAMSModules 7.6.0
 
-**Version:** 2.2.0
+**Version:** 2.3.0
 
 Overview
 --------

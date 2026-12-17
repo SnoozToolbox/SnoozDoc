@@ -49,7 +49,7 @@ Quick reference
      - 2.5.0
      - Detects slow wave events based on the Carrier method.
    * - :ref:`Spectral Detector <module_spectraldetector>`
-     - 2.2.0
+     - 2.3.0
      - Detects events based on the spectrum.
    * - :ref:`Spindle Detector A7 <module_spindledetectora7>`
      - 3.1.0
