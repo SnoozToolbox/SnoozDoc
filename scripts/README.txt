@@ -12,7 +12,9 @@ Four scripts were created to keep the documentation synchronized with the source
 3. generate_tool_docs.py:
     Run this script to:
     1. Skip tools that already have a .rst page (no metadata updates).
-    2. Create a raw .rst skeleton for any tool that has no page yet.
+    2. Create a .rst skeleton for any tool that has no page yet, in the structure of a tool page
+       (dev_guide/howtos/tool_howtos.rst, "How to write the documentation page of a tool"), with
+       the steps of the tool numbered as in Snooz (the introduction has no number).
     3. Append new pages to the existing category toctrees.
 
 4. generate_app_docs.py:

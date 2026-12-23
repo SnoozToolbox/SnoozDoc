@@ -66,6 +66,8 @@ To guide users on how to increment the version (XX.XX.XX format), the following 
 - **Apps**: INPUT/OUTPUT.VALUES.INTERN
 - **Packages**: ARCHITECTURE.NEW TOOLS/MODULES.MODIFIED TOOLS/MODULES
 
+A new module, tool or app starts at version 0.0.0. The rules below raise it from there.
+
 Modules
 ---------------------
 

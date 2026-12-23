@@ -11,7 +11,10 @@ What it does
 1. Reads CEAMSTools.json for the current tool list.
 2. For every tool that already has a .rst page: does nothing.
 3. For every NEW tool (no .rst yet):
-   - Creates a skeleton .rst with TODOs and step placeholders from the tool JSON.
+   - Creates a skeleton .rst in the structure of a tool page (see "How to write
+     the documentation page of a tool" in dev_guide/howtos/tool_howtos.rst),
+     with TODOs and the steps of the tool JSON, numbered as in the steps column
+     of Snooz (the introduction has no number).
    - Appends the page to the category toctree (Preprocessing / Processing /
      Postprocessing).
 """
@@ -95,19 +98,29 @@ def read_json() -> list[dict]:
     return tools
 
 
-def read_tool_steps(tool: dict) -> list[str]:
-    """Return step display names from the tool's own JSON, if available."""
+def read_tool_steps(tool: dict) -> list[tuple[str, int | None]]:
+    """Return (name, number) for each step of the tool's own JSON, if available.
+
+    The numbers follow the steps column of Snooz (ToolUI/StepsWidget.py): a step
+    is numbered unless its ``show_index`` is false, as the introduction is. The
+    introduction gets None."""
     tool_json = CEAMS_BASE / tool["name"] / f"{tool['name']}.json"
     if not tool_json.exists():
         return []
     data = json.loads(tool_json.read_text(encoding="utf-8"))
     steps = data.get("tool_params", {}).get("steps", [])
-    names: list[str] = []
+    result: list[tuple[str, int | None]] = []
+    number = 1
     for step in steps:
         name = (step.get("name") or "").strip()
-        if name and name.lower() not in {"introduction", "intro"}:
-            names.append(name)
-    return names
+        if not name:
+            continue
+        if "show_index" in step and not step["show_index"]:
+            result.append((name, None))
+        else:
+            result.append((name, number))
+            number += 1
+    return result
 
 
 def index_existing_by_tool_name() -> dict[str, Path]:
@@ -140,11 +153,15 @@ def rst_path(tool: dict, by_name: dict[str, Path]) -> Path:
 # ---------------------------------------------------------------------------
 
 def create_skeleton_rst(tool: dict, path: Path) -> None:
-    """Write a new tool page matching the style of existing tool docs."""
+    """Write a new tool page in the structure of the tool pages (see "How to write
+    the documentation page of a tool" in dev_guide/howtos/tool_howtos.rst)."""
     label = tool["label"]
     anchor = path.stem
     steps = read_tool_steps(tool)
     adorn = "=" * max(len(label), 3)
+
+    def section(title: str) -> list[str]:
+        return [title, "-" * len(title), ""]
 
     lines: list[str] = [
         f".. _{anchor}:",
@@ -153,39 +170,80 @@ def create_skeleton_rst(tool: dict, path: Path) -> None:
         label,
         adorn,
         "",
-        "TODO: Add a short description of this tool.",
+        *section("What it does and what you get"),
+        "TODO: What the tool does in two or three sentences, then the files or the "
+        "results it gives. No algorithm here.",
         "",
-        "Steps",
-        "-----------------",
+        *section("Before you start"),
+        "TODO: The accepted files, with a link to :ref:`accepted_format`. The "
+        "channels and the annotations the tool needs, and the tools to run first, "
+        "with a link to their page.",
+        "",
+        f".. _{anchor}_run:",
+        "",
+        *section("Run it step by step"),
+        "The example is a cohort of two NSRR recordings, ``learn-nsrr01.edf`` and "
+        "``learn-nsrr02.edf``, with their Snooz .tsv annotation files (see "
+        ":ref:`first_analysis`).",
         "",
     ]
 
-    if steps:
-        for i, step_name in enumerate(steps, start=1):
+    if not steps:
+        steps = [(label, None), ("Input Files", 1)]
+    last = len(steps) - 1
+    for i, (step_name, number) in enumerate(steps):
+        if number is None:
             lines += [
-                f"**{i} - {step_name}**",
+                f'**The introduction, "{step_name}"**',
                 "",
-                "TODO: Describe this step.",
+                'TODO: What to read or choose on the introduction. Click "Next".',
                 "",
             ]
-    else:
+            continue
         lines += [
-            "**1 - Input Files**",
+            f'**{number}. "{step_name}"**',
             "",
-            "TODO: Describe how to select input files.",
+            "#. TODO: What to do on the page, with the defaults that work for a "
+            "first run. The names of the page, its buttons and its settings in "
+            "quotes, as in Snooz.",
+        ]
+        if i == last:
+            lines.append('#. Click "Run".')
+        lines += [
             "",
-            "**2 - Settings**",
-            "",
-            "TODO: Describe the main settings for this tool.",
+            f".. TODO: a picture of the page, in the light theme and without the rest "
+            f"of the window, in the folder {anchor}/ next to this page.",
             "",
         ]
 
     lines += [
-        "Version History",
-        "-----------------",
+        "The defaults work for a first run. TODO: Say which ones.",
         "",
-        f"* v{tool['version']} : Distributed with CEAMS package version {tool['package_version']}",
-        "    - Initial release of the tool.",
+        *section("Results"),
+        "TODO: Each file the tool writes, where it is written and how to read it "
+        "(its columns or its content, with an example).",
+        "",
+        *section("Troubleshooting"),
+        "TODO: Each problem starts with what the user sees, in bold, then says what "
+        "to do.",
+        "",
+        "**The run stopped**",
+        "",
+        "The window at the end of the run gives the reason and what to do. See "
+        ":ref:`run_log`.",
+        "",
+        *section("Settings and algorithm details"),
+        "TODO: Each setting with its default value and what it changes. Then how the "
+        "tool computes its results, with links to the pages of the modules of its "
+        "process.",
+        "",
+        *section("References"),
+        "TODO: The references in APA style, each with its DOI as a link.",
+        "",
+        *section("Version history"),
+        f"* v{tool['version']} : Distributed with CEAMS package version "
+        f"{tool['package_version']} — Snooz Toolbox TODO",
+        "   - Initial release of the tool.",
         "",
     ]
 

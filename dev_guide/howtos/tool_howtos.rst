@@ -212,8 +212,102 @@ For an example that uses a context key defined in a separate file, see the tool 
 The steps ``InputFilesStep`` and ``GroupDefinition`` both write to the data model shared through the context manager.
 
 
+.. _tool_page_structure:
 
+How to write the documentation page of a tool
+=============================================
 
-   
- 
+Each tool has one page in the user guide, in ``user_guide/tools/<category>/``, at the same place as the tool in the menus of Snooz. Every page follows the same structure, so a user finds first how to run the tool, then the details and the algorithm.
 
+The script ``scripts/generate_tool_docs.py`` creates the page of a new tool and adds it to the menu of its category. Replace the sections it writes with the ones below.
+
+The sections of a page
+----------------------
+
+The title of the page is the name of the tool in Snooz. The label above the title is the folder name of the tool (``.. _MapChannelsToModalities:``). The sections come in this order, with these titles.
+
+.. list-table::
+   :widths: 25 75
+   :header-rows: 1
+   :align: left
+   :class: left-align-caption wrap-table
+
+   * - Section
+     - What it says
+   * - What it does and what you get
+     - What the tool does in two or three sentences, then the files or the results it gives. No algorithm here.
+   * - Before you start
+     - The accepted files, with a link to :ref:`accepted_format`. The channels and the annotations the tool needs, and the tools to run first, with a link to their page.
+   * - Run it step by step
+     - One item per step of the tool, in the order of Snooz, with the name of the step in quotes ("Files"). The items are numbered as in the steps column of the tool. The introduction has no number, so the step after it is 1. Each item says what to do on the page, with the defaults that work for a first run, and shows a picture of the page.
+   * - Results
+     - Each file the tool writes, where it is written and how to read it (its columns or its content, with an example).
+   * - Troubleshooting
+     - The problems a user can meet with this tool. Each one starts with what the user sees, in bold (a message, a list that is not empty), then says what to do. The section ends with a link to :ref:`run_log`.
+   * - Settings and algorithm details
+     - Each setting with its default value and what it changes. Then how the tool computes its results, with links to the pages of the modules of its process.
+   * - References, Version history
+     - Two sections. The references in APA style, each with its DOI as a link. Then the versions of the tool (see below).
+
+The label of "Run it step by step" is the label of the page followed by ``_run`` (``.. _MapChannelsToModalities_run:``), so a link can open the page at this section.
+
+The texts
+---------
+
+* Write for a user who runs the tool for the first time. Explain a term the first time it is used.
+* Write the names of the steps, pages, buttons and settings as in Snooz, in quotes ("Manage Channels", "Use the suggestions").
+* No colon in the middle of a sentence. A list or several cases go in bullets, and a long section gets bold subheads.
+* Name the kind of file ("the Snooz .tsv annotation file of an EDF file").
+* The page can repeat a text of the tool, and adds what does not fit on the pages of the tool.
+
+The examples and the pictures
+-----------------------------
+
+* The examples use the NSRR recordings ``learn-nsrr01.edf`` and ``learn-nsrr02.edf``, with their Snooz .tsv annotation files (see :ref:`first_analysis`). Use no other recording.
+* A picture shows the page of a step in the light theme, without the rest of the window. A path in a picture has no personal folder.
+* The pictures are in a folder named after the tool, next to its page. These are pictures of the documentation. The pictures shown inside a tool follow `How to add a picture to a step`_.
+
+The version history
+-------------------
+
+* One entry per version of the tool distributed with a package, written ``* vX.Y.Z : Distributed with CEAMS package version A.B.C — Snooz Toolbox D.E.F``, with the changes as bullets under it.
+* No duplicates. A general change of the user interface is said in a few words. A change of the tool can be detailed. An entry that a later version replaced is removed.
+
+A page to start from
+--------------------
+
+The pages :ref:`MapChannelsToModalities` and :ref:`ExportPSGForFoundationModels` follow this structure. For a new tool, ``scripts/generate_tool_docs.py`` of the documentation writes this skeleton with TODOs, and the steps of the tool numbered as in Snooz.
+
+.. code-block:: rst
+
+   .. _MyTool:
+
+   =======
+   My Tool
+   =======
+
+   What it does and what you get
+   -----------------------------
+
+   Before you start
+   ----------------
+
+   .. _MyTool_run:
+
+   Run it step by step
+   -------------------
+
+   Results
+   -------
+
+   Troubleshooting
+   ---------------
+
+   Settings and algorithm details
+   ------------------------------
+
+   References
+   ----------
+
+   Version history
+   ---------------
