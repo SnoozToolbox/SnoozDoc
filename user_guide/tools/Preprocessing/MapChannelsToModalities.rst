@@ -51,10 +51,6 @@ Run it step by step
 
 The example is a cohort of two NSRR recordings, ``learn-nsrr01.edf`` and ``learn-nsrr02.edf`` (see :ref:`first_analysis`).
 
-**The introduction, "Map Channels to Modalities"**
-
-The introduction lists the steps and the accepted files. Click "Next".
-
 **1. "Files"**
 
 #. In "PSG files", click "Add folders" to add the folders of the cohort, or "Add files" to add PSG files. The callout gives the number of recordings by format. A PSG file that cannot be read is listed under "PSG files not read", with the reason, and is left out.

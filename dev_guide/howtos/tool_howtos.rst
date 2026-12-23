@@ -239,7 +239,7 @@ The title of the page is the name of the tool in Snooz. The label above the titl
    * - Before you start
      - The accepted files, with a link to :ref:`accepted_format`. The channels and the annotations the tool needs, and the tools to run first, with a link to their page.
    * - Run it step by step
-     - One item per step of the tool, in the order of Snooz, with the name of the step in quotes ("Files"). The items are numbered as in the steps column of the tool. The introduction has no number, so the step after it is 1. Each item says what to do on the page, with the defaults that work for a first run, and shows a picture of the page.
+     - One item per step of the tool, in the order of Snooz, with the name of the step in quotes ("Files"). The items are numbered as in the steps column of the tool. The introduction has no number, so the step after it is 1. Each item says what to do on the page, with the defaults that work for a first run, and shows a picture of the page. The introduction gets an item only when it has a setting to choose. A page shared by several tools ("Sleep Cycles", "Hours and Cycles") gets no item and no picture. Its settings are in "Settings and algorithm details", with a link to its own page when it has one.
    * - Results
      - Each file the tool writes, where it is written and how to read it (its columns or its content, with an example).
    * - Troubleshooting
@@ -264,7 +264,8 @@ The examples and the pictures
 -----------------------------
 
 * The examples use the NSRR recordings ``learn-nsrr01.edf`` and ``learn-nsrr02.edf``, with their Snooz .tsv annotation files (see :ref:`first_analysis`). Use no other recording.
-* A picture shows the page of a step in the light theme, without the rest of the window. A path in a picture has no personal folder.
+* A picture shows the page of a step in the light theme, without the rest of the window. A path in a picture has no personal folder. Only the pages of the important settings get a picture.
+* A figure of the algorithm is the picture drawn by the tool on its page, in the light theme, not an older picture.
 * The pictures are in a folder named after the tool, next to its page. These are pictures of the documentation. The pictures shown inside a tool follow `How to add a picture to a step`_.
 
 The version history

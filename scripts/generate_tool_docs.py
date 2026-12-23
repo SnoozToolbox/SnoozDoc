@@ -196,7 +196,7 @@ def create_skeleton_rst(tool: dict, path: Path) -> None:
             lines += [
                 f'**The introduction, "{step_name}"**',
                 "",
-                'TODO: What to read or choose on the introduction. Click "Next".',
+                'TODO: Keep this item only if the introduction has a setting to choose (else remove it). Click "Next".',
                 "",
             ]
             continue
