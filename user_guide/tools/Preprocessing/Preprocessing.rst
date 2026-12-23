@@ -26,3 +26,4 @@ The Preprocessing category includes importers, converters, extractors, inspector
     Rename_files
     YASA_Automatic_Sleep_Scoring
     ValidateSnoozTSVFile
+    MapChannelsToModalities

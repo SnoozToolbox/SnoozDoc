@@ -258,251 +258,271 @@ All modules
      - 2.0.0
      - Converts information based on windows (i.e. RMS energy) into a time series.
    * - 42
+     - :ref:`Channel Dictionary Writer <module_channeldictionarywriter>`
+     - Files I/O
+     - 0.0.0
+     - Writes the channel dictionary with the new names, and the report of the recordings.
+   * - 43
      - :ref:`Csv Reader Master <module_csvreadermaster>`
      - Files I/O
      - 2.1.2
      - Reads events from a CSV file.
-   * - 43
+   * - 44
      - :ref:`Detections Cohort Review <module_detectionscohortreview>`
      - Files I/O
      - 2.1.2
      - Reads the spindle/sw output files and generates the "Detected events cohort report" file clean or transposed.
-   * - 44
+   * - 45
      - :ref:`Domino Converter <module_dominoconverter>`
      - Files I/O
      - 2.1.2
      - Converts DOMINO annotation files (ASCII) in one Snooz .tsv annotation file.
-   * - 45
+   * - 46
      - :ref:`EDF Annotations Reader <module_edfannotationsreader>`
      - Files I/O
      - 2.0.4
      - Used to read the EDF Annotations signal and create a pandas dataframe with the events.
-   * - 46
+   * - 47
      - :ref:`Edf Xml Reader <module_edfxmlreader>`
      - Files I/O
      - 2.1.0
      - Reads events from a EDF.XML file.
-   * - 47
+   * - 48
      - :ref:`Edf Xml Reader Master <module_edfxmlreadermaster>`
      - Files I/O
      - 2.1.0
      - Reads events from a EDF.XML files or .XML files.
-   * - 48
+   * - 49
      - :ref:`Edf Xml Writer <module_edfxmlwriter>`
      - Files I/O
      - 2.0.1
      - Creates an XML file based on compumedic format.
-   * - 49
+   * - 50
      - :ref:`Event Reader <module_eventreader>`
      - Files I/O
      - 3.0.1
      - Reads events from a Tsv file.
-   * - 50
+   * - 51
+     - :ref:`Foundation Model Export <module_foundationmodelexport>`
+     - Files I/O
+     - 0.0.0
+     - Writes the file of one recording for a foundation model.
+   * - 52
      - :ref:`Json Path Editor Master <module_jsonpatheditormaster>`
      - Files I/O
      - 2.0.3
      - Edits JSON files by replacing paths within the JSON structure.
-   * - 51
+   * - 53
      - :ref:`PSA Cohort Review <module_psacohortreview>`
      - Files I/O
      - 2.6.2
      - Reads the PSA output file and generates the PSA file clean or transposed.
-   * - 52
+   * - 54
      - :ref:`PSGReader <module_psgreader>`
      - Files I/O
-     - 2.5.6
+     - 2.6.0
      - Reads a PSG file.
-   * - 53
+   * - 55
      - :ref:`PSGWriter <module_psgwriter>`
      - Files I/O
      - 2.3.2
      - Writes a PSG file.
-   * - 54
+   * - 56
      - :ref:`Rename File List <module_renamefilelist>`
      - Files I/O
      - 2.1.2
      - Renames files based on input parameters such as prefix.
-   * - 55
+   * - 57
      - :ref:`Sleep Stages Importer <module_sleepstagesimporter>`
      - Files I/O
      - 2.1.3
      - Imports sleep stages from a textfile into the sleep_stages dataframe.
-   * - 56
+   * - 58
      - :ref:`TSV Validator Master <module_tsvvalidatormaster>`
      - Files I/O
      - 2.0.2
      - Validates TSV files by checking their encoding and structure.
-   * - 57
+   * - 59
      - :ref:`Tsv Writer <module_tsvwriter>`
      - Files I/O
      - 2.1.0
      - Saves events to a CSV file.
-   * - 58
+   * - 60
      - :ref:`Hypnogram <module_hypnogram>`
      - Hypnogram Analysis
      - 2.1.0
      - Displays in the results view an hypnogram and its sleep cycles.
-   * - 59
+   * - 61
      - :ref:`Sleep Bouts <module_sleepbouts>`
      - Hypnogram Analysis
      - 2.1.1
      - Supports sleep bouts operations within a Snooz process.
-   * - 60
+   * - 62
      - :ref:`Sleep Cycles Delimiter <module_sleepcyclesdelimiter>`
      - Hypnogram Analysis
      - 2.6.3
      - Compute the sleep cycles.
-   * - 61
+   * - 63
      - :ref:`Sleep Report <module_sleepreport>`
      - Hypnogram Analysis
      - 2.2.0
      - Generates a sleep report in CSV file.
-   * - 62
+   * - 64
      - :ref:`Alias Signals <module_aliassignals>`
      - Parameters
      - 2.3.0
      - Extract only the signals with a specific Alias.
-   * - 63
+   * - 65
      - :ref:`Constant <module_constant>`
      - Parameters
      - 2.1.0
      - Passes a value to the next node.
-   * - 64
+   * - 66
      - :ref:`Create Dictionary <module_createdict>`
      - Parameters
      - 2.0.2
      - Transforms key-value inputs into a dictionary output while preserving the original value.
-   * - 65
+   * - 67
      - :ref:`Create List of Group Name <module_createlistofgroupname>`
      - Parameters
      - 2.0.2
      - Creates a list of tuples that has two values of group and name.
-   * - 66
+   * - 68
      - :ref:`Create Tuple <module_createtuple>`
      - Parameters
      - 2.0.2
      - Creates a tuple from two input values.
-   * - 67
+   * - 69
      - :ref:`Dictionary <module_dictionary>`
      - Parameters
      - 2.0.0
      - Returns a value based on a key received in input.
-   * - 68
+   * - 70
      - :ref:`String Manip <module_stringmanip>`
      - Parameters
      - 2.0.0
      - Allows string manipulaiton.
-   * - 69
+   * - 71
+     - :ref:`Apply Channel Mapping <module_applychannelmapping>`
+     - Signal Processing
+     - 0.0.0
+     - Keeps the channels of a recording whose names are in the channel dictionary.
+   * - 72
+     - :ref:`Channel Checks <module_channelchecks>`
+     - Signal Processing
+     - 0.0.0
+     - Checks the channels of a recording before they are used.
+   * - 73
      - :ref:`Epoch Signal <module_epochsignal>`
      - Signal Processing
      - 2.0.1
      - Segments EEG signals into overlapping or non-overlapping epochs of fixed duration.
-   * - 70
+   * - 74
      - :ref:`Filter Signal <module_filtersignal>`
      - Signal Processing
      - 2.2.0
      - Applies a FIR/IIR filter to EEG signals.
-   * - 71
+   * - 75
      - :ref:`Ica Components <module_icacomponents>`
      - Signal Processing
      - 2.1.1
      - Find components of a signal with idependant component analysis.
-   * - 72
+   * - 76
      - :ref:`Ica Restore <module_icarestore>`
      - Signal Processing
      - 2.1.0
      - Reconstructs signal from ICA components.
-   * - 73
+   * - 77
      - :ref:`Invert Signals <module_invertsignals>`
      - Signal Processing
      - 2.1.0
      - Inverts signals.
-   * - 74
+   * - 78
      - :ref:`IRASA YASA <module_irasayasa>`
      - Signal Processing
      - 0.0.2
      - Spectral power decomposition using IRASA algorithm.
-   * - 75
+   * - 79
      - :ref:`Moving RMS <module_movingrms>`
      - Signal Processing
      - 2.0.0
      - Computes RMS value on a moving window.
-   * - 76
+   * - 80
      - :ref:`PSA Compilation FOOOF <module_psacompilationfooof>`
      - Signal Processing
      - 0.2.1
      - Analyses and reports the PSD output designed specifically for FOOOF analysis.
-   * - 77
+   * - 81
      - :ref:`Remove Channel Artefact <module_removechannelartefact>`
      - Signal Processing
      - 2.0.1
      - Removes full-channel artefacts from signals and events.
-   * - 78
+   * - 82
      - :ref:`Resample <module_resample>`
      - Signal Processing
-     - 2.1.0
+     - 3.0.0
      - Resamples a signal.
-   * - 79
+   * - 83
      - :ref:`Rescale Signal <module_rescalesignal>`
      - Signal Processing
      - 2.2.0
      - Creates a list of dictionaries with the channels from specific epochs during a recording.
-   * - 80
+   * - 84
      - :ref:`Reset Signal Artefact <module_resetsignalartefact>`
      - Signal Processing
      - 2.3.0
      - Resets the signal that occurs during an artefact.
-   * - 81
+   * - 85
      - :ref:`Score Sleep Stages YASA <module_yasasleepstaging>`
      - Signal Processing
      - 2.2.1
      - Automatic sleep stage classification using YASA's machine learning model.
-   * - 82
+   * - 86
      - :ref:`Stft <module_stft>`
      - Signal Processing
      - 2.3.0
      - Computes the STFT on the signal split into sliding windows.
-   * - 83
+   * - 87
      - :ref:`Subtract Signals <module_subtractsignals>`
      - Signal Processing
      - 2.1.0
      - Subtracts signals from a specific channel from the signals of a list of channels.
-   * - 84
+   * - 88
      - :ref:`Trim Signal <module_trimsignal>`
      - Signal Processing
      - 2.0.2
      - Trims continuous/discontinuous signal segments and their associated events to a time window defined by.
-   * - 85
+   * - 89
      - :ref:`Mutual Info <module_mutualinfo>`
      - Statistics
      - 2.1.0
      - Finds the mutual information between two lists of signals.
-   * - 86
+   * - 90
      - :ref:`PSA Compilation <module_psacompilation>`
      - Statistics
      - 2.3.0
      - Analyses and reports the PSD output.
-   * - 87
+   * - 91
      - :ref:`PSA on Events <module_psaonevents>`
      - Statistics
      - 3.4.0
      - Compiles the PSA run on selected events.
-   * - 88
+   * - 92
      - :ref:`Signal Stats <module_signalstats>`
      - Statistics
      - 2.0.2
      - Computes the mean and standard deviation of the input signals per epoch, per channel.
-   * - 89
+   * - 93
      - :ref:`Sleep Staging Export Results <module_sleepstagingexportresults>`
      - Statistics
      - 2.0.1
      - Processes and visualizes sleep staging results.
-   * - 90
+   * - 94
      - :ref:`Slow Wave Classifier <module_slowwaveclassifier>`
      - Statistics
      - 2.2.3
      - Classifies slow wave events based on a gaussian mixture.
-   * - 91
+   * - 95
      - :ref:`Threshold Computation <module_thresholdcomputation>`
      - Statistics
      - 2.1.1

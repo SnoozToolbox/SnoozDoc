@@ -7,7 +7,7 @@ Resample
 
 **Package:** CEAMSModules 7.6.0
 
-**Version:** 2.1.0
+**Version:** 3.0.0
 
 Overview
 --------
@@ -42,6 +42,11 @@ Inputs
      - True
      - | Flag to allow upsampling.
        | If False, the resampled data is never upsampled, the original sampling rate is kept.
+   * - ``method``
+     - str
+     - fft
+     - | ``fft`` (the default, also when empty) or ``linear``.
+       | ``linear`` is the resampling of SleepFM. When the rate goes down, a Butterworth low-pass filter of order 4 at half the new sample rate is applied forward and backward (zero phase). The new samples are then the values of straight lines between the original samples. The new signal has the duration rounded down to a whole sample.
 
 Outputs
 -------

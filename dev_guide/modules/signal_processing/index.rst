@@ -4,6 +4,8 @@ Signal Processing
 .. toctree::
    :maxdepth: 1
 
+   ApplyChannelMapping
+   ChannelChecks
    EpochSignal
    FilterSignal
    IcaComponents
@@ -33,6 +35,12 @@ Quick reference
    * - Module
      - Version
      - Description
+   * - :ref:`Apply Channel Mapping <module_applychannelmapping>`
+     - 0.0.0
+     - Keeps the channels of a recording whose names are in the channel dictionary.
+   * - :ref:`Channel Checks <module_channelchecks>`
+     - 0.0.0
+     - Checks the channels of a recording before they are used.
    * - :ref:`Epoch Signal <module_epochsignal>`
      - 2.0.1
      - Segments EEG signals into overlapping or non-overlapping epochs of fixed duration.
@@ -61,7 +69,7 @@ Quick reference
      - 2.0.1
      - Removes full-channel artefacts from signals and events.
    * - :ref:`Resample <module_resample>`
-     - 2.1.0
+     - 3.0.0
      - Resamples a signal.
    * - :ref:`Rescale Signal <module_rescalesignal>`
      - 2.2.0
