@@ -51,25 +51,6 @@ Run it step by step
 
 The example is a cohort of two NSRR recordings, ``learn-nsrr01.edf`` and ``learn-nsrr02.edf``, with their Snooz .tsv annotation files (see :ref:`first_analysis`).
 
-**The introduction, "Detect REMs YASA"**
-
-The introduction lists the steps, the sleep stages needed and the accepted files. Two pages are under it in the steps column.
-
-* "Algorithm's Details" describes the detector (see `Settings and algorithm details`_).
-* "Sleep Cycles" defines the sleep cycles of the REMs report. The default criteria, "Aeschbach 1993", work for a first run (see :ref:`Sleep_Cycles_definition`).
-
-Click "Next".
-
-.. image:: ./DetectREMsYASA/rem_intro.png
-   :width: 600
-   :alt: The introduction of the tool, with its 4 steps, the sleep stages and the accepted files
-   :align: center
-
-.. image:: ./DetectREMsYASA/rem_sleep_cycles.png
-   :width: 600
-   :alt: The page Sleep Cycles with the criteria Aeschbach 1993
-   :align: center
-
 **1. "Input Files"**
 
 #. Click "Add files" or "Add folders" to add the PSG files. Each file gets the mark of the check of its annotation file, and "Annotation check" under the list sums it up (see :ref:`annotation_check`).
@@ -85,16 +66,9 @@ Click "Next".
 
 The defaults work for a first run. The REM events are added with the group "REM" and the name "YASA_REM". Keep "Scored" when the annotation files hold the sleep stages.
 
-"Hours and Cycles", under this step in the steps column, sets the maximum number of sleep cycles (6) and hours (9) of the REMs report.
-
 .. image:: ./DetectREMsYASA/rem_detector.png
    :width: 600
    :alt: The Detector Step with its default values, Scored and Remove the outliers ticked
-   :align: center
-
-.. image:: ./DetectREMsYASA/rem_hours_cycles.png
-   :width: 600
-   :alt: The page Hours and Cycles with 6 sleep cycles and 9 hours
    :align: center
 
 **3. "Mini-Epoch Classification Step"**
@@ -144,7 +118,7 @@ In a Snooz .tsv annotation file, the name ends with ``@@`` and the channel of th
 
 The file chosen in "Output File" has one line per recording, with the REMs of the R epochs in total, per sleep cycle, per clock hour and per hour in the stage. The file ``<name>_info.tsv``, written next to it, describes each column. The REMs report is only generated with the sleep stages ("Scored" in "Detector Step").
 
-In the example, the first columns of the totals are as below. The phasic percentage is the ratio of the total REM event duration to the total duration of the R epochs.
+In the example, the first columns of the totals are as below. ``total_R_phasic_pct`` is the phasic REM percentage in REM stage, the ratio of total REM event duration to total REM stage epoch duration (%), as in the information file of the report.
 
 .. list-table::
    :widths: 25 25 25 25 25
@@ -264,9 +238,9 @@ If the user selects the "Remove outliers" option (Detector Step), the outliers a
 
 The example of the REMs events in two EOG channels left and right are shown in **Figure 1**.
 
-.. image:: ./DetectREMsYASA/Eyes_movement.png
-   :width: 700
-   :alt: Example of REMs events
+.. image:: ./DetectREMsYASA/rem_figure.png
+   :width: 600
+   :alt: Simulated EOG of REM sleep, five REMs deflecting LOC and ROC in opposite directions, as drawn in Algorithm's Details
    :align: center
 .. rst-class:: center-caption
 
