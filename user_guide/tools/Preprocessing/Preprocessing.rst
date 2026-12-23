@@ -23,7 +23,7 @@ The Preprocessing category includes importers, converters, extractors, inspector
     EDF_Annotations_Importer
     Import_Annotations_from_Text 
     Sleep_Stages_Importer
+    MapChannelsToModalities
     Rename_files
     YASA_Automatic_Sleep_Scoring
     ValidateSnoozTSVFile
-    MapChannelsToModalities
