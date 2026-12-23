@@ -103,7 +103,7 @@ Each event is defined by :
    2. name : The name of the event (i.e. YASA_REM)
    3. start_sec : The onset of the event in second.
    4. duration_sec : The duration of the event in second.
-   5. channels : The list of channels on which the event occurs.
+   5. channels : The channel on which the event is written. The tool uses only one of the 2 EOG channels, the first one (here ``EOG(L)``), for the REM events and the mini-epochs.
 
 In a Snooz .tsv annotation file, the name ends with ``@@`` and the channel of the event, for EDFbrowser (see :ref:`EDFbrowser_compatibility`). In the example, ``learn-nsrr01.tsv`` gets 42 REM events and 2380 mini-epochs (34 phasic), and ``learn-nsrr02.tsv`` gets 132 REM events and 1200 mini-epochs (112 phasic).
 
@@ -147,7 +147,7 @@ In the example, the first columns of the totals are as below. ``total_R_phasic_p
 The tool also provides two folders of **REMs characteristics** (rems_characteristics) and **REMs sleep stages** (rems_sleep_stages), saved in the folder of the cohort report, including some parameters for each specific REM event for more detailed analysis.
 
 The **characteristics folder** includes two files per recording, and ``YASA_REM_info.tsv``, which describes the columns of the event files.
-   - **Event file** (``learn-nsrr01_YASA_REM.tsv``) : Contains all events in Snooz annotation format, with the cycle, the stage and the amplitude of each REM.
+   - **Event file** (``learn-nsrr01_YASA_REM.tsv``) : Contains all events in Snooz annotation format, with the cycle, the stage and the amplitude of each REM, and the 2 EOG channels.
    - **Summary file** (``learn-nsrr01_YASA_REMs_summary.tsv``) : contains the following characteristics of the REMs:
       - LOC and ROC absolute amplitude at REM peak (in uV)
       - LOC and ROC absolute rise and fall slopes (in uV/s)
