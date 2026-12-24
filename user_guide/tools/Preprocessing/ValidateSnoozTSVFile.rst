@@ -4,8 +4,8 @@
 Validate Snooz Annotation File
 ===============================
 
-Description
------------
+What it does and what you get
+-----------------------------
 
 The ``ValidateSnoozTSVFile`` tool is part of the CEAMS Toolbox and is used to validate the content and structure of Snooz .tsv annotation files. 
 It checks the UTF-8 encoding of input files, verifies the column headers, inspects individual rows for correct data types and missing values,
@@ -13,40 +13,18 @@ and validates sleep stage annotations. Logs of all validation results are genera
 
 The tool is designed to process multiple files iteratively and produce a separate log for each file.
 
+The tool gives
 
-Key Features
-------------
+* one validation report per annotation file, ``<filename>_validation_log.txt``, saved in the chosen folder.
 
-- Ensures the file is UTF-8 encoded.
-- Validates presence and order of required TSV columns.
-- Checks for missing values or empty fields.
-- Verifies data types per column (`str`, `int`, `float`).
-- Checks for presence of sleep staging annotations (`group == "stage"`).
-- Detects unrecognized or discouraged sleep stage labels (e.g., `4`).
-- Outputs structured logs for each file in the specified directory.
+Before you start
+----------------
 
+**Annotation files**
 
+Snooz annotation files (.tsv, tab-separated values), one file or a batch. The PSG files are not needed, only the annotation files are checked.
 
-Inputs
-------
-
-**files** : ``List[str]``  
-    A list of the annotation files (.tsv) to validate.
-
-**log_path** : ``str``  
-    Path to the directory where validation log files will be saved.
-
-
-Outputs
--------
-
-**output_logs** : ``<filename>_validation_log.txt``  
-    A text file containing the validation results for each input file.
-    The log includes information about encoding, column headers, data types, missing values, and sleep stage annotations.
-
-
-Expected Column Format
-----------------------
+**Expected Column Format**
 
 Each annotation file is expected to have the following five columns, in order:
 
@@ -59,9 +37,83 @@ Each annotation file is expected to have the following five columns, in order:
 A sixth column, ``time elapsed (HH:MM:SS)``, is accepted after them, also written ``time elapsed(HH:MM:SS)`` in the files of earlier versions of Snooz.
 A UTF-8 file that starts with a byte order mark (BOM) is accepted.
 
+The expected format is described in :ref:`annotation_file_format`, and the names of the sleep stages in :ref:`sleep_staging_format`.
 
-Validation Logic
-----------------
+.. _ValidateSnoozTSVFile_run:
+
+Run it step by step
+-------------------
+
+The example checks two annotation files of the NSRR recordings (see :ref:`first_analysis`). ``learn-nsrr01.tsv`` is the file as it is, and ``learn-nsrr02_edited.tsv`` is a copy of ``learn-nsrr02.tsv`` with two errors made on purpose, the sleep stage of line 3 renamed ``4`` and the duration of line 5 left empty.
+
+**1. "Input/Output Files"**
+
+#. In "Annotation files", click "Add files" and choose the annotation files to validate.
+#. In "Reports folder", click "Choose" and choose the folder of the validation reports.
+#. Click "Run".
+
+.. image:: ./ValidateSnoozTSVFile/vtsv_input_output.png
+   :width: 600
+   :alt: The step Input/Output Files with the annotation files learn-nsrr01.tsv and learn-nsrr02_edited.tsv and the reports folder
+   :align: center
+
+Results
+-------
+
+**The validation reports**
+
+``<filename>_validation_log.txt`` : A text file containing the validation results for each input file, saved in the "Reports folder".
+The log includes information about encoding, column headers, data types, missing values, and sleep stage annotations.
+
+It says "Validation successful. No issues found." or lists the issues found, numbered.
+Each problem gives the line in the file, as a text editor or a spreadsheet numbers it (line 1 is the header), and a description of the problem.
+
+In the example, ``learn-nsrr01_validation_log.txt`` says ``Validation successful. No issues found.``, and ``learn-nsrr02_edited_validation_log.txt`` lists the two errors.
+
+.. code-block:: text
+
+   Validation failed. Issues found:
+   1: Line 5: Empty or missing value in column 'duration_sec'
+   2: Detected stage value = 4. Please consider renaming stages using the preprocessing tool → Edit Annotations.
+
+Troubleshooting
+---------------
+
+**"Detected stage value = 4"**
+
+Sleep stage 4 is not a Snooz stage. Rename it with :ref:`Annotations_Editor`, for example to 3 (N3).
+
+**A report says that the file is not UTF-8, and gives no other issue**
+
+A file that is not UTF-8 gets no other check. Save the file again as UTF-8 (in a text editor such as Notepad++, menu "Encoding"), then validate it again.
+
+**A report lists wrong columns, and no issue of the values or the sleep stages**
+
+A file with wrong columns gets no check of its values and sleep stages. Fix the first row (the column titles, separated by tabs), then validate it again.
+
+**The run stopped**
+
+The window at the end of the run gives the reason and what to do. See :ref:`run_log`.
+
+Settings and algorithm details
+------------------------------
+
+**Settings**
+
+* **"Annotation files"** (files): a list of the annotation files (.tsv) to validate.
+* **"Reports folder"** (log_path): path to the directory where validation log files will be saved.
+
+**Key Features**
+
+- Ensures the file is UTF-8 encoded.
+- Validates presence and order of required TSV columns.
+- Checks for missing values or empty fields.
+- Verifies data types per column (`str`, `int`, `float`).
+- Checks for presence of sleep staging annotations (`group == "stage"`).
+- Detects unrecognized or discouraged sleep stage labels (e.g., `4`).
+- Outputs structured logs for each file in the specified directory.
+
+**Validation Logic**
 
 1. **Encoding Check**: Confirms the file is UTF-8 encoded.
 2. **Header Check**: Verifies that the header matches the expected columns exactly.
@@ -74,18 +126,21 @@ Validation Logic
    - Validates stage labels using the predefined dictionary of acceptable values, which is compatible with PSGReader.
    - Detects use of discouraged stage values like ``4``.
 
+The checks run in this order. A file that is not UTF-8 gets no other check, and a file with wrong columns gets no check of its values and sleep stages.
 
-Errors and Logs
----------------
-
-If issues are detected during validation, they are logged in the corresponding ``_validation_log.txt`` file in the `log_path` directory.
-Each problem gives the line in the file, as a text editor or a spreadsheet numbers it (line 1 is the header), and a description of the problem.
-The expected format is described in :ref:`annotation_file_format`, and the names of the sleep stages in :ref:`sleep_staging_format`.
 The same checks run in Step ``1 - Input Files`` of the tools (see :ref:`annotation_check`).
 
+**The modules**
 
-Version History
------------------
+The process of the tool checks each annotation file and writes its report with :ref:`module_tsvvalidatormaster`.
+
+References
+----------
+
+The tool has no reference.
+
+Version history
+---------------
 
 * v0.0.0 : Distributed with CEAMS package version 7.2.0 — Snooz beta 2.0.1
     - Initial release of the tool.
