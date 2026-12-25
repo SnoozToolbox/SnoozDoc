@@ -4,18 +4,25 @@
 Extract Snooz Annotations 
 ==========================
 
+What it does and what you get
+-----------------------------
+
 To extract (selected) annotations from EDF(.tsv), Stellate(.sts) or (for CEAMS users) Natus(.ent) and write them in a Snooz .tsv file.
 
 .. warning::
 
     If you extract annotations from a .tsv file, make sure to add a suffix to the output file to avoid overwriting the original .tsv file that includes all the annotations.
 
-Steps
------------------
+The tool gives
 
-**1 - Input Files**
+* for each PSG file, an output .tsv file in the Snooz format, in the folder of the PSG file, with the annotations and the sleep stages checked in the steps.
 
-PSG files including header and events are needed. Start by opening your PSG files (.edf, .sts or .eeg). 
+Before you start
+----------------
+
+**PSG files**
+
+PSG files including header and events are needed.
 
 - **European Data Format (EDF)** : 
   
@@ -31,18 +38,108 @@ PSG files including header and events are needed. Start by opening your PSG file
 
 For more details on accepted formats, see :ref:`accepted_format`.
 
-**2 - Select Annotations**
+.. _Extract_Annotations_run:
 
-Select the annotations to save in the ouput .tsv file for each PSG recordings. 
+Run it step by step
+-------------------
+
+The example extracts the respiratory events and the sleep stages of the two NSRR recordings ``learn-nsrr01.edf`` and ``learn-nsrr02.edf``, saved with their Snooz .tsv annotation files in ``E:/NSRR`` (see :ref:`first_analysis`).
+
+**1. "Input Files"**
+
+Start by opening your PSG files (.edf, .sts or .eeg). Click "Add files" or "Add folders". Each file gets the mark of the check of its annotation file, and "Annotation check" under the list sums it up (see :ref:`annotation_check`). "Events details" lists the annotations of each file.
+
+**2. "Select Annotations"**
+
+Select the annotations to save in the ouput .tsv file for each PSG recordings. Check a group to check all its names, or check the names one by one. In the example, check ``Hypopnea`` and ``Obstructive Apnea`` for both files.
 
 .. note::
 
     You can select multiple files from the PSG Files list to display the annotations for more than one file at a time. With no file selected, the annotations of all the files are shown.
 
-**3 - Output Files**
+.. image:: ./Extract_Annotations/ea_annotations.png
+   :width: 600
+   :alt: The step Select Annotations with the groups Hypopnea and Obstructive Apnea checked for the two recordings
+   :align: center
+
+**3. "Select Stages"**
+
+Check the sleep stages to save in the output file, for each PSG file. The list shows the stage labels renamed for Snooz (stage group). The page works like "Select Annotations". In the example, check the stages ``0``, ``1``, ``2``, ``3`` and ``5`` of both files ("Select All" with no file selected).
+
+**4. "Output Files"**
 
 The extracted annotations are written in the same directory as the input file.  
-The output file is named as the input file with the suffix defined by the user.
+The output file is named as the input file with the suffix defined by the user. Write the suffix in "Suffix", here ``_resp``, and leave "Add the time elapsed (HH:MM:SS) since the start of the recording" unchecked. Click "Run".
+
+.. warning::
+
+    "Suffix" shows ``.tsv`` when the tool opens, which means no suffix. Write a suffix before "Run", otherwise the annotation file of each EDF recording is replaced by the extracted annotations.
+
+.. image:: ./Extract_Annotations/ea_output.png
+   :width: 600
+   :alt: The step Output Files with the suffix _resp and the time elapsed unchecked
+   :align: center
+
+Results
+-------
+
+**The output files**
+
+The output file of each PSG file is written in its folder, named after it with the suffix and the extension .tsv. It has the columns of the Snooz annotation file.
+
+* group is the category of the annotation, for example artifact. Annotations with different names can be in the same group.
+* name is the text label of the annotation, for example art_snooz.
+* start_sec is the onset of the annotation in seconds, for example 300.
+* duration_sec is the duration of the annotation in seconds, for example 30.
+* channels is the list of channels of the annotation, for example ['LOC', 'ROC'].
+* time elapsed (HH:MM:SS) is optional. It is the time elapsed since the start of the PSG recording.
+
+The name ends with ``@@`` and the channel of the annotation, for EDFbrowser (see :ref:`EDFbrowser_compatibility`).
+
+In the example, ``E:/NSRR/learn-nsrr01_resp.tsv`` has 1364 sleep stages, 361 ``Hypopnea`` and 37 ``Obstructive Apnea``, and ``learn-nsrr02_resp.tsv`` has 1195 sleep stages, 101 ``Hypopnea`` and 5 ``Obstructive Apnea``. The annotation files ``learn-nsrr01.tsv`` and ``learn-nsrr02.tsv`` are not changed.
+
+.. code-block:: text
+
+   group     name                start_sec  duration_sec  channels
+   stage     0                   0.0        30.0          ['']
+   Hypopnea  Hypopnea@@THOR RES  1572.7     21.5          ['THOR RES']
+
+Troubleshooting
+---------------
+
+**The annotation file of a recording has lost annotations**
+
+The output file was written without a suffix and replaced the annotation file (see the warning of "Output Files"). Get the annotation file back from a copy, and write a suffix.
+
+**A file has a warning or an error mark in "Input Files"**
+
+Its annotation file has a problem. Click "Annotation validation report" for the details (see :ref:`annotation_check`).
+
+**The output file has no sleep stages**
+
+Check the stages in "Select Stages". The stage labels checked in "Select Annotations" keep their original labels, which may not be read as sleep stages (see "The sleep stages" in "Settings and algorithm details").
+
+**The run stopped**
+
+The window at the end of the run gives the reason and what to do. See :ref:`run_log`.
+
+Settings and algorithm details
+------------------------------
+
+**Select Annotations and Select Stages**
+
+* The annotations and the stages are checked file by file. With no file selected, "Select All" and the search act on all the files.
+* "Reset all files" unchecks the annotations (or the stages) of all the files.
+* "Reset the signal of excluded events" and "Analyze events only on their annotated channel" are greyed in this tool.
+
+**The sleep stages**
+
+To use the output file in Snooz, extract the sleep stages in "Select Stages". There, the valid stage labels are renamed for Snooz and are in the stage group. The original stage labels in the annotations are not read as sleep stages.
+
+**Output Files**
+
+* **"Suffix"**: added to the PSG file name to make the name of the output file. ``.tsv`` is added when it is missing.
+* **"Add the time elapsed (HH:MM:SS) since the start of the recording"**: adds the column of the time elapsed (unchecked by default).
 
 .. warning::
 
@@ -50,9 +147,17 @@ The output file is named as the input file with the suffix defined by the user.
     Snooz does not support the time elapsed as part of its annotation file.  
     If you want to use the generated file as annotation file in Snooz, make sure to uncheck the option to add the "Time Elapsed".
 
+**The modules**
 
-Version History
------------------
+The process of the tool reads the recordings with :ref:`module_psgreader`. :ref:`module_dictionary` gives the annotations and the stages checked for each file to :ref:`module_filterevents`, :ref:`module_eventcombine` puts them together, :ref:`module_stringmanip` makes the name of the output file, and :ref:`module_tsvwriter` writes it.
+
+References
+----------
+
+The tool has no reference.
+
+Version history
+---------------
 
 * v2.1.0 : Distributed with CEAMS package version 7.2.0 — Snooz beta 2.0.1
     - Initial release of the tool.
