@@ -1,20 +1,25 @@
-﻿.. _Artifact_Detection:
+.. _Artifact_Detection:
 
 =====================
 Detect EEG Artifacts
 =====================
 
+What it does and what you get
+-----------------------------
+
 Use **Detect EEG Artifacts** to mark segments containing artifacts on individual
 EEG channels. Snooz saves these annotations without changing the original EEG
 samples.
 
-- **Detect artifacts and automatically exclude EEG channels** : 
-    You can detect artifacts and mark entire channels for exclusion in a single run. In **Output Files**, select **Export cohort report**, choose a TSV file and enable **Automatically exclude highly corrupted channels**. The report includes statistics for excluded channels, so you can review each decision without running the detectors again.
+- **Detect artifacts and automatically exclude EEG channels**
 
-- **Detect artifacts only**: 
-    To mark individual artifacts without excluding entire channels, leave **Automatically exclude highly corrupted channels** unchecked. You can still export the cohort report to review signal quality.
+  You can detect artifacts and mark entire channels for exclusion in a single run. In "Output Files", select "Export cohort report", choose a TSV file and enable "Automatically exclude highly corrupted channels". The report includes statistics for excluded channels, so you can review each decision without running the detectors again.
 
-See `Automatic channel exclusion`_, `Outputs`_ and `Running detection again`_.
+- **Detect artifacts only**
+
+  To mark individual artifacts without excluding entire channels, leave "Automatically exclude highly corrupted channels" unchecked. You can still export the cohort report to review signal quality.
+
+See `Automatic channel exclusion`_, `Results`_ and `Running detection again`_.
 
 **Types of artifacts**
 
@@ -25,30 +30,15 @@ See `Automatic channel exclusion`_, `Outputs`_ and `Running detection again`_.
 * **Baseline Variation (Breathing)** : Segments with high power in the low frequency band (<0.4 Hz).
 * **Muscle artifact [1]** : Segments with burst of activity in the frequency band 20.25-32 Hz, detected using EEG spectral analysis with optional EMG signal enhancement for improved accuracy.
 
-.. note::
+The tool gives
 
-    We recommend running artifact detection separately for **NREM sleep**,
-    **REM sleep** and **wakefulness**. Grouping stages with similar EEG power
-    distributions helps the detectors estimate thresholds more accurately.
+* the artifact events, added to the annotation file of each PSG file, one event per artifact and channel;
+* optionally, a cohort report (one row per recording and selected EEG channel) and one artifact characteristics file per recording, each with its ``_info.tsv`` file that defines its columns.
 
-    Some detectors fit a three-component Gaussian mixture model (GMM) to
-    the distribution of log-transformed EEG power. They use the mean and
-    standard deviation of the main component to set the detection threshold.
+Before you start
+----------------
 
-    Choose one of the two threshold sets in `4 - Stage Selection`_, then
-    adjust individual detector thresholds as needed.
-
-.. warning::
-    Make sure to use different annotation groups or names to avoid confusion when running artifact detection twice.
-    The default labels reflect the selected sleep stages and the chosen set of default values.
-
-Steps
------------------
-
-1 - Input Files
-~~~~~~~~~~~~~~~
-
-Start by opening your PSG files (.edf, .sts or .eeg). 
+**PSG files**
 
 - **European Data Format (EDF)** : 
   
@@ -64,92 +54,100 @@ Start by opening your PSG files (.edf, .sts or .eeg).
 
 For more details on accepted formats, see :ref:`accepted_format`.
 
+.. warning::
+
+    Make sure your annotation files are valid before running the tool.
+    Review the "Annotation validation report" in "Input Files" to identify
+    any issues. See :ref:`annotation_check` for details.
+
+**Channels**
+
+The EEG channels to analyze, and an EMG channel when there is one (the muscle detector uses it, see `Muscle Artifact Detector`_).
+
+**Sleep stages**
+
+The detection runs in the sleep stages selected in "Stage Selection". For recordings without sleep staging, select "Unscored".
+
+.. note::
+
+    We recommend running artifact detection separately for **NREM sleep**,
+    **REM sleep** and **wakefulness**. Grouping stages with similar EEG power
+    distributions helps the detectors estimate thresholds more accurately.
+
+    Some detectors fit a three-component Gaussian mixture model (GMM) to
+    the distribution of log-transformed EEG power. They use the mean and
+    standard deviation of the main component to set the detection threshold.
+
+    Choose one of the two threshold sets in "Stage Selection", then
+    adjust individual detector thresholds as needed.
+
+.. warning::
+    Make sure to use different annotation groups or names to avoid confusion when running artifact detection twice.
+    The default labels reflect the selected sleep stages and the chosen set of default values.
+
+.. _Artifact_Detection_run:
+
+Run it step by step
+-------------------
+
+The example detects the artifacts of the channels ``EEG`` and ``EEG(sec)`` of the two NSRR recordings ``learn-nsrr01.edf`` and ``learn-nsrr02.edf``, saved with their Snooz .tsv annotation files in ``E:/NSRR`` (see :ref:`first_analysis`), in the NREM stages, with the defaults of the tool.
+
+**1. "Input Files"**
+
+Start by opening your PSG files (.edf, .sts or .eeg). Click "Add files" or "Add folders". Each file gets the mark of the check of its annotation file, and "Annotation check" under the list sums it up (see :ref:`annotation_check`).
+
 Select the channels to analyze and assign the **EEG** and **EMG** aliases
 for each recording. Enter ``NA`` for EMG if no EMG channel is available.
 The muscle detector can still use its EEG-only criterion. 
 
-.. warning::
+To fill an alias, select a file in "PSG files", tick its channels in "Channels", highlight the channel labels and click the button ">" of the alias. The channels of an alias are separated by ``;``. In the example, tick ``EEG``, ``EEG(sec)`` and ``EMG`` for each file, then the "EEG" alias is ``EEG;EEG(sec)`` and the "EMG" alias is ``EMG``.
 
-    Make sure your annotation files are valid before running the tool.
-    Review the **Annotation validation report** in **Input Files** to identify
-    any issues. See :ref:`annotation_check` for details.
+.. image:: ./Artifact_Detection/da_input_files.png
+   :width: 600
+   :alt: The step Input Files with the two NSRR recordings, the channels EEG, EEG(sec) and EMG ticked, and the EEG and EMG aliases filled
+   :align: center
 
-2 - Filter EEG signals
-~~~~~~~~~~~~~~~~~~~~~~
+**2. "Filter EEG signals"**
 
 The user must define the bandwidth of the bandpass filter and can optionally add a power-line notch filter.
 
 Filters are applied to the EEG signals prior to running the detectors to focus on the relevant frequency bands for artifact detection. 
 The original signals stored in the PSG files remain unchanged; only the filtered signals are used internally by the detectors.
 
-The filter is a Butterworth design implemented in second-order-section (SOS) form and applied using bidirectional zero-phase filtering. 
-This approach preserves the requested magnitude response while eliminating phase distortion.
+The defaults ("Low cutoff" 0 Hz, "High cutoff" 100 Hz, no notch filter) work for a first run. The high cutoff must be below half the sampling rate of the channels. At "Run", a higher value is lowered by the tool, with a message (see `Troubleshooting`_). In the example, the channels are sampled at 125 Hz and the high cutoff becomes 61 Hz.
 
-**Bandpass filter parameters:**
-
-- Type : IIR bandpass
-- Family : Butterworth
-- Order : 6 (internally halved before the forward/backward pass)
-- Form : second-order sections (SOS)
-- Application : bidirectional zero-phase filtering (filtfilt)
-
-**Notch filter parameters:**
-
-- Type : IIR stopband
-- Family : Butterworth
-- Order : 20 (internally halved before the forward/backward pass)
-- Form : second-order sections (SOS)
-- Application : bidirectional zero-phase filtering (filtfilt)
-
-
-3 - Non valid events
-~~~~~~~~~~~~~~~~~~~~
+**3. "Non valid events"**
 
 Select existing annotations to exclude bad epochs or previously identified bad
 channels from the analysis. Bad epochs exclude time intervals across channels,
 whereas bad channels exclude the affected channels from analysis. Bad channels
-and bad epochs created by the **Inspect EEG Channels** app have the annotation
+and bad epochs created by the "Inspect EEG Channels" app (see :ref:`EEGInspector`) have the annotation
 group ``art_inspector`` and the names ``art_channel`` and ``art_epoch``,
 respectively.
 
 Channels previously excluded by this tool have annotations with
 ``group = art_snooz_channel`` and ``name = art_snooz_channel``. Select these
 annotations to skip the excluded channels; leave them unselected to reassess
-the channels. If automatic channel exclusion is enabled and a reassessed
-channel is below the threshold, its ``art_snooz_channel`` annotation is
-removed. To remove annotations manually, use :doc:`Edit Snooz Annotations
-<Annotations_Editor>`.
+the channels. See `Running detection again`_.
 
-Excluded epochs and channels do not contribute to the analyzed duration or the
-artifact percentage. See `Running detection again`_.
+In the example, nothing is selected.
 
-4 - Stage Selection
-~~~~~~~~~~~~~~~~~~~
+**4. "Stage Selection"**
 
 Select the stages in which to **detect** artifacts. For recordings without
-sleep staging, select **Unscored**. Choose **Set 1** for NREM sleep, Awake
-or Unscored, or the more sensitive **Set 2** for REM sleep. Choosing a set
+sleep staging, select "Unscored". Choose "Set 1, for NREM sleep" for NREM sleep, Awake
+or Unscored, or the more sensitive "Set 2, for REM sleep" for REM sleep. Choosing a set
 resets the thresholds for all detectors. Choose the set before making
-individual adjustments in the next step.
+individual adjustments in the next step. The page shows the thresholds of the two sets (see `Default thresholds`_).
 
-.. csv-table:: Default thresholds by detector
-   :header: "Detector", "Set 1", "Set 2"
-   :widths: 32 34 34
-   :class: left-align-caption wrap-table
+In the example, keep the defaults, ``N1``, ``N2`` and ``N3`` with "Set 1, for NREM sleep".
 
-   Flatline, 0.25 µV², 0.25 µV²
-   High frequency burst, A: 4 SD; B: 8 MED; C: 0.1, A: 3 SD; B: 6 MED; C: 0.1
-   Persistent noise, A: 4 SD; B: 0.1, A: 2 SD; B: 0.1
-   Power line contamination, A: 0 SD; B: 0.1, A: 0 SD; B: 0.1
-   Baseline variation, 4 SD, 2.5 SD
-   Muscle artifact, A: 8 MED; B: 5 MED; C: 5 MED, A: 4 MED; B: 3 MED; C: 3 MED
+.. image:: ./Artifact_Detection/da_stage_selection.png
+   :width: 600
+   :alt: The step Stage Selection with N1, N2 and N3 checked and Set 1 for NREM sleep
+   :align: center
 
-**SD** values are multiples of the standard deviation added to the mean
-of the main Gaussian component of log power. **MED** values are multiples
-of the local baseline median power. The other unitless values are power ratios.
-
-5 - Detectors Settings
-~~~~~~~~~~~~~~~~~~~~~~
+**5. "Detectors Settings"**
 
 Select the detectors to run. Use a common annotation group and name if
 you want to identify contaminated time regardless of the detector, or
@@ -159,62 +157,34 @@ threshold set and stages, not any manual adjustments. Change it if you want
 to keep results from different runs. Choose the local power line frequency
 (50 or 60 Hz) for the power line detector.
 
-Open a detector's page to adjust its thresholds. To detect fewer artifacts,
+Open a detector's page to adjust its thresholds. The pages "Flatline", "High Frequency Burst", "Persistent Noise", "Power Line Contamination", "Baseline Variation" and "Muscular Artifact" are under "Detectors Settings" in the steps column. To detect fewer artifacts,
 lower the flatline threshold or raise the other detectors' thresholds.
-See `Detector Details`_ for the individual criteria.
+See `Flatline Detector`_ and the next sections for the individual criteria.
 
-6 - Output Files
-~~~~~~~~~~~~~~~~
+In the example, keep the six detectors, the common group and name ``art_snooz_set1_NREM`` and 60 Hz.
 
-Choose **Export cohort report**, **Export artifact characteristics**, both
+.. image:: ./Artifact_Detection/da_detectors.png
+   :width: 600
+   :alt: The step Detectors Settings with the common group and name art_snooz_set1_NREM and the six detectors checked
+   :align: center
+
+**6. "Output Files"**
+
+Choose "Export cohort report", "Export artifact characteristics", both
 or neither. Snooz saves event annotations even when both reports are off.
-To enable `Automatic channel exclusion`_, select **Export cohort report**
+To enable `Automatic channel exclusion`_, select "Export cohort report"
 and choose a TSV file.
 
-Under **Hours and Cycles**, set the number of hours and sleep cycles to
-include as separate columns in the cohort report. Review the **Sleep Cycles**
-settings if you use cycle-based results. Time beyond the reporting limits
-still contributes to the totals. See `Outputs`_ for file locations.
+The number of hours and sleep cycles reported as separate columns in the cohort report are set in "Hours and Cycles", and the sleep cycles in "Sleep Cycles" (see `Settings and algorithm details`_).
 
-Automatic channel exclusion
----------------------------
+In the example, check "Export cohort report" and choose ``E:/NSRR/artifact_cohort.tsv``, check "Export artifact characteristics" and "Automatically exclude highly corrupted channels" with its defaults. Click "Run".
 
-In **Output Files**, select **Automatically exclude highly corrupted channels**.
-This option applies to the entire channel, even when only one stage in one
-cycle triggers the decision.
+.. image:: ./Artifact_Detection/da_output_files.png
+   :width: 600
+   :alt: The step Output Files with the cohort report E:/NSRR/artifact_cohort.tsv, the artifact characteristics and the automatic channel exclusion checked
+   :align: center
 
-1. Set **Artifact threshold** (default: 10%).
-2. Choose **Sleep stages** for the decision (default: N2 and N2N3). These do not
-   extend the detection periods chosen in **Stage Selection**. Select N2 and
-   N3 separately to test each stage, or **N2N3** to test their combined time.
-   **NREM** combines N1, N2 and N3.
-3. Enter **Sleep cycles** as comma-separated numbers (default: ``1, 2``),
-   up to the limit in **Hours and Cycles**. Leave this field blank to test
-   only the total for each selected stage.
-
-For each channel, stage and period, Snooz calculates:
-
-**Artifact percentage = 100 × time covered by artifacts / analyzed time**
-
-Only time within the detection periods and available signal counts, after
-removing the intervals selected in **Non valid events**. Overlapping artifacts
-count once. A period with no analyzed time has no percentage, not 0%.
-
-Snooz always tests the stage total across the analyzed recording. It also
-tests each selected cycle separately. If **any** of these percentages
-**reaches or exceeds** the threshold, Snooz marks the channel for exclusion.
-
-.. csv-table:: Example: 10% threshold, N2, cycles 1 and 2
-   :header: "Channel", "All N2", "N2 in cycle 1", "N2 in cycle 2", "Excluded"
-
-   C3, 2%, 3%, 1%, No
-   C4, 5%, 12%, 3%, Yes
-   T6, 23%, 35%, 15%, Yes
-
-C4 exceeds the threshold in cycle 1 even though its overall N2 percentage
-is only 5%. With the cycle field blank, only T6 would be excluded.
-
-Outputs
+Results
 -------
 
 For retained channels, Snooz saves individual artifact detections. For
@@ -222,11 +192,13 @@ automatically excluded channels, it saves a channel exclusion annotation
 instead and omits individual detections from the artifact characteristics
 report. The cohort report includes statistics calculated before this filtering.
 
+In the example, the run added 52 artifact events to ``learn-nsrr01.tsv`` (30 on ``EEG``, 22 on ``EEG(sec)``) and 51 to ``learn-nsrr02.tsv`` (31 on ``EEG``, 20 on ``EEG(sec)``), with the group and name ``art_snooz_set1_NREM``. The cohort report has 4 rows, with an artifact percentage of 0.9 to 1.6 % of the analyzed time, and no channel excluded.
+
 Event annotations
 ~~~~~~~~~~~~~~~~~
 
 Snooz writes detected events to the recording's annotation file. Use the group
-and name configured in **5 - Detectors Settings** to identify the artifact
+and name configured in "Detectors Settings" to identify the artifact
 annotations in the file.
 
 For a newly excluded channel, Snooz writes one annotation from the start
@@ -247,12 +219,25 @@ by stage, sleep cycle and hour. Hour 1 starts at the first scored stage
 in cycle 1, or the first scored stage if cycle 1 has none.
 
 Snooz calculates these statistics **before** removing individual detections
-from newly excluded channels. You can therefore check why T6 was excluded.
+from newly excluded channels. You can therefore check why a channel was excluded.
 New results are appended, even when you repeat a recording. Choose a new
 file if the columns change, for example after changing the reporting limits.
 
 See the :ref:`EEG artifact cohort report dictionary <artifact_cohort_info>`
-for column definitions.
+for column definitions. For example
+
+* filename is the recording filename without path and extension.
+* chan_label is the label of the channel.
+* total_artifact_percent is the percentage of analyzed time covered by detected artifacts, over the entire analyzed recording and all selected stages; empty when analyzed time is zero.
+* channel_excluded is True if any selected stage reaches the threshold overall or in any selected cycle, False otherwise. Blank when disabled or no selected period is analyzable.
+
+.. code-block:: text
+
+   filename      chan_label  total_analyzed_sec  total_artifact_sec  total_artifact_percent  channel_excluded
+   learn-nsrr01  EEG(sec)    19470.0             169.49              0.87                    False
+   learn-nsrr01  EEG         19470.0             170.24              0.87                    False
+   learn-nsrr02  EEG(sec)    17850.0             172.0               0.96                    False
+   learn-nsrr02  EEG         17850.0             288.0               1.61                    False
 
 .. toctree::
    :hidden:
@@ -264,12 +249,12 @@ Artifact characteristics report
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Each ``<recording>_artifacts.tsv`` contains **one row per retained artifact
-segment on one channel**. It includes:
+segment on one channel**. It includes
 
-* **Identification:** group, name, and channel.
-* **Timing and context:** start time, duration, and sleep stage and cycle at
+* **Identification** group, name, and channel.
+* **Timing and context** start time, duration, and sleep stage and cycle at
   onset.
-* **Amplitude measurements:** peak-to-peak amplitude, root mean square (RMS)
+* **Amplitude measurements** peak-to-peak amplitude, root mean square (RMS)
   amplitude, and RMS amplitude multiplied by duration.
 
 Amplitudes are measured on the filtered EEG before artifact masking.
@@ -283,63 +268,87 @@ Running the tool again replaces the detailed file at the same location.
 If no individual artifacts remain, the file contains only the header.
 Each report has a companion ``_info.tsv`` file defining its columns.
 
-Running detection again
------------------------
+In the example, ``E:/NSRR/artifacts_characteristics/learn-nsrr01_artifacts.tsv`` has 52 rows and ``learn-nsrr02_artifacts.tsv`` 51 rows.
 
-In the cohort report, ``channel_previously_excluded`` tells you whether
-the channel already had an ``art_snooz_channel`` marker before the run.
-``channel_excluded`` reports only the current automatic decision. It is blank
-when automatic exclusion is off or no selected period can be evaluated.
+.. code-block:: text
 
-**Objective: Analyze channels with no previous exclusion.**
+   filename      group                name                 channel  start_sec  duration_sec  stage  cycle  amp_pkpk_uV  amp_rms_uV  rms_dur_uVsec
+   learn-nsrr01  art_snooz_set1_NREM  art_snooz_set1_NREM  EEG      2316.0     9.0           1             62.81        8.71        78.38
 
-  * **Action:** Run detection with automatic channel exclusion enabled and no
-    invalid events selected.
-  * **Expected result:** ``channel_previously_excluded`` is ``False``. If the
-    artifact percentage is below the configured threshold in the selected
-    stages and periods, the channel is retained and ``channel_excluded`` is
-    ``False``. If the percentage reaches or exceeds the threshold in any
-    selected stage or period, ``channel_excluded`` is ``True`` and Snooz
-    creates an ``art_snooz_channel`` annotation. If no selected period can be
-    evaluated, ``channel_excluded`` is blank and no exclusion is added.
+Troubleshooting
+---------------
 
-**Objective: Keep previously excluded channels excluded.**
+**A message says that the high frequency cutoff is higher than the Nyquist frequency**
 
-  * **Action:** Select ``art_snooz_channel`` in **Non valid events**.
-  * **Expected result:** Channels with this full-channel annotation remain
-    excluded from analysis. Since no selected period can be evaluated, 
-    ``channel_excluded`` is blank and Snooz keeps the existing annotation.
+The "High cutoff" of "Filter EEG signals" is above half the sampling rate of a selected channel (100 Hz by default, for channels at 125 Hz in the example). The tool has lowered the value. Click "Run" again.
 
-**Objective: Reassess previously excluded channels.**
+**A message says that the alias 'EEG' (or 'EMG') from the Input File Step is empty**
 
-  * **Action:** Leave ``art_snooz_channel`` unselected in **Non valid events**
-    so channels marked with it are included in the new analysis.
-  * **Expected result:** ``channel_previously_excluded`` is ``True``, while
-    ``channel_excluded`` reflects the new measurements. If the artifact
-    percentage reaches or exceeds the threshold in any selected stage or
-    period, Snooz keeps the existing annotation. If it is below the threshold
-    in all selected stages and periods, Snooz removes the annotation and saves
-    individual detections. If no decision is possible, ``channel_excluded`` is
-    blank and Snooz keeps the existing annotation.
+Fill the alias in "Input Files". Write ``NA`` in the EMG alias when there is no EMG channel.
 
+**Artifact events of an earlier run are gone**
 
-If automatic channel exclusion is disabled, Snooz keeps previous
-``art_snooz_channel`` annotations.
+New artifact annotations replace existing annotations with the same group and name in each processed recording, on all channels, including those not selected. Use a different group or name to keep separate results (see the warning of `Running detection again`_).
 
-The decision uses only the analyzed stages and periods, which may differ from
-the earlier run.
+**A channel has a single long art_snooz_channel event**
 
-.. warning::
+The channel was excluded by the automatic channel exclusion. See its row in the cohort report and `Running detection again`_ to reassess it.
 
-   Writing new artifact annotations can replace existing events with the
-   same group and name across channels, including channels not selected
-   for this run. Use a different group or name to keep separate results.
+**Too many or too few artifacts**
 
+Choose the set of thresholds for the stages analyzed ("Stage Selection"), then adjust the thresholds of each detector. The notes of each detector in `Settings and algorithm details`_ say which threshold to change first.
 
-Detector Details
------------------
+**The run stopped**
 
-The defaults below refer to **Set 1**. See `4 - Stage Selection`_ for both sets.
+The window at the end of the run gives the reason and what to do. See :ref:`run_log`.
+
+Settings and algorithm details
+------------------------------
+
+Filter EEG signals
+~~~~~~~~~~~~~~~~~~
+
+The filter is a Butterworth design implemented in second-order-section (SOS) form and applied using bidirectional zero-phase filtering. 
+This approach preserves the requested magnitude response while eliminating phase distortion.
+
+**Bandpass filter parameters**
+
+- Type : IIR bandpass (a lowpass filter when "Low cutoff" is 0 Hz, the default)
+- Family : Butterworth
+- Order : 3 (internally halved and rounded down before the forward/backward pass)
+- Form : second-order sections (SOS)
+- Application : bidirectional zero-phase filtering (filtfilt)
+
+**Notch filter parameters**
+
+- Type : IIR stopband (59 to 61 Hz, or 49 to 51 Hz)
+- Family : Butterworth
+- Order : 20 (internally halved before the forward/backward pass)
+- Form : second-order sections (SOS)
+- Application : bidirectional zero-phase filtering (filtfilt)
+
+With a notch filter, the power line contamination detector is turned off. A "Low cutoff" other than 0.3 Hz changes the power below 0.4 Hz, used by the baseline variation detector, and the tool says so.
+
+Default thresholds
+~~~~~~~~~~~~~~~~~~
+
+The defaults below refer to **Set 1**. "Stage Selection" gives both sets.
+
+.. csv-table:: Default thresholds by detector
+   :header: "Detector", "Set 1", "Set 2"
+   :widths: 32 34 34
+   :class: left-align-caption wrap-table
+
+   Flatline, 0.25 µV², 0.25 µV²
+   High frequency burst, A: 4 SD; B: 8 MED; C: 0.1, A: 3 SD; B: 6 MED; C: 0.1
+   Persistent noise, A: 4 SD; B: 0.1, A: 2 SD; B: 0.1
+   Power line contamination, A: 0 SD; B: 0.1, A: 0 SD; B: 0.1
+   Baseline variation, 4 SD, 2.5 SD
+   Muscle artifact, A: 8 MED; B: 5 MED; C: 5 MED, A: 4 MED; B: 3 MED; C: 3 MED
+
+**SD** values are multiples of the standard deviation added to the mean
+of the main Gaussian component of log power. **MED** values are multiples
+of the local baseline median power. The other unitless values are power ratios.
 
 Flatline Detector
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -362,8 +371,8 @@ The detector uses spectral power estimates computed with Welch's method to ident
 
 **User-defined Parameters**
 
-- **Annotation group**: Output annotation group
-- **Event name**: Output annotation name
+- **Group**: Output annotation group
+- **Name**: Output annotation name
 - **Power threshold**: Flatline detection threshold (µV²; default = 0.25)
 
 
@@ -394,8 +403,8 @@ The detector uses spectral power estimates computed with Welch's method to ident
 
 **User-defined Parameters**
 
-- **Annotation group**: Output annotation group
-- **Event name**: Output annotation name
+- **Group**: Output annotation group
+- **Name**: Output annotation name
 - **Threshold Criteria**:
   
   - (A) Fixed threshold: mean + X · SD (optimal range: 3-5, default = 4), computed from all selected derivations
@@ -431,8 +440,8 @@ The detector uses spectral power estimates computed with Welch's method to ident
 
 **User-defined Parameters**
 
-- **Annotation group**: Output annotation group
-- **Event name**: Output annotation name
+- **Group**: Output annotation group
+- **Name**: Output annotation name
 - **Threshold Criteria**:
   
   - (A) Fixed threshold: mean + X · SD (optimal range: 3-5, default = 4), computed from all selected derivations
@@ -463,13 +472,13 @@ The detector uses spectral power estimates computed with Welch's method to ident
 
 **Fixed Parameters**
 
-- **Frequency band**: 50 or 60 Hz (power line frequency, selectable in Detectors Settings)
+- **Frequency band**: 50 or 60 Hz (power line frequency, selectable in "Detectors Settings")
 - **Window length / step**: 6 s / 3 s
 
 **User-defined Parameters**
 
-- **Annotation group**: Output annotation group
-- **Event name**: Output annotation name
+- **Group**: Output annotation group
+- **Name**: Output annotation name
 - **Threshold Criteria**:
   
   - (A) Fixed threshold: mean + X · SD (optimal range: 0-2, default: 0, where 0 is the mean), computed from all selected derivations
@@ -504,14 +513,14 @@ The detector uses spectral power estimates computed with Welch's method to ident
 
 **User-defined Parameters**
 
-- **Annotation group**: Output annotation group
-- **Event name**: Output annotation name
+- **Group**: Output annotation group
+- **Name**: Output annotation name
 - **Threshold Criteria**:
   
     - Fixed threshold: mean + X · SD (optimal range: 3.5-5, default: 4), computed from all selected derivations
 
 .. warning::
-    The bandpass filter in **Filter EEG signals** may affect power estimates below 0.4 Hz. Verify that your settings preserve the low-frequency components relevant to baseline variation detection.
+    The bandpass filter in "Filter EEG signals" may affect power estimates below 0.4 Hz. Verify that your settings preserve the low-frequency components relevant to baseline variation detection.
 
 .. note::
     To reduce false positives, particularly during sleep stages with large delta waves, increase the threshold value to require higher deviations from the baseline mean. A value of 5 helps reduce false positives in recordings with prominent low-frequency activity.
@@ -547,26 +556,136 @@ The detector uses spectral power estimates computed with Welch's method to ident
 
 **User-defined Parameters**
 
-- **Annotation group**: Output annotation group
-- **Event name - EEG**: Event name for artifacts detected exclusively from the EEG signal (high-threshold criterion)
-- **Event name - EMG use**: Event name for artifacts detected using both EEG and EMG signals (combined criteria)
+- **Group**: Output annotation group
+- **Name, EEG only**: Event name for artifacts detected exclusively from the EEG signal (high-threshold criterion)
+- **Name, with the EMG**: Event name for artifacts detected using both EEG and EMG signals (combined criteria)
 - **Threshold Criteria**:
   
-  - (A) High applied on EEG: X · baseline median (optimal range: 5-9, default: 8)
-  - (B) Applied on EMG: X · baseline median (optimal range: 4-6, default: 5)
-  - (C) Low applied on EEG: X · baseline median (optimal range: 4-6, default: 5)
+  - (A) High threshold on the EEG: X · baseline median (optimal range: 5-9, default: 8)
+  - (B) Threshold on the EMG: X · baseline median (optimal range: 4-6, default: 5)
+  - (C) Low threshold on the EEG: X · baseline median (optimal range: 4-6, default: 5)
 
 .. note::
-    To enhance detection quality and reduce false positives, it is recommended to adjust the threshold values based on the characteristics of your data. Start by increasing the "(A) High applied on EEG" threshold if spindles and alpha waves are being incorrectly flagged as artifacts. Similarly, adjust the "(B) Applied on EMG" and "(C) Low applied on EEG" thresholds if the signal quality varies significantly across your dataset.
+    To enhance detection quality and reduce false positives, it is recommended to adjust the threshold values based on the characteristics of your data. Start by increasing the "(A) High threshold on the EEG" threshold if spindles and alpha waves are being incorrectly flagged as artifacts. Similarly, adjust the "(B) Threshold on the EMG" and "(C) Low threshold on the EEG" thresholds if the signal quality varies significantly across your dataset.
 
+
+Automatic channel exclusion
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In "Output Files", select "Automatically exclude highly corrupted channels".
+This option applies to the entire channel, even when only one stage in one
+cycle triggers the decision.
+
+1. Set "Artifact threshold" (default 10%).
+2. Choose "Sleep stages" for the decision (default N2 and N2N3). These do not
+   extend the detection periods chosen in "Stage Selection". Select N2 and
+   N3 separately to test each stage, or "N2N3" to test their combined time.
+   "NREM" combines N1, N2 and N3.
+3. Enter "Sleep cycles" as comma-separated numbers (default ``1, 2``),
+   up to the limit in "Hours and Cycles". Leave this field blank to test
+   only the total for each selected stage.
+
+For each channel, stage and period, Snooz calculates
+
+**Artifact percentage = 100 × time covered by artifacts / analyzed time**
+
+Only time within the detection periods and available signal counts, after
+removing the intervals selected in "Non valid events". Overlapping artifacts
+count once. A period with no analyzed time has no percentage, not 0%.
+
+Snooz always tests the stage total across the analyzed recording. It also
+tests each selected cycle separately. If **any** of these percentages
+**reaches or exceeds** the threshold, Snooz marks the channel for exclusion.
+
+.. csv-table:: Example: 10% threshold, N2, cycles 1 and 2
+   :header: "Channel", "All N2", "N2 in cycle 1", "N2 in cycle 2", "Excluded"
+
+   C3, 2%, 3%, 1%, No
+   C4, 5%, 12%, 3%, Yes
+   T6, 23%, 35%, 15%, Yes
+
+C4 exceeds the threshold in cycle 1 even though its overall N2 percentage
+is only 5%. With the cycle field blank, only T6 would be excluded.
+
+Excluded epochs and channels do not contribute to the analyzed duration or the
+artifact percentage.
+
+Running detection again
+~~~~~~~~~~~~~~~~~~~~~~~
+
+In the cohort report, ``channel_previously_excluded`` tells you whether
+the channel already had an ``art_snooz_channel`` marker before the run.
+``channel_excluded`` reports only the current automatic decision. It is blank
+when automatic exclusion is off or no selected period can be evaluated.
+
+**Objective: Analyze channels with no previous exclusion.**
+
+  * **Action** Run detection with automatic channel exclusion enabled and no
+    invalid events selected.
+  * **Expected result** ``channel_previously_excluded`` is ``False``. If the
+    artifact percentage is below the configured threshold in the selected
+    stages and periods, the channel is retained and ``channel_excluded`` is
+    ``False``. If the percentage reaches or exceeds the threshold in any
+    selected stage or period, ``channel_excluded`` is ``True`` and Snooz
+    creates an ``art_snooz_channel`` annotation. If no selected period can be
+    evaluated, ``channel_excluded`` is blank and no exclusion is added.
+
+**Objective: Keep previously excluded channels excluded.**
+
+  * **Action** Select ``art_snooz_channel`` in "Non valid events".
+  * **Expected result** Channels with this full-channel annotation remain
+    excluded from analysis. Since no selected period can be evaluated, 
+    ``channel_excluded`` is blank and Snooz keeps the existing annotation.
+
+**Objective: Reassess previously excluded channels.**
+
+  * **Action** Leave ``art_snooz_channel`` unselected in "Non valid events"
+    so channels marked with it are included in the new analysis.
+  * **Expected result** ``channel_previously_excluded`` is ``True``, while
+    ``channel_excluded`` reflects the new measurements. If the artifact
+    percentage reaches or exceeds the threshold in any selected stage or
+    period, Snooz keeps the existing annotation. If it is below the threshold
+    in all selected stages and periods, Snooz removes the annotation and saves
+    individual detections. If no decision is possible, ``channel_excluded`` is
+    blank and Snooz keeps the existing annotation.
+
+
+If automatic channel exclusion is disabled, Snooz keeps previous
+``art_snooz_channel`` annotations. To remove annotations manually, use :doc:`Edit Snooz Annotations
+<Annotations_Editor>`.
+
+The decision uses only the analyzed stages and periods, which may differ from
+the earlier run.
+
+.. warning::
+
+   Writing new artifact annotations can replace existing events with the
+   same group and name across channels, including channels not selected
+   for this run. Use a different group or name to keep separate results.
+
+Hours and Cycles
+~~~~~~~~~~~~~~~~
+
+"Maximum number of sleep cycles" (default 6) and "Maximum number of hours" (default 9) of the cohort report, under "Output Files" in the steps column. Time beyond the reporting limits
+still contributes to the totals.
+
+Sleep Cycles
+~~~~~~~~~~~~
+
+The sleep cycles of the cohort report and of the automatic channel exclusion are defined in "Sleep Cycles", under the introduction in the steps column (see :ref:`Sleep_Cycles_definition`). Review these settings if you use cycle-based results.
+
+The modules
+~~~~~~~~~~~
+
+The process of the tool reads the recordings with :ref:`module_psgreader` and their EEG and EMG channels with :ref:`module_aliassignals`, filters them with :ref:`module_filtersignal` and selects the stages with :ref:`module_sleepstageevents` and the non valid events with :ref:`module_filterevents`, whose signal is reset by :ref:`module_resetsignalartefact`. :ref:`module_resample` downsamples the signals of the muscle detector. Each detector is made of :ref:`module_stft` and :ref:`module_spectraldetector` modules, whose events are put together by :ref:`module_eventcombine`. :ref:`module_artifactdetails` writes the reports and decides the channel exclusion, :ref:`module_sleepcyclesdelimiter` delimits the sleep cycles, and :ref:`module_psgwriter` writes the events in the annotation files.
 
 References
 ----------
 
-[1] Brunner, D. et al. (1996) «Muscle artifacts in the sleep EEG: Automated detection and effect on all-night EEG power spectra», Journal of Sleep Research, 5(3), p. 155-164. Disponible sur: https://doi.org/10.1046/j.1365-2869.1996.00009.x.
+[1] Brunner, D. P., Vasko, R. C., Detka, C. S., Monahan, J. P., Reynolds, C. F., III, & Kupfer, D. J. (1996). Muscle artifacts in the sleep EEG: Automated detection and effect on all-night EEG power spectra. *Journal of Sleep Research, 5*\ (3), 155–164. https://doi.org/10.1046/j.1365-2869.1996.00009.x
 
-Version History
------------------
+Version history
+---------------
 
 * Unreleased
 
