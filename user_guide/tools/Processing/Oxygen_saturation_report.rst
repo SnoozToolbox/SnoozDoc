@@ -4,66 +4,124 @@
 Report Oxygen Saturation
 =========================
 
-A tool to analyze oxygen saturation, detect oxygen desaturations, and export the :ref:`Oxygen_saturation_report_csv`.
+What it does and what you get
+-----------------------------
 
-Sleep staging is essential because oxygen saturation metrics are particularly relevant during the sleep period (SP).
-The SP is defined as the duration (in minutes) from the first epoch scored as sleep (N1, N2, N3, or R) to the final awakening, including the last epoch scored as sleep.
+A tool to analyze oxygen saturation, detect oxygen desaturations, and export the :ref:`Oxygen_saturation_report_csv`.
 
 The desaturation detector is inspired by ABOSA v1.2.2 [1], a freely available automatic oxygen saturation analysis software.
 For more information on the desaturation detection algorithm implemented in Snooz, see :ref:`Oxygen_desaturation_detector`.
 
+The tool gives
+
+* the cohort oxygen saturation report (.tsv file), one line per recording (see `Results`_);
+* optionally, the detected desaturation, recovery and artifact events in the annotation file, and, for each recording, the characteristics of the events and the graph of the oxygen saturation.
+
+Before you start
+----------------
+
+**PSG files**
+
+Start by opening your PSG files (.edf, .sts or .eeg).
+
+- **European Data Format (EDF)** :
+
+  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
+
+- **Stellate format (up to version 6.2)** :
+
+  The corresponding .sig file is required with the .sts. Both files must be saved in the same directory and share the exact same filename.
+
+- **NATUS format (version 9.1)** :
+
+  (*CEAMS users only*) The entire NATUS subject folder is required.
+
+For more details on accepted formats, see :ref:`accepted_format`. The "Input Files" step checks the annotation file of each file (see :ref:`annotation_check`).
+
+**Sleep stages**
+
+Sleep staging is essential because oxygen saturation metrics are particularly relevant during the sleep period (SP).
+The SP is defined as the duration (in minutes) from the first epoch scored as sleep (N1, N2, N3, or R) to the final awakening, including the last epoch scored as sleep.
+
+**Channels**
+
+One oxygen channel per recording (such as SpO2 or OSAT).
+
+**Artifacts**
+
 .. warning::
 
     The detector includes basic automatic artifact detection (limited to obvious artifacts). For more detail see :ref:`Oxygen_artifact_detection`.
-    Manual annotation of subtle artifacts is recommended prior to analysis. 
-    The :ref:`Oximeter` viewer can be used to mark the invalid section. 
+    Manual annotation of subtle artifacts is recommended prior to analysis.
+    The :ref:`Oximeter` viewer can be used to mark the invalid section.
 
-Steps
------------------
+.. _Oxygen_saturation_report_run:
 
-| **Common settings** 
-| Define the sleep cycles criteria for your study. 
-| For more information, see :ref:`Sleep_Cycles_definition`.
+Run it step by step
+-------------------
 
-**1 - Input Files**
+The example analyzes the oxygen channel ``SaO2`` of the two NSRR recordings ``learn-nsrr01.edf`` and ``learn-nsrr02.edf``, saved with their Snooz .tsv annotation files in ``E:/NSRR`` (see :ref:`first_analysis`), with the defaults of the tool. It saves the cohort report and the files of each recording.
 
-Start by opening your PSG files (.edf, .sts or .eeg). 
+**1. "Input Files"**
 
-- **European Data Format (EDF)** : 
-  
-  The annotation file (a .tsv file in the Snooz format) is required with the .edf file. Both files must be saved in the same directory and share the exact same filename.
+Click "Add files" or "Add folders". Each file gets the mark of the check of its annotation file, and "Annotation check" under the list sums it up (see :ref:`annotation_check`).
 
-- **Stellate format (up to version 6.2)** : 
-  
-  The corresponding .sig file is required with the .sts. Both files must be saved in the same directory and share the exact same filename.
+Select a file in "PSG files" to see its montages and its channels, check that its montage is ticked in "Montages", and tick its oxygen channel in "Channels". Do it for each file. In the example, tick ``SaO2``.
 
-- **NATUS format (version 9.1)** : 
-  
-  (*CEAMS users only*) The entire NATUS subject folder is required.
+.. image:: ./Oxygen_saturation_report/oxy_input_files.png
+   :width: 600
+   :alt: The step Input Files with the two NSRR recordings and the channel SaO2 ticked
+   :align: center
 
-For more details on accepted formats, see :ref:`accepted_format`.
+**2. "Non valid sections"**
 
-**2 - Non valid sections**
-
-The user must select any annotations to be excluded from the oxygen saturation analysis. 
+The user must select any annotations to be excluded from the oxygen saturation analysis.
 Invalid sections can be identified by the user using the :ref:`Oximeter` viewer.
 Major artifacts should be automatically excluded see :ref:`Oxygen_artifact_detection` for more details.
 
+In the example, nothing is selected.
 
-**3 - Detection Settings**
+**3. "Detection Settings"**
 
-The user must define the oxygen desaturation criteria, including:
+The user must define the oxygen desaturation criteria, in "Desaturation criteria", including:
 
-- the oxygen drop threshold (3 % or 4%)
-- the minimum desaturation duration (10 s or 5 s)
-- the maximum desaturation duration (180 s or 20 s)
+- the oxygen drop threshold (3 % or 4%), "Oxygen level drop", default 3%
+- the minimum desaturation duration (10 s or 5 s), "Minimum desaturation duration", default 5 s
+- the maximum desaturation duration (180 s or 20 s), "Maximum desaturation duration", default 180 s
 
-.. image:: ./Oxygen_saturation_report/Oxy_tool_small.png
-   :width: 400
-   :alt: Alternative text
+In brackets, next to each value, where the value comes from, ABOSA [1] or the CEAMS. The recovery that follows a desaturation is detected with fixed criteria (see `Settings and algorithm details`_).
 
+In the example, keep the defaults.
 
-**4 - Output Files**
+.. image:: ./Oxygen_saturation_report/oxy_detection.png
+   :width: 600
+   :alt: The card Desaturation criteria of the step Detection Settings with the drop 3%, the maximum duration 180 s and the minimum duration 5 s
+   :align: center
+
+**4. "Output Files"**
+
+#. In "Cohort oxygen saturation report", click "Browse" and choose the .tsv file of the report. The user specifies the file location to save the Cohort Oxygen Saturation Report.
+#. Optionally, check "Write the detected events in the annotation file".
+#. Optionally, in "Folder of the files of each recording", click "Browse" and choose the folder of the files of each recording.
+#. Click "Run".
+
+.. warning::
+
+    Each recording is saved as one line in the cohort report, with new recordings appended to the existing file.
+
+The number of sleep cycles reported is set in "Hours and Cycles" (see `Settings and algorithm details`_).
+
+In the example, choose ``E:/NSRR/oxy_cohort.tsv`` and the folder ``E:/NSRR/oxy_files``.
+
+.. image:: ./Oxygen_saturation_report/oxy_output.png
+   :width: 600
+   :alt: The step Output Files with the cohort report E:/NSRR/oxy_cohort.tsv and the folder E:/NSRR/oxy_files
+   :align: center
+
+Results
+-------
+
+In the example, the run took a few seconds. It wrote the cohort report ``E:/NSRR/oxy_cohort.tsv`` (2 lines, 219 columns) with its information file ``oxy_cohort_info.tsv``, and, in ``E:/NSRR/oxy_files``, the characteristics of the events and the graph of each recording. It detected 191 desaturations and 132 recoveries in ``learn-nsrr01`` and 153 desaturations and 100 recoveries in ``learn-nsrr02``.
 
 **Cohort Saturation Report**
 
@@ -89,9 +147,40 @@ Recovery index, recovery severity, percentage of sleep time spent in recovery an
 
 The **Total Severity** corresponds to the sum of the individual desaturation and recovery areas in percent*sec over the valid sleep period (sec).
 
-All variables are computed for the total sleep period. 
-Each recording is saved as one line in the cohort report, with new recordings appended to the existing file. 
-The user specifies the file location to save the Cohort Oxygen Saturation Report.
+All variables are computed for the total sleep period.
+
+The file ``<name>_info.tsv``, written next to the report, describes each column. See :ref:`Oxygen_saturation_report_csv` for the variable definition. In the example, the first columns of the totals are as below. ``sleep_period_min`` is the sleep period (min), ``total_valid_min`` the valid (no invalid section) duration for oxygen saturation analysis (min) during the sleep period, ``total_saturation_avg`` and ``total_saturation_min`` the average and minimum value of the oxygen saturation (%) during the valid sleep period, ``desat_count`` the number of oxygen desaturation and ``desat_ODI`` the Oxygen Desaturation Index (ODI), number of desaturations per hour during the valid sleep period, as in the information file of the report.
+
+.. list-table::
+   :widths: 20 12 15 15 15 15 12 12
+   :header-rows: 1
+   :align: left
+   :class: left-align-caption wrap-table
+
+   * - filename
+     - chan_label
+     - sleep_period_min
+     - total_valid_min
+     - total_saturation_avg
+     - total_saturation_min
+     - desat_count
+     - desat_ODI
+   * - learn-nsrr01
+     - SaO2
+     - 510.5
+     - 509.15
+     - 95.41
+     - 79.10
+     - 191
+     - 22.51
+   * - learn-nsrr02
+     - SaO2
+     - 430.0
+     - 427.00
+     - 96.12
+     - 77.15
+     - 153
+     - 21.50
 
 **Optional outputs**
 
@@ -99,7 +188,7 @@ The detected desaturation and recovery events and the detected artifacts (group 
 
 The user can select an output directory to save the following outputs for each recording :
 
-- A desaturation characteristics report, including:
+- A desaturation characteristics report (``<PSG filename>_oxygen_saturation_events.tsv``), including:
 
    - start time (s)
    - duration (s)
@@ -107,22 +196,98 @@ The user can select an output directory to save the following outputs for each r
    - depth (%)
    - area (%*s)
 
-- The oxygen saturation graph, including invalid sections.
+- The oxygen saturation graph, including invalid sections (``<PSG filename>_oxygen_saturation_graph0.pdf``).
 
 .. warning::
 
     For discontinuous recordings, the oxygen saturation graph is generated for each continuous recording session separately.
 
+In the example, ``learn-nsrr01_oxygen_saturation_events.tsv`` lists the 191 desaturations and the 132 recoveries of ``learn-nsrr01``, one per row, with the columns ``group``, ``name``, ``start_sec``, ``duration_sec``, ``channels``, ``slope``, ``depth`` and ``area_percent_sec``.
+
+.. code-block:: text
+
+   group  name        start_sec  duration_sec  channels  slope   depth  area_percent_sec
+   SpO2   desat_SpO2  1621.0     15.0          SaO2      -0.202  3.03   17.19
+   SpO2   desat_SpO2  1643.0     7.0           SaO2      -0.432  3.03   3.13
+
+**Report information**
+
+.. toctree::
+   Oxygen_saturation_report/Oxygen_saturation_report_csv
+
+Troubleshooting
+---------------
+
+**A file has a red or amber mark in "Input Files"**
+
+The check of its annotation file found a problem to fix (red) or a note (amber). Point at the file to read what was found and what to do (see :ref:`annotation_check`).
+
+**The report has more lines than expected**
+
+New recordings are appended to the cohort report at each run. Choose a new file in "Output Files" for a new analysis.
+
+**The events are in the annotation file although "Write the detected events in the annotation file" is not checked**
+
+In this version, the desaturation, recovery and artifact events (group SpO2) are written in the annotation file at each run, whether the box is checked or not. Run the tool on copies of the annotation files to keep them unchanged.
+
+**No file of each recording is written**
+
+The characteristics of the events and the graph are written only when a folder is chosen in "Folder of the files of each recording".
+
+**Too many or too few desaturations**
+
+Change the "Oxygen level drop" or the durations in "Detection Settings", and mark the subtle artifacts with the :ref:`Oximeter` viewer, then select them in "Non valid sections".
+
+**The run stopped**
+
+The window at the end of the run gives the reason and what to do. See :ref:`run_log`.
+
+Settings and algorithm details
+------------------------------
+
+**The desaturation and its recovery**
+
+The oximeter measures the percentage of oxygen in the blood. A desaturation is a drop of the oxygen level (%) during a time (s), as shown in Figure 1. The recovery that follows it is detected with fixed criteria, inspired by ABOSA [1].
+
+.. image:: ./Oxygen_saturation_report/oxy_figure.png
+   :width: 600
+   :alt: A simulated oxygen saturation signal with a desaturation from its maximum to its minimum, its drop of 3 or 4% and its duration, then its recovery, as drawn in Detection Settings
+   :align: center
+.. rst-class:: center-caption
+
+**Figure 1:** Simulated oxygen saturation: a desaturation, from its maximum to its minimum, with its drop and its duration, then its recovery.
+
+Recovery criteria (fixed)
+
+- minimum duration 3 s
+- maximum duration, the longer of 120 s and twice the desaturation before the recovery
+- minimum amplitude 2%
+- minimum slope 0.05 %/s
+
+**Hours and Cycles**
+
+"Maximum number of sleep cycles" (default 6) of the report, on the page "Hours and Cycles" under "Output Files" in the steps column. The cycles after this number are not reported. The number of hours is not used, the reports have no values per hour.
+
+**Sleep Cycles**
+
+| **Common settings**
+| Define the sleep cycles criteria for your study, in "Sleep Cycles" under "Oxygen saturation" in the steps column.
+| For more information, see :ref:`Sleep_Cycles_definition`.
+
+**The modules**
+
+The process of the tool reads the recordings with :ref:`module_psgreader`, delimits the sleep cycles with :ref:`module_sleepcyclesdelimiter`, sets the non valid sections to NaN with :ref:`module_resetsignalartefact`, detects the desaturations and the recoveries and writes the reports with :ref:`module_oxygendesatdetector`, and writes the events in the annotation files with :ref:`module_psgwriter`.
+
 .. _Oxygen_desaturation_detector:
 
 Desaturation events detector
-------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The desaturation events are detected based on the following diagram, inspired by ABOSA [1]:
 
 .. image:: ./Oxygen_saturation_report/snooz_beta300_Oxy_desaturation_detector.drawio.png
    :width: 700
-   :alt: Alternative text
+   :alt: The diagram of the desaturation events detector, from the cleaned SpO2 signal to the desaturation events
 
 **Diagram block descriptions**
 
@@ -216,13 +381,13 @@ This format is intended for detailed descriptions.
 .. _Oxygen_recovery_detector:
 
 Recovery events detector
-------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 The recovery events are detected based on the following diagram, inspired by ABOSA [1]:
 
 .. image:: ./Oxygen_saturation_report/snooz_beta300_Oxy_recovery_detector.drawio.png
    :width: 500
-   :alt: Alternative text
+   :alt: The diagram of the recovery events detector, from the cleaned SpO2 signal to the recovery events
 
 **Diagram block descriptions**
 
@@ -292,7 +457,7 @@ This format is intended for detailed descriptions.
 .. _Oxygen_artifact_detection:
 
 Oxygen artifact detector
-------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 Major artifacts are automatically identified using a combination of signal quality criteria. 
 The algorithm detects abrupt signal fluctuations after high-pass filtering, 
@@ -301,19 +466,13 @@ Adjacent artifact samples are merged into continuous artifact segments and exten
 Short artifacts (≤5 s) are linearly interpolated, 
 whereas longer artifact periods are preserved and excluded from subsequent oxygen desaturation and recovery event detection.
 
-
-Report
----------
-
-.. toctree::
-   Oxygen_saturation_report/Oxygen_saturation_report_csv
-
 References
 ----------
-1. Karhu, T., Leppänen, T., Töyräs, J., Oksenberg, A., Myllymaa, S., & Nikkonen, S. (2022). ABOSA – Freely available automatic blood oxygen saturation signal analysis software : Structure and validation. Computer Methods and Programs in Biomedicine, 226, 107120. https://doi.org/10.1016/j.cmpb.2022.107120\n
 
-Version History
------------------
+[1] Karhu, T., Leppänen, T., Töyräs, J., Oksenberg, A., Myllymaa, S., & Nikkonen, S. (2022). ABOSA – Freely available automatic blood oxygen saturation signal analysis software: Structure and validation. *Computer Methods and Programs in Biomedicine*, *226*, Article 107120. https://doi.org/10.1016/j.cmpb.2022.107120
+
+Version history
+---------------
 
 * v2.1.0 : Distributed with CEAMS package version 7.2.0 — Snooz beta 2.0.1
     - Initial release of the tool.
